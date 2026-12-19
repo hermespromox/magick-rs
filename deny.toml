@@ -1,0 +1,51 @@
+# cargo-deny configuration for the magick-rs workspace.
+#
+# Audit command (pinned tool, run in CI):
+#   cargo install cargo-deny --version =0.18.3
+#   cargo deny check licenses
+#
+# Policy: docs/license-policy.md
+[graph]
+targets = []
+all-features = false
+no-default-features = false
+
+[advisories]
+version = 2
+ignore = []
+
+[licenses]
+# Permissive licences allowed across the workspace (product crates, harness,
+# dev-dependencies and benchmarks). Keep this list in sync with
+# docs/license-policy.md.
+version = 2
+confidence-threshold = 0.8
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "MPL-2.0",
+]
+# Exceptions are only for permissive licences outside the allow-list above and
+# must be justified in docs/license-policy.md. Never add GPL/AGPL/LGPL here.
+#
+# unicode-ident is a build-time proc-macro dependency (proc-macro2, pulled by
+# clap_derive/serde_derive); its licence is `(MIT OR Apache-2.0) AND
+# Unicode-3.0`. Unicode-3.0 is an OSI-approved permissive licence.
+exceptions = [
+    { name = "unicode-ident", allow = ["Unicode-3.0"] },
+]
+
+# Only crates.io is an allowed source for workspace dependencies.
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
+
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"

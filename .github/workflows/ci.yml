@@ -3,6 +3,10 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   check:
@@ -24,3 +28,56 @@ jobs:
 
       - name: Clippy
         run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Install pinned cargo-deny 0.18.3
+        run: cargo install cargo-deny --version =0.18.3
+
+      - name: Licence audit
+        run: cargo deny check licenses
+
+      - name: Replay harness assertions (explicit exit codes)
+        run: |
+          set -euo pipefail
+          set +e
+          cargo run --locked -p magick-harness -- compare \
+            --suite identify --config q16 \
+            --candidate "$(command -v false)" --report replay.json
+          code=$?
+          set -e
+          if [ "$code" -ne 1 ]; then
+            echo "expected exit 1 from compare, got $code"
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json
+
+          r = json.load(open("replay.json"))
+          assert r["divergences"] > 0, r
+          assert r["errors"] == 0, r
+          print(f"replay report ok: {r['divergences']} divergence(s), {r['errors']} error(s)")
+          PY
+          output="$(cargo run --locked -p magick-harness -- validate --suites suites)"
+          printf '%s\n' "$output"
+          printf '%s\n' "$output" | grep -q "validated 5 suite(s), 45 case(s)" || {
+            echo "validate did not report 5 suite(s), 45 case(s)"
+            exit 1
+          }
+
+  docker:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify pinned reference digests
+        run: bash docker/ref/build.sh verify
