@@ -1,0 +1,6 @@
+Version: ImageMagick 7.1.2-38 Q16 x86_64 2de4aad3f:20261213 https://imagemagick.org
+Copyright: (C) 1999 ImageMagick Studio LLC
+License: https://imagemagick.org/license/
+Features: Cipher DPC 
+Delegates (built-in): freetype jng jpeg lcms png tiff webp zlib
+Compiler: gcc (13.3)
