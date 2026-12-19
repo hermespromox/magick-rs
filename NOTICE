@@ -1,0 +1,24 @@
+magick-rs
+Copyright (c) 2026 magick-rs contributors
+Licensed under MIT OR Apache-2.0.
+
+INDEPENDENCE
+------------
+magick-rs is an independent project. It is not affiliated with, endorsed by,
+or sponsored by ImageMagick Studio LLC or the ImageMagick project. "ImageMagick"
+is a trademark of ImageMagick Studio LLC.
+
+ImageMagick is used exclusively as a test reference in isolated containers
+(see docker/ and reference/). No ImageMagick source code, headers or binaries
+are vendored into or linked by the product crates.
+
+REFERENCE COMPONENT
+-------------------
+ImageMagick 7.1.2-38 (https://imagemagick.org)
+Copyright (C) 1999-2026 ImageMagick Studio LLC.
+License: ImageMagick License (https://imagemagick.org/script/license.php).
+Used for differential testing only; not distributed as part of the product.
+
+When code is ported from ImageMagick or any other project, the original
+copyright notice and licence are preserved alongside the ported code and
+recorded in this NOTICE.

@@ -1,0 +1,29 @@
+# Reference ImageMagick pin for differential testing.
+# Update only via a dedicated commit; regenerate inventory + fixtures after.
+
+[upstream]
+repository = "https://github.com/ImageMagick/ImageMagick"
+version = "7.1.2-38"
+tag = "7.1.2-38"
+tag_object_sha = "2edec0e20d6cb891cd0daee054ac5a985b807af2"
+commit_sha = "66f4398441a0cdc08324962a98b0c472f7df0cee"
+license = "ImageMagick License (https://imagemagick.org/script/license.php)"
+trademark_holder = "ImageMagick Studio LLC"
+
+[configurations]
+default = "q16"
+
+[configurations.q8]
+quantum_depth = 8
+hdri = false
+oci_image = "magick-rs-ref:7.1.2-38-q8"   # digest resolved in docker/pin/digests.txt
+
+[configurations.q16]
+quantum_depth = 16
+hdri = false
+oci_image = "magick-rs-ref:7.1.2-38-q16"
+
+[configurations.q16-hdri]
+quantum_depth = 16
+hdri = true
+oci_image = "magick-rs-ref:7.1.2-38-q16-hdri"
