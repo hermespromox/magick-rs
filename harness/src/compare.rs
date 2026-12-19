@@ -38,106 +38,125 @@ fn sha256_hex(bytes: &[u8]) -> String {
 ///
 /// Only three transformations are allowed:
 /// 1. absolute paths rooted at `/work/` or `/tmp/<dir>/` (with `<dir>` made of
-///    `[A-Za-z0-9._-]`) become `<work>/<remainder>`;
+///    `[A-Za-z0-9._-]`) become `<work>/<remainder>`, and only when the token is
+///    at the start of a line or preceded by an allowed separator (whitespace,
+///    `'`, `"`, `:`, `(`, `=`, `,`, `;`) — so `https://host/work/x` and
+///    `foo/tmp/abc/x` are never rewritten;
 /// 2. a line `Version: ImageMagick .*` becomes `<version-line>`;
 /// 3. timing tokens `\d+\.\d+s` become `<t>`.
 ///
-/// Everything else is preserved verbatim so real differences surface.
-fn mask_stderr(text: &str) -> String {
-    let masked_lines: Vec<String> = text
-        .split('\n')
-        .map(|line| {
-            if line.starts_with("Version: ImageMagick ") {
-                "<version-line>".to_string()
-            } else {
-                mask_timings(&mask_paths(line))
-            }
-        })
-        .collect();
-    masked_lines.join("\n")
+/// Masking operates directly on bytes so invalid UTF-8 sequences are preserved
+/// verbatim and two distinct invalid streams can never collapse to equal text.
+fn mask_stderr(bytes: &[u8]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut start = 0;
+    loop {
+        let end = match bytes[start..].iter().position(|&b| b == b'\n') {
+            Some(position) => start + position,
+            None => bytes.len(),
+        };
+        let line = &bytes[start..end];
+        if line.starts_with(b"Version: ImageMagick ") {
+            out.extend_from_slice(b"<version-line>");
+        } else {
+            out.extend_from_slice(&mask_timings_bytes(&mask_paths_bytes(line)));
+        }
+        if end < bytes.len() {
+            out.push(b'\n');
+            start = end + 1;
+        } else {
+            break;
+        }
+    }
+    out
 }
 
-fn is_tmp_dir_char(c: char) -> bool {
-    c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-')
+fn is_tmp_dir_byte(byte: u8) -> bool {
+    byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'_' | b'-')
 }
 
-/// If a `/work/...` or `/tmp/<dir>/...` token starts at `i`, return the index
-/// of the first character of the path remainder.
-fn work_path_capture_start(chars: &[char], i: usize) -> Option<usize> {
-    const WORK: [char; 6] = ['/', 'w', 'o', 'r', 'k', '/'];
-    const TMP: [char; 5] = ['/', 't', 'm', 'p', '/'];
-    if chars[i..].starts_with(&WORK) {
+fn is_path_separator(byte: u8) -> bool {
+    byte.is_ascii_whitespace() || matches!(byte, b'\'' | b'"' | b':' | b'(' | b'=' | b',' | b';')
+}
+
+/// If a `/work/...` or `/tmp/<dir>/...` token starts at `i` at a token
+/// boundary, return the index of the first byte of the path remainder.
+fn work_path_capture_start(bytes: &[u8], i: usize) -> Option<usize> {
+    const WORK: &[u8] = b"/work/";
+    const TMP: &[u8] = b"/tmp/";
+    if i > 0 && !is_path_separator(bytes[i - 1]) {
+        return None;
+    }
+    if bytes[i..].starts_with(WORK) {
         return Some(i + WORK.len());
     }
-    if chars[i..].starts_with(&TMP) {
+    if bytes[i..].starts_with(TMP) {
         let mut j = i + TMP.len();
         let dir_start = j;
-        while j < chars.len() && is_tmp_dir_char(chars[j]) {
+        while j < bytes.len() && is_tmp_dir_byte(bytes[j]) {
             j += 1;
         }
-        if j > dir_start && j < chars.len() && chars[j] == '/' {
+        if j > dir_start && j < bytes.len() && bytes[j] == b'/' {
             return Some(j + 1);
         }
     }
     None
 }
 
-fn mask_paths(line: &str) -> String {
-    let chars: Vec<char> = line.chars().collect();
-    let mut out = String::new();
+fn mask_paths_bytes(line: &[u8]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(line.len());
     let mut i = 0;
-    while i < chars.len() {
-        if let Some(start) = work_path_capture_start(&chars, i) {
+    while i < line.len() {
+        if let Some(start) = work_path_capture_start(line, i) {
             let mut end = start;
-            while end < chars.len()
-                && !chars[end].is_whitespace()
-                && !matches!(chars[end], ':' | '\'' | '"')
+            while end < line.len()
+                && !line[end].is_ascii_whitespace()
+                && !matches!(line[end], b':' | b'\'' | b'"')
             {
                 end += 1;
             }
             if end > start {
-                out.push_str("<work>/");
-                out.extend(&chars[start..end]);
+                out.extend_from_slice(b"<work>/");
+                out.extend_from_slice(&line[start..end]);
                 i = end;
                 continue;
             }
         }
-        out.push(chars[i]);
+        out.push(line[i]);
         i += 1;
     }
     out
 }
 
-fn mask_timings(line: &str) -> String {
-    let chars: Vec<char> = line.chars().collect();
-    let mut out = String::new();
+fn mask_timings_bytes(line: &[u8]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(line.len());
     let mut i = 0;
-    while i < chars.len() {
-        if chars[i].is_ascii_digit() {
+    while i < line.len() {
+        if line[i].is_ascii_digit() {
             let mut j = i;
-            while j < chars.len() && chars[j].is_ascii_digit() {
+            while j < line.len() && line[j].is_ascii_digit() {
                 j += 1;
             }
-            if j < chars.len() && chars[j] == '.' {
+            if j < line.len() && line[j] == b'.' {
                 let mut k = j + 1;
-                while k < chars.len() && chars[k].is_ascii_digit() {
+                while k < line.len() && line[k].is_ascii_digit() {
                     k += 1;
                 }
-                if k > j + 1 && k < chars.len() && chars[k] == 's' {
-                    out.push_str("<t>");
+                if k > j + 1 && k < line.len() && line[k] == b's' {
+                    out.extend_from_slice(b"<t>");
                     i = k + 1;
                     continue;
                 }
             }
         }
-        out.push(chars[i]);
+        out.push(line[i]);
         i += 1;
     }
     out
 }
 
 /// Compare the process-level outputs: stdout bytes, exit code and stderr after
-/// whitelisted-noise masking.
+/// byte-safe whitelisted-noise masking.
 pub fn compare_process(expected: &RecordedOutput, actual: &EngineOutput) -> Vec<String> {
     let mut diffs = Vec::new();
     if expected.stdout != actual.stdout {
@@ -153,13 +172,13 @@ pub fn compare_process(expected: &RecordedOutput, actual: &EngineOutput) -> Vec<
             expected.exit_code, actual.exit_code
         ));
     }
-    let expected_err = String::from_utf8_lossy(&expected.stderr);
-    let actual_err = String::from_utf8_lossy(&actual.stderr);
-    let masked_expected = mask_stderr(&expected_err);
-    let masked_actual = mask_stderr(&actual_err);
+    let masked_expected = mask_stderr(&expected.stderr);
+    let masked_actual = mask_stderr(&actual.stderr);
     if masked_expected != masked_actual {
         diffs.push(format!(
-            "stderr differs after masking: expected {masked_expected:?}, actual {masked_actual:?}"
+            "stderr differs after masking: expected {:?}, actual {:?}",
+            String::from_utf8_lossy(&masked_expected),
+            String::from_utf8_lossy(&masked_actual)
         ));
     }
     diffs
@@ -229,6 +248,13 @@ fn sample_count(storage: &SampleStorage) -> usize {
 
 /// Compare two canonical rasters according to `mode`.
 pub fn compare_rasters(expected: &Raster, actual: &Raster, mode: &ComparisonMode) -> Vec<String> {
+    if let ComparisonMode::PixelsTol { max_abs_diff, .. } = mode {
+        if !max_abs_diff.is_finite() || *max_abs_diff < 0.0 {
+            return vec![format!(
+                "invalid comparison tolerance: max_abs_diff must be finite and non-negative, got {max_abs_diff}"
+            )];
+        }
+    }
     if expected.width != actual.width
         || expected.height != actual.height
         || expected.colorspace != actual.colorspace
@@ -605,72 +631,66 @@ fn compare_bytes(expected: &[u8], actual: &[u8], name: &str) -> Vec<String> {
     }
 }
 
+fn comparison_mode_name(mode: &ComparisonMode) -> &'static str {
+    match mode {
+        ComparisonMode::PixelsExact => "PixelsExact",
+        ComparisonMode::PixelsTol { .. } => "PixelsTol",
+        ComparisonMode::Metadata => "Metadata",
+        ComparisonMode::Structured { .. } => "Structured",
+        ComparisonMode::Binary => "Binary",
+    }
+}
+
+fn compare_raster_files(
+    name: &str,
+    expected: &[u8],
+    actual: &[u8],
+    mode: &ComparisonMode,
+) -> FileVerdict {
+    let hint = extension_of(name).unwrap_or_default();
+    let expected_raster = match decode_to_raster(expected, &hint) {
+        Ok(raster) => raster,
+        Err(error) => {
+            return FileVerdict::Unsupported(format!(
+                "cannot decode recorded raster {name}: {error}"
+            ))
+        }
+    };
+    let actual_raster = match decode_to_raster(actual, &hint) {
+        Ok(raster) => raster,
+        Err(error) => {
+            return FileVerdict::Diffs(vec![format!(
+                "cannot decode candidate raster {name}: {error}"
+            )])
+        }
+    };
+    FileVerdict::Diffs(compare_rasters(&expected_raster, &actual_raster, mode))
+}
+
+/// Compare one recorded file against the candidate bytes.
+///
+/// The recorded `file.comparison` mode takes precedence over the extension:
+/// - `Structured { ignore_keys }` parses both sides as JSON and compares them
+///   with the listed keys ignored (on a `.json` file or any other name);
+/// - `Binary` compares raw bytes;
+/// - `PixelsExact` / `PixelsTol` decode raster extensions and compare the
+///   canonical rasters; on a `.json` file they are `Unsupported` (incompatible
+///   mode), and on a non-raster extension they fall back to raw byte equality;
+/// - `Metadata` is `Unsupported` (no metadata extractor in Phase 1).
+///
+/// Decoding distinction: an undecodable **recorded fixture** is `Unsupported`
+/// (the harness cannot compare against it), while an undecodable **candidate
+/// output** is a `Diffs`/divergence (corrupted candidate output).
 fn compare_one_file(file: &RecordedFile, expected: &[u8], actual: &[u8]) -> FileVerdict {
     let name = &file.name;
-    if extension_of(name).as_deref() == Some("json") {
-        let expected_text = match std::str::from_utf8(expected) {
-            Ok(text) => text,
-            Err(error) => {
-                return FileVerdict::Unsupported(format!(
-                    "recorded JSON fixture {name} is not UTF-8: {error}"
-                ))
-            }
-        };
-        let actual_text = match std::str::from_utf8(actual) {
-            Ok(text) => text,
-            Err(error) => {
-                return FileVerdict::Diffs(vec![format!(
-                    "candidate JSON output {name} is not UTF-8: {error}"
-                )])
-            }
-        };
-        let ignore_keys: &[String] = match &file.comparison {
-            ComparisonMode::Structured { ignore_keys } => ignore_keys,
-            _ => &[],
-        };
-        return FileVerdict::Diffs(compare_structured(expected_text, actual_text, ignore_keys));
-    }
-    if is_raster_extension(name) {
-        let hint = extension_of(name).unwrap_or_default();
-        let expected_raster = match decode_to_raster(expected, &hint) {
-            Ok(raster) => raster,
-            Err(error) => {
-                return FileVerdict::Unsupported(format!(
-                    "cannot decode recorded raster {name}: {error}"
-                ))
-            }
-        };
-        let actual_raster = match decode_to_raster(actual, &hint) {
-            Ok(raster) => raster,
-            Err(error) => {
-                return FileVerdict::Diffs(vec![format!(
-                    "cannot decode candidate raster {name}: {error}"
-                )])
-            }
-        };
-        return match &file.comparison {
-            ComparisonMode::PixelsExact | ComparisonMode::PixelsTol { .. } => FileVerdict::Diffs(
-                compare_rasters(&expected_raster, &actual_raster, &file.comparison),
-            ),
-            ComparisonMode::Binary => FileVerdict::Diffs(compare_bytes(expected, actual, name)),
-            ComparisonMode::Metadata => FileVerdict::Unsupported(format!(
-                "metadata comparison is not available for raster {name}"
-            )),
-            ComparisonMode::Structured { .. } => FileVerdict::Unsupported(format!(
-                "structured comparison is not available for raster {name}"
-            )),
-        };
-    }
+    let is_json = extension_of(name).as_deref() == Some("json");
     match &file.comparison {
-        ComparisonMode::Binary | ComparisonMode::PixelsExact | ComparisonMode::PixelsTol { .. } => {
-            FileVerdict::Diffs(compare_bytes(expected, actual, name))
-        }
         ComparisonMode::Structured { ignore_keys } => {
             let expected_text = match std::str::from_utf8(expected) {
                 Ok(text) => text,
                 Err(error) => {
                     return FileVerdict::Unsupported(format!(
-                        "recorded fixture {name} is not UTF-8: {error}"
+                        "recorded JSON fixture {name} is not UTF-8: {error}"
                     ))
                 }
             };
@@ -678,11 +698,25 @@ fn compare_one_file(file: &RecordedFile, expected: &[u8], actual: &[u8]) -> File
                 Ok(text) => text,
                 Err(error) => {
                     return FileVerdict::Diffs(vec![format!(
-                        "candidate output {name} is not UTF-8: {error}"
+                        "candidate JSON output {name} is not UTF-8: {error}"
                     )])
                 }
             };
             FileVerdict::Diffs(compare_structured(expected_text, actual_text, ignore_keys))
+        }
+        ComparisonMode::Binary => FileVerdict::Diffs(compare_bytes(expected, actual, name)),
+        ComparisonMode::PixelsExact | ComparisonMode::PixelsTol { .. } => {
+            if is_json {
+                return FileVerdict::Unsupported(format!(
+                    "comparison mode {} incompatible with JSON file {name}",
+                    comparison_mode_name(&file.comparison)
+                ));
+            }
+            if is_raster_extension(name) {
+                compare_raster_files(name, expected, actual, &file.comparison)
+            } else {
+                FileVerdict::Diffs(compare_bytes(expected, actual, name))
+            }
         }
         ComparisonMode::Metadata => {
             FileVerdict::Unsupported(format!("metadata comparison is not available for {name}"))
@@ -694,7 +728,11 @@ fn compare_one_file(file: &RecordedFile, expected: &[u8], actual: &[u8]) -> File
 ///
 /// Fixture hashes are verified before anything else; then process streams and
 /// exit code, then the output file set, then each file according to its
-/// extension and recorded comparison mode.
+/// recorded `ComparisonMode` (which takes precedence over file extension, see
+/// `compare_one_file`). A recorded fixture that cannot be decoded yields
+/// `Unsupported`; a candidate output that cannot be decoded yields
+/// `Divergence`. Recorded `PixelsTol` tolerances that are NaN, infinite or
+/// negative are rejected as a `Divergence` by `compare_rasters`.
 pub fn evaluate(recording: &RecordedOutput, recorded_dir: &Path, actual: &EngineOutput) -> Verdict {
     let mut expected_files: BTreeMap<&str, Vec<u8>> = BTreeMap::new();
     for file in &recording.files {

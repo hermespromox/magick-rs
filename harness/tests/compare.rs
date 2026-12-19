@@ -520,3 +520,266 @@ fn evaluate_binary_fallback_compares_bytes_and_process_runs_first() {
         Verdict::Divergence(_)
     ));
 }
+
+#[test]
+fn invalid_tolerance_is_rejected_not_passed() {
+    let a = Raster {
+        width: 2,
+        height: 1,
+        colorspace: Colorspace::Gray,
+        storage: SampleStorage::F32(vec![0.0, 0.5]),
+    };
+    let b = Raster {
+        width: 2,
+        height: 1,
+        colorspace: Colorspace::Gray,
+        storage: SampleStorage::F32(vec![1.0, 0.5]),
+    };
+    for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY, -1.0] {
+        let diffs = compare_rasters(
+            &a,
+            &b,
+            &ComparisonMode::PixelsTol {
+                max_abs_diff: bad,
+                allow_out_of_range: true,
+            },
+        );
+        assert!(
+            diffs
+                .iter()
+                .any(|d| d.contains("invalid comparison tolerance")),
+            "expected invalid tolerance rejection for {bad}, got {diffs:?}"
+        );
+    }
+    // Even identical rasters must not pass with an invalid tolerance.
+    assert!(!compare_rasters(
+        &a,
+        &a,
+        &ComparisonMode::PixelsTol {
+            max_abs_diff: f64::NAN,
+            allow_out_of_range: true,
+        }
+    )
+    .is_empty());
+    // Valid zero tolerance still passes identical rasters.
+    assert!(compare_rasters(
+        &a,
+        &a,
+        &ComparisonMode::PixelsTol {
+            max_abs_diff: 0.0,
+            allow_out_of_range: true,
+        }
+    )
+    .is_empty());
+
+    // evaluate surfaces the invalid tolerance as a divergence, not Pass.
+    let dir = tempfile::tempdir().unwrap();
+    let bytes = png_bytes([1, 2, 3]);
+    fs::write(dir.path().join("out.png"), &bytes).unwrap();
+    let recording = RecordedOutput {
+        files: vec![recorded_file(
+            "out.png",
+            &bytes,
+            ComparisonMode::PixelsTol {
+                max_abs_diff: f64::NAN,
+                allow_out_of_range: true,
+            },
+        )],
+        ..empty_output()
+    };
+    let actual = EngineOutput {
+        files: BTreeMap::from([("out.png".to_string(), bytes)]),
+        ..empty_engine_output()
+    };
+    assert!(matches!(
+        evaluate(&recording, dir.path(), &actual),
+        Verdict::Divergence(detail) if detail.contains("invalid comparison tolerance")
+    ));
+}
+
+#[test]
+fn stderr_non_utf8_bytes_never_collapse() {
+    let exp = RecordedOutput {
+        stdout: vec![],
+        stderr: vec![0xFF],
+        exit_code: 0,
+        files: vec![],
+    };
+    let act = EngineOutput {
+        stdout: vec![],
+        stderr: vec![0xFE],
+        exit_code: 0,
+        files: BTreeMap::new(),
+    };
+    assert!(!compare_process(&exp, &act).is_empty());
+    let same = EngineOutput {
+        stdout: vec![],
+        stderr: vec![0xFF],
+        exit_code: 0,
+        files: BTreeMap::new(),
+    };
+    assert!(compare_process(&exp, &same).is_empty());
+    // Invalid bytes around masked noise still compare byte-exactly.
+    let exp_mixed = RecordedOutput {
+        stderr: vec![
+            b'a', b' ', 0xFF, b' ', b'/', b'w', b'o', b'r', b'k', b'/', b'x',
+        ],
+        ..exp.clone()
+    };
+    let act_mixed_same = EngineOutput {
+        stderr: vec![
+            b'a', b' ', 0xFF, b' ', b'/', b't', b'm', b'p', b'/', b'a', b'b', b'/', b'x',
+        ],
+        ..same.clone()
+    };
+    assert!(compare_process(&exp_mixed, &act_mixed_same).is_empty());
+    let act_mixed_other = EngineOutput {
+        stderr: vec![
+            b'a', b' ', 0xFE, b' ', b'/', b't', b'm', b'p', b'/', b'a', b'b', b'/', b'x',
+        ],
+        ..same
+    };
+    assert!(!compare_process(&exp_mixed, &act_mixed_other).is_empty());
+}
+
+#[test]
+fn path_masking_requires_token_boundary() {
+    let with_stderr = |stderr: &[u8]| RecordedOutput {
+        stdout: vec![],
+        stderr: stderr.to_vec(),
+        exit_code: 0,
+        files: vec![],
+    };
+    let act_with_stderr = |stderr: &[u8]| EngineOutput {
+        stdout: vec![],
+        stderr: stderr.to_vec(),
+        exit_code: 0,
+        files: BTreeMap::new(),
+    };
+    // Positive: real run-dir paths at boundaries are masked.
+    for (expected, actual) in [
+        ("/work/out.png", "/tmp/abc/out.png"),
+        (
+            "error writing /work/out.png",
+            "error writing /tmp/abc/out.png",
+        ),
+        ("(/work/x.png)", "(/tmp/a/x.png)"),
+        ("path=/work/x.png", "path=/tmp/a/x.png"),
+        ("'/work/x.png'", "'/tmp/a/x.png'"),
+        ("\"/work/x.png\"", "\"/tmp/a/x.png\""),
+    ] {
+        assert!(
+            compare_process(
+                &with_stderr(expected.as_bytes()),
+                &act_with_stderr(actual.as_bytes())
+            )
+            .is_empty(),
+            "expected masking to equalise {expected:?} and {actual:?}"
+        );
+    }
+    // Negative: tokens not at a boundary are never rewritten.
+    for (expected, actual) in [
+        ("https://host/work/x", "https://host<work>/x"),
+        ("/my/work/out.png", "/my<work>/out.png"),
+        ("foo/tmp/abc/x", "foo<work>/x"),
+    ] {
+        assert!(
+            !compare_process(
+                &with_stderr(expected.as_bytes()),
+                &act_with_stderr(actual.as_bytes())
+            )
+            .is_empty(),
+            "expected no masking for {expected:?}"
+        );
+    }
+}
+
+#[test]
+fn evaluate_json_respects_recorded_mode_over_extension() {
+    let dir = tempfile::tempdir().unwrap();
+    let expected = br#"{"a":1}"#;
+    fs::write(dir.path().join("info.json"), expected.as_slice()).unwrap();
+
+    // Binary mode wins over the .json extension: formatting differences diverge.
+    let binary_recording = RecordedOutput {
+        files: vec![recorded_file("info.json", expected, ComparisonMode::Binary)],
+        ..empty_output()
+    };
+    let same = EngineOutput {
+        files: BTreeMap::from([("info.json".to_string(), expected.to_vec())]),
+        ..empty_engine_output()
+    };
+    assert_eq!(
+        evaluate(&binary_recording, dir.path(), &same),
+        Verdict::Pass
+    );
+    let reformatted = EngineOutput {
+        files: BTreeMap::from([("info.json".to_string(), br#"{ "a": 1 }"#.to_vec())]),
+        ..empty_engine_output()
+    };
+    assert!(matches!(
+        evaluate(&binary_recording, dir.path(), &reformatted),
+        Verdict::Divergence(_)
+    ));
+
+    // Structured mode ignores listed keys even if the file is named elsewhere.
+    let structured = RecordedOutput {
+        files: vec![recorded_file(
+            "other.txt",
+            br#"{"a":1,"elapsed":"0.1"}"#,
+            ComparisonMode::Structured {
+                ignore_keys: vec!["elapsed".into()],
+            },
+        )],
+        ..empty_output()
+    };
+    fs::write(dir.path().join("other.txt"), br#"{"a":1,"elapsed":"0.1"}"#).unwrap();
+    let structured_actual = EngineOutput {
+        files: BTreeMap::from([(
+            "other.txt".to_string(),
+            br#"{"a":1,"elapsed":"0.9"}"#.to_vec(),
+        )]),
+        ..empty_engine_output()
+    };
+    assert_eq!(
+        evaluate(&structured, dir.path(), &structured_actual),
+        Verdict::Pass
+    );
+
+    // Pixel modes are incompatible with .json.
+    let pixel_recording = RecordedOutput {
+        files: vec![recorded_file(
+            "info.json",
+            expected,
+            ComparisonMode::PixelsExact,
+        )],
+        ..empty_output()
+    };
+    assert!(matches!(
+        evaluate(&pixel_recording, dir.path(), &same),
+        Verdict::Unsupported(_)
+    ));
+}
+
+#[test]
+fn evaluate_corrupt_candidate_raster_is_divergence() {
+    let dir = tempfile::tempdir().unwrap();
+    let valid = png_bytes([10, 20, 30]);
+    fs::write(dir.path().join("out.png"), &valid).unwrap();
+    let recording = RecordedOutput {
+        files: vec![recorded_file(
+            "out.png",
+            &valid,
+            ComparisonMode::PixelsExact,
+        )],
+        ..empty_output()
+    };
+    let corrupt = EngineOutput {
+        files: BTreeMap::from([("out.png".to_string(), b"corrupted".to_vec())]),
+        ..empty_engine_output()
+    };
+    assert!(matches!(
+        evaluate(&recording, dir.path(), &corrupt),
+        Verdict::Divergence(detail) if detail.contains("cannot decode candidate raster")
+    ));
+}
