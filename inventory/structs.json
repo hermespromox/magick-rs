@@ -1,0 +1,3583 @@
+{
+  "provenance": {
+    "reference_version": "7.1.2-38",
+    "commit_sha": "66f4398441a0cdc08324962a98b0c472f7df0cee",
+    "configs": [
+      "q16"
+    ],
+    "command": "bash harness/scripts/run_inventory.sh q16"
+  },
+  "structs": [
+    {
+      "name": "_AffineMatrix",
+      "kind": "struct",
+      "size": 48,
+      "align": 8,
+      "fields": [
+        {
+          "name": "sx",
+          "c_type": "double",
+          "offset": 0
+        },
+        {
+          "name": "rx",
+          "c_type": "double",
+          "offset": 8
+        },
+        {
+          "name": "ry",
+          "c_type": "double",
+          "offset": 16
+        },
+        {
+          "name": "sy",
+          "c_type": "double",
+          "offset": 24
+        },
+        {
+          "name": "tx",
+          "c_type": "double",
+          "offset": 32
+        },
+        {
+          "name": "ty",
+          "c_type": "double",
+          "offset": 40
+        }
+      ]
+    },
+    {
+      "name": "_CCObjectInfo",
+      "kind": "struct",
+      "size": 304,
+      "align": 8,
+      "fields": [
+        {
+          "name": "id",
+          "c_type": "ssize_t",
+          "offset": 0
+        },
+        {
+          "name": "bounding_box",
+          "c_type": "RectangleInfo",
+          "offset": 8
+        },
+        {
+          "name": "color",
+          "c_type": "PixelInfo",
+          "offset": 40
+        },
+        {
+          "name": "centroid",
+          "c_type": "PointInfo",
+          "offset": 128
+        },
+        {
+          "name": "area",
+          "c_type": "double",
+          "offset": 144
+        },
+        {
+          "name": "census",
+          "c_type": "double",
+          "offset": 152
+        },
+        {
+          "name": "merge",
+          "c_type": "MagickBooleanType",
+          "offset": 160
+        },
+        {
+          "name": "metric",
+          "c_type": "double[16]",
+          "offset": 168
+        },
+        {
+          "name": "key",
+          "c_type": "ssize_t",
+          "offset": 296
+        }
+      ]
+    },
+    {
+      "name": "_ChannelFeatures",
+      "kind": "struct",
+      "size": 448,
+      "align": 8,
+      "fields": [
+        {
+          "name": "angular_second_moment",
+          "c_type": "double[4]",
+          "offset": 0
+        },
+        {
+          "name": "contrast",
+          "c_type": "double[4]",
+          "offset": 32
+        },
+        {
+          "name": "correlation",
+          "c_type": "double[4]",
+          "offset": 64
+        },
+        {
+          "name": "variance_sum_of_squares",
+          "c_type": "double[4]",
+          "offset": 96
+        },
+        {
+          "name": "inverse_difference_moment",
+          "c_type": "double[4]",
+          "offset": 128
+        },
+        {
+          "name": "sum_average",
+          "c_type": "double[4]",
+          "offset": 160
+        },
+        {
+          "name": "sum_variance",
+          "c_type": "double[4]",
+          "offset": 192
+        },
+        {
+          "name": "sum_entropy",
+          "c_type": "double[4]",
+          "offset": 224
+        },
+        {
+          "name": "entropy",
+          "c_type": "double[4]",
+          "offset": 256
+        },
+        {
+          "name": "difference_variance",
+          "c_type": "double[4]",
+          "offset": 288
+        },
+        {
+          "name": "difference_entropy",
+          "c_type": "double[4]",
+          "offset": 320
+        },
+        {
+          "name": "measure_of_correlation_1",
+          "c_type": "double[4]",
+          "offset": 352
+        },
+        {
+          "name": "measure_of_correlation_2",
+          "c_type": "double[4]",
+          "offset": 384
+        },
+        {
+          "name": "maximum_correlation_coefficient",
+          "c_type": "double[4]",
+          "offset": 416
+        }
+      ]
+    },
+    {
+      "name": "_ChannelMoments",
+      "kind": "struct",
+      "size": 128,
+      "align": 8,
+      "fields": [
+        {
+          "name": "invariant",
+          "c_type": "double[9]",
+          "offset": 0
+        },
+        {
+          "name": "centroid",
+          "c_type": "PointInfo",
+          "offset": 72
+        },
+        {
+          "name": "ellipse_axis",
+          "c_type": "PointInfo",
+          "offset": 88
+        },
+        {
+          "name": "ellipse_angle",
+          "c_type": "double",
+          "offset": 104
+        },
+        {
+          "name": "ellipse_eccentricity",
+          "c_type": "double",
+          "offset": 112
+        },
+        {
+          "name": "ellipse_intensity",
+          "c_type": "double",
+          "offset": 120
+        }
+      ]
+    },
+    {
+      "name": "_ChannelPerceptualHash",
+      "kind": "struct",
+      "size": 696,
+      "align": 8,
+      "fields": [
+        {
+          "name": "srgb_hu_phash",
+          "c_type": "double[9]",
+          "offset": 0
+        },
+        {
+          "name": "hclp_hu_phash",
+          "c_type": "double[9]",
+          "offset": 72
+        },
+        {
+          "name": "number_colorspaces",
+          "c_type": "size_t",
+          "offset": 144
+        },
+        {
+          "name": "colorspace",
+          "c_type": "ColorspaceType[7]",
+          "offset": 152
+        },
+        {
+          "name": "phash",
+          "c_type": "double[7][9]",
+          "offset": 184
+        },
+        {
+          "name": "number_channels",
+          "c_type": "size_t",
+          "offset": 688
+        }
+      ]
+    },
+    {
+      "name": "_ChannelStatistics",
+      "kind": "struct",
+      "size": 208,
+      "align": 16,
+      "fields": [
+        {
+          "name": "depth",
+          "c_type": "size_t",
+          "offset": 0
+        },
+        {
+          "name": "area",
+          "c_type": "double",
+          "offset": 8
+        },
+        {
+          "name": "minima",
+          "c_type": "double",
+          "offset": 16
+        },
+        {
+          "name": "maxima",
+          "c_type": "double",
+          "offset": 24
+        },
+        {
+          "name": "sum",
+          "c_type": "double",
+          "offset": 32
+        },
+        {
+          "name": "sum_squared",
+          "c_type": "double",
+          "offset": 40
+        },
+        {
+          "name": "sum_cubed",
+          "c_type": "double",
+          "offset": 48
+        },
+        {
+          "name": "sum_fourth_power",
+          "c_type": "double",
+          "offset": 56
+        },
+        {
+          "name": "mean",
+          "c_type": "double",
+          "offset": 64
+        },
+        {
+          "name": "variance",
+          "c_type": "double",
+          "offset": 72
+        },
+        {
+          "name": "standard_deviation",
+          "c_type": "double",
+          "offset": 80
+        },
+        {
+          "name": "kurtosis",
+          "c_type": "double",
+          "offset": 88
+        },
+        {
+          "name": "skewness",
+          "c_type": "double",
+          "offset": 96
+        },
+        {
+          "name": "entropy",
+          "c_type": "double",
+          "offset": 104
+        },
+        {
+          "name": "median",
+          "c_type": "double",
+          "offset": 112
+        },
+        {
+          "name": "sumLD",
+          "c_type": "long double",
+          "offset": 128
+        },
+        {
+          "name": "M1",
+          "c_type": "long double",
+          "offset": 144
+        },
+        {
+          "name": "M2",
+          "c_type": "long double",
+          "offset": 160
+        },
+        {
+          "name": "M3",
+          "c_type": "long double",
+          "offset": 176
+        },
+        {
+          "name": "M4",
+          "c_type": "long double",
+          "offset": 192
+        }
+      ]
+    },
+    {
+      "name": "_ChromaticityInfo",
+      "kind": "struct",
+      "size": 96,
+      "align": 8,
+      "fields": [
+        {
+          "name": "red_primary",
+          "c_type": "PrimaryInfo",
+          "offset": 0
+        },
+        {
+          "name": "green_primary",
+          "c_type": "PrimaryInfo",
+          "offset": 24
+        },
+        {
+          "name": "blue_primary",
+          "c_type": "PrimaryInfo",
+          "offset": 48
+        },
+        {
+          "name": "white_point",
+          "c_type": "PrimaryInfo",
+          "offset": 72
+        }
+      ]
+    },
+    {
+      "name": "_CoderInfo",
+      "kind": "struct",
+      "size": 40,
+      "align": 8,
+      "fields": [
+        {
+          "name": "path",
+          "c_type": "char *",
+          "offset": 0
+        },
+        {
+          "name": "magick",
+          "c_type": "char *",
+          "offset": 8
+        },
+        {
+          "name": "name",
+          "c_type": "char *",
+          "offset": 16
+        },
+        {
+          "name": "exempt",
+          "c_type": "MagickBooleanType",
+          "offset": 24
+        },
+        {
+          "name": "stealth",
+          "c_type": "MagickBooleanType",
+          "offset": 28
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 32
+        }
+      ]
+    },
+    {
+      "name": "_ColorInfo",
+      "kind": "struct",
+      "size": 128,
+      "align": 8,
+      "fields": [
+        {
+          "name": "path",
+          "c_type": "char *",
+          "offset": 0
+        },
+        {
+          "name": "name",
+          "c_type": "char *",
+          "offset": 8
+        },
+        {
+          "name": "compliance",
+          "c_type": "ComplianceType",
+          "offset": 16
+        },
+        {
+          "name": "color",
+          "c_type": "PixelInfo",
+          "offset": 24
+        },
+        {
+          "name": "exempt",
+          "c_type": "MagickBooleanType",
+          "offset": 112
+        },
+        {
+          "name": "stealth",
+          "c_type": "MagickBooleanType",
+          "offset": 116
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 120
+        }
+      ]
+    },
+    {
+      "name": "_ConfigureInfo",
+      "kind": "struct",
+      "size": 40,
+      "align": 8,
+      "fields": [
+        {
+          "name": "path",
+          "c_type": "char *",
+          "offset": 0
+        },
+        {
+          "name": "name",
+          "c_type": "char *",
+          "offset": 8
+        },
+        {
+          "name": "value",
+          "c_type": "char *",
+          "offset": 16
+        },
+        {
+          "name": "exempt",
+          "c_type": "MagickBooleanType",
+          "offset": 24
+        },
+        {
+          "name": "stealth",
+          "c_type": "MagickBooleanType",
+          "offset": 28
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 32
+        }
+      ]
+    },
+    {
+      "name": "_DelegateInfo",
+      "kind": "struct",
+      "size": 72,
+      "align": 8,
+      "fields": [
+        {
+          "name": "path",
+          "c_type": "char *",
+          "offset": 0
+        },
+        {
+          "name": "decode",
+          "c_type": "char *",
+          "offset": 8
+        },
+        {
+          "name": "encode",
+          "c_type": "char *",
+          "offset": 16
+        },
+        {
+          "name": "commands",
+          "c_type": "char *",
+          "offset": 24
+        },
+        {
+          "name": "mode",
+          "c_type": "ssize_t",
+          "offset": 32
+        },
+        {
+          "name": "thread_support",
+          "c_type": "MagickBooleanType",
+          "offset": 40
+        },
+        {
+          "name": "spawn",
+          "c_type": "MagickBooleanType",
+          "offset": 44
+        },
+        {
+          "name": "stealth",
+          "c_type": "MagickBooleanType",
+          "offset": 48
+        },
+        {
+          "name": "semaphore",
+          "c_type": "SemaphoreInfo *",
+          "offset": 56
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 64
+        }
+      ]
+    },
+    {
+      "name": "_DrawInfo",
+      "kind": "struct",
+      "size": 1144,
+      "align": 8,
+      "fields": [
+        {
+          "name": "primitive",
+          "c_type": "char *",
+          "offset": 0
+        },
+        {
+          "name": "geometry",
+          "c_type": "char *",
+          "offset": 8
+        },
+        {
+          "name": "viewbox",
+          "c_type": "RectangleInfo",
+          "offset": 16
+        },
+        {
+          "name": "affine",
+          "c_type": "AffineMatrix",
+          "offset": 48
+        },
+        {
+          "name": "fill",
+          "c_type": "PixelInfo",
+          "offset": 96
+        },
+        {
+          "name": "stroke",
+          "c_type": "PixelInfo",
+          "offset": 184
+        },
+        {
+          "name": "undercolor",
+          "c_type": "PixelInfo",
+          "offset": 272
+        },
+        {
+          "name": "border_color",
+          "c_type": "PixelInfo",
+          "offset": 360
+        },
+        {
+          "name": "fill_pattern",
+          "c_type": "Image *",
+          "offset": 448
+        },
+        {
+          "name": "stroke_pattern",
+          "c_type": "Image *",
+          "offset": 456
+        },
+        {
+          "name": "stroke_width",
+          "c_type": "double",
+          "offset": 464
+        },
+        {
+          "name": "gradient",
+          "c_type": "GradientInfo",
+          "offset": 472
+        },
+        {
+          "name": "stroke_antialias",
+          "c_type": "MagickBooleanType",
+          "offset": 624
+        },
+        {
+          "name": "text_antialias",
+          "c_type": "MagickBooleanType",
+          "offset": 628
+        },
+        {
+          "name": "fill_rule",
+          "c_type": "FillRule",
+          "offset": 632
+        },
+        {
+          "name": "linecap",
+          "c_type": "LineCap",
+          "offset": 636
+        },
+        {
+          "name": "linejoin",
+          "c_type": "LineJoin",
+          "offset": 640
+        },
+        {
+          "name": "miterlimit",
+          "c_type": "size_t",
+          "offset": 648
+        },
+        {
+          "name": "dash_offset",
+          "c_type": "double",
+          "offset": 656
+        },
+        {
+          "name": "decorate",
+          "c_type": "DecorationType",
+          "offset": 664
+        },
+        {
+          "name": "compose",
+          "c_type": "CompositeOperator",
+          "offset": 668
+        },
+        {
+          "name": "text",
+          "c_type": "char *",
+          "offset": 672
+        },
+        {
+          "name": "font",
+          "c_type": "char *",
+          "offset": 680
+        },
+        {
+          "name": "metrics",
+          "c_type": "char *",
+          "offset": 688
+        },
+        {
+          "name": "family",
+          "c_type": "char *",
+          "offset": 696
+        },
+        {
+          "name": "face",
+          "c_type": "size_t",
+          "offset": 704
+        },
+        {
+          "name": "style",
+          "c_type": "StyleType",
+          "offset": 712
+        },
+        {
+          "name": "stretch",
+          "c_type": "StretchType",
+          "offset": 716
+        },
+        {
+          "name": "weight",
+          "c_type": "size_t",
+          "offset": 720
+        },
+        {
+          "name": "encoding",
+          "c_type": "char *",
+          "offset": 728
+        },
+        {
+          "name": "pointsize",
+          "c_type": "double",
+          "offset": 736
+        },
+        {
+          "name": "density",
+          "c_type": "char *",
+          "offset": 744
+        },
+        {
+          "name": "align",
+          "c_type": "AlignType",
+          "offset": 752
+        },
+        {
+          "name": "gravity",
+          "c_type": "GravityType",
+          "offset": 756
+        },
+        {
+          "name": "server_name",
+          "c_type": "char *",
+          "offset": 760
+        },
+        {
+          "name": "dash_pattern",
+          "c_type": "double *",
+          "offset": 768
+        },
+        {
+          "name": "clip_mask",
+          "c_type": "char *",
+          "offset": 776
+        },
+        {
+          "name": "bounds",
+          "c_type": "SegmentInfo",
+          "offset": 784
+        },
+        {
+          "name": "clip_units",
+          "c_type": "ClipPathUnits",
+          "offset": 816
+        },
+        {
+          "name": "alpha",
+          "c_type": "Quantum",
+          "offset": 168
+        },
+        {
+          "name": "render",
+          "c_type": "MagickBooleanType",
+          "offset": 824
+        },
+        {
+          "name": "element_reference",
+          "c_type": "ElementReference",
+          "offset": 832
+        },
+        {
+          "name": "kerning",
+          "c_type": "double",
+          "offset": 1024
+        },
+        {
+          "name": "interword_spacing",
+          "c_type": "double",
+          "offset": 1032
+        },
+        {
+          "name": "interline_spacing",
+          "c_type": "double",
+          "offset": 1040
+        },
+        {
+          "name": "direction",
+          "c_type": "DirectionType",
+          "offset": 1048
+        },
+        {
+          "name": "debug",
+          "c_type": "MagickBooleanType",
+          "offset": 564
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 616
+        },
+        {
+          "name": "fill_alpha",
+          "c_type": "double",
+          "offset": 1064
+        },
+        {
+          "name": "stroke_alpha",
+          "c_type": "double",
+          "offset": 1072
+        },
+        {
+          "name": "clip_path",
+          "c_type": "MagickBooleanType",
+          "offset": 1080
+        },
+        {
+          "name": "clipping_mask",
+          "c_type": "Image *",
+          "offset": 1088
+        },
+        {
+          "name": "compliance",
+          "c_type": "ComplianceType",
+          "offset": 1096
+        },
+        {
+          "name": "composite_mask",
+          "c_type": "Image *",
+          "offset": 1104
+        },
+        {
+          "name": "id",
+          "c_type": "char *",
+          "offset": 832
+        },
+        {
+          "name": "word_break",
+          "c_type": "WordBreakType",
+          "offset": 1120
+        },
+        {
+          "name": "image_info",
+          "c_type": "ImageInfo *",
+          "offset": 1128
+        },
+        {
+          "name": "macro_expansion",
+          "c_type": "size_t *",
+          "offset": 1136
+        }
+      ]
+    },
+    {
+      "name": "_ElementReference",
+      "kind": "struct",
+      "size": 192,
+      "align": 8,
+      "fields": [
+        {
+          "name": "id",
+          "c_type": "char *",
+          "offset": 0
+        },
+        {
+          "name": "type",
+          "c_type": "ReferenceType",
+          "offset": 8
+        },
+        {
+          "name": "gradient",
+          "c_type": "GradientInfo",
+          "offset": 16
+        },
+        {
+          "name": "previous",
+          "c_type": "struct _ElementReference *",
+          "offset": 168
+        },
+        {
+          "name": "next",
+          "c_type": "struct _ElementReference *",
+          "offset": 176
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 160
+        }
+      ]
+    },
+    {
+      "name": "_ErrorInfo",
+      "kind": "struct",
+      "size": 24,
+      "align": 8,
+      "fields": [
+        {
+          "name": "mean_error_per_pixel",
+          "c_type": "double",
+          "offset": 0
+        },
+        {
+          "name": "normalized_mean_error",
+          "c_type": "double",
+          "offset": 8
+        },
+        {
+          "name": "normalized_maximum_error",
+          "c_type": "double",
+          "offset": 16
+        }
+      ]
+    },
+    {
+      "name": "_ExceptionInfo",
+      "kind": "struct",
+      "size": 56,
+      "align": 8,
+      "fields": [
+        {
+          "name": "severity",
+          "c_type": "ExceptionType",
+          "offset": 0
+        },
+        {
+          "name": "error_number",
+          "c_type": "int",
+          "offset": 4
+        },
+        {
+          "name": "reason",
+          "c_type": "char *",
+          "offset": 8
+        },
+        {
+          "name": "description",
+          "c_type": "char *",
+          "offset": 16
+        },
+        {
+          "name": "exceptions",
+          "c_type": "void *",
+          "offset": 24
+        },
+        {
+          "name": "relinquish",
+          "c_type": "MagickBooleanType",
+          "offset": 32
+        },
+        {
+          "name": "semaphore",
+          "c_type": "SemaphoreInfo *",
+          "offset": 40
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 48
+        }
+      ]
+    },
+    {
+      "name": "_FrameInfo",
+      "kind": "struct",
+      "size": 48,
+      "align": 8,
+      "fields": [
+        {
+          "name": "width",
+          "c_type": "size_t",
+          "offset": 0
+        },
+        {
+          "name": "height",
+          "c_type": "size_t",
+          "offset": 8
+        },
+        {
+          "name": "x",
+          "c_type": "ssize_t",
+          "offset": 16
+        },
+        {
+          "name": "y",
+          "c_type": "ssize_t",
+          "offset": 24
+        },
+        {
+          "name": "inner_bevel",
+          "c_type": "ssize_t",
+          "offset": 32
+        },
+        {
+          "name": "outer_bevel",
+          "c_type": "ssize_t",
+          "offset": 40
+        }
+      ]
+    },
+    {
+      "name": "_G_fpos64_t",
+      "kind": "struct",
+      "size": 16,
+      "align": 8,
+      "fields": [
+        {
+          "name": "__pos",
+          "c_type": "__off64_t",
+          "offset": 0
+        },
+        {
+          "name": "__state",
+          "c_type": "__mbstate_t",
+          "offset": 8
+        }
+      ]
+    },
+    {
+      "name": "_G_fpos_t",
+      "kind": "struct",
+      "size": 16,
+      "align": 8,
+      "fields": [
+        {
+          "name": "__pos",
+          "c_type": "__off_t",
+          "offset": 0
+        },
+        {
+          "name": "__state",
+          "c_type": "__mbstate_t",
+          "offset": 8
+        }
+      ]
+    },
+    {
+      "name": "_GeometryInfo",
+      "kind": "struct",
+      "size": 40,
+      "align": 8,
+      "fields": [
+        {
+          "name": "rho",
+          "c_type": "double",
+          "offset": 0
+        },
+        {
+          "name": "sigma",
+          "c_type": "double",
+          "offset": 8
+        },
+        {
+          "name": "xi",
+          "c_type": "double",
+          "offset": 16
+        },
+        {
+          "name": "psi",
+          "c_type": "double",
+          "offset": 24
+        },
+        {
+          "name": "chi",
+          "c_type": "double",
+          "offset": 32
+        }
+      ]
+    },
+    {
+      "name": "_GradientInfo",
+      "kind": "struct",
+      "size": 152,
+      "align": 8,
+      "fields": [
+        {
+          "name": "type",
+          "c_type": "GradientType",
+          "offset": 0
+        },
+        {
+          "name": "bounding_box",
+          "c_type": "RectangleInfo",
+          "offset": 8
+        },
+        {
+          "name": "gradient_vector",
+          "c_type": "SegmentInfo",
+          "offset": 40
+        },
+        {
+          "name": "stops",
+          "c_type": "StopInfo *",
+          "offset": 72
+        },
+        {
+          "name": "number_stops",
+          "c_type": "size_t",
+          "offset": 80
+        },
+        {
+          "name": "spread",
+          "c_type": "SpreadMethod",
+          "offset": 88
+        },
+        {
+          "name": "debug",
+          "c_type": "MagickBooleanType",
+          "offset": 92
+        },
+        {
+          "name": "center",
+          "c_type": "PointInfo",
+          "offset": 96
+        },
+        {
+          "name": "radii",
+          "c_type": "PointInfo",
+          "offset": 112
+        },
+        {
+          "name": "radius",
+          "c_type": "double",
+          "offset": 128
+        },
+        {
+          "name": "angle",
+          "c_type": "double",
+          "offset": 136
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 144
+        }
+      ]
+    },
+    {
+      "name": "_IO_FILE",
+      "kind": "struct",
+      "size": 216,
+      "align": 8,
+      "fields": [
+        {
+          "name": "_flags",
+          "c_type": "int",
+          "offset": 0
+        },
+        {
+          "name": "_IO_read_ptr",
+          "c_type": "char *",
+          "offset": 8
+        },
+        {
+          "name": "_IO_read_end",
+          "c_type": "char *",
+          "offset": 16
+        },
+        {
+          "name": "_IO_read_base",
+          "c_type": "char *",
+          "offset": 24
+        },
+        {
+          "name": "_IO_write_base",
+          "c_type": "char *",
+          "offset": 32
+        },
+        {
+          "name": "_IO_write_ptr",
+          "c_type": "char *",
+          "offset": 40
+        },
+        {
+          "name": "_IO_write_end",
+          "c_type": "char *",
+          "offset": 48
+        },
+        {
+          "name": "_IO_buf_base",
+          "c_type": "char *",
+          "offset": 56
+        },
+        {
+          "name": "_IO_buf_end",
+          "c_type": "char *",
+          "offset": 64
+        },
+        {
+          "name": "_IO_save_base",
+          "c_type": "char *",
+          "offset": 72
+        },
+        {
+          "name": "_IO_backup_base",
+          "c_type": "char *",
+          "offset": 80
+        },
+        {
+          "name": "_IO_save_end",
+          "c_type": "char *",
+          "offset": 88
+        },
+        {
+          "name": "_markers",
+          "c_type": "struct _IO_marker *",
+          "offset": 96
+        },
+        {
+          "name": "_chain",
+          "c_type": "struct _IO_FILE *",
+          "offset": 104
+        },
+        {
+          "name": "_fileno",
+          "c_type": "int",
+          "offset": 112
+        },
+        {
+          "name": "_flags2",
+          "c_type": "int",
+          "offset": 116
+        },
+        {
+          "name": "_old_offset",
+          "c_type": "__off_t",
+          "offset": 120
+        },
+        {
+          "name": "_cur_column",
+          "c_type": "unsigned short",
+          "offset": 128
+        },
+        {
+          "name": "_vtable_offset",
+          "c_type": "signed char",
+          "offset": 130
+        },
+        {
+          "name": "_shortbuf",
+          "c_type": "char[1]",
+          "offset": 131
+        },
+        {
+          "name": "_lock",
+          "c_type": "_IO_lock_t *",
+          "offset": 136
+        },
+        {
+          "name": "_offset",
+          "c_type": "__off64_t",
+          "offset": 144
+        },
+        {
+          "name": "_codecvt",
+          "c_type": "struct _IO_codecvt *",
+          "offset": 152
+        },
+        {
+          "name": "_wide_data",
+          "c_type": "struct _IO_wide_data *",
+          "offset": 160
+        },
+        {
+          "name": "_freeres_list",
+          "c_type": "struct _IO_FILE *",
+          "offset": 168
+        },
+        {
+          "name": "_freeres_buf",
+          "c_type": "void *",
+          "offset": 176
+        },
+        {
+          "name": "__pad5",
+          "c_type": "size_t",
+          "offset": 184
+        },
+        {
+          "name": "_mode",
+          "c_type": "int",
+          "offset": 192
+        },
+        {
+          "name": "_unused2",
+          "c_type": "char[20]",
+          "offset": 196
+        }
+      ]
+    },
+    {
+      "name": "_IO_cookie_io_functions_t",
+      "kind": "struct",
+      "size": 32,
+      "align": 8,
+      "fields": [
+        {
+          "name": "read",
+          "c_type": "cookie_read_function_t *",
+          "offset": 0
+        },
+        {
+          "name": "write",
+          "c_type": "cookie_write_function_t *",
+          "offset": 8
+        },
+        {
+          "name": "seek",
+          "c_type": "cookie_seek_function_t *",
+          "offset": 16
+        },
+        {
+          "name": "close",
+          "c_type": "cookie_close_function_t *",
+          "offset": 24
+        }
+      ]
+    },
+    {
+      "name": "_Image",
+      "kind": "struct",
+      "size": 13512,
+      "align": 8,
+      "fields": [
+        {
+          "name": "storage_class",
+          "c_type": "ClassType",
+          "offset": 0
+        },
+        {
+          "name": "colorspace",
+          "c_type": "ColorspaceType",
+          "offset": 4
+        },
+        {
+          "name": "compression",
+          "c_type": "CompressionType",
+          "offset": 8
+        },
+        {
+          "name": "quality",
+          "c_type": "size_t",
+          "offset": 16
+        },
+        {
+          "name": "orientation",
+          "c_type": "OrientationType",
+          "offset": 24
+        },
+        {
+          "name": "taint",
+          "c_type": "MagickBooleanType",
+          "offset": 28
+        },
+        {
+          "name": "columns",
+          "c_type": "size_t",
+          "offset": 32
+        },
+        {
+          "name": "rows",
+          "c_type": "size_t",
+          "offset": 40
+        },
+        {
+          "name": "depth",
+          "c_type": "size_t",
+          "offset": 48
+        },
+        {
+          "name": "colors",
+          "c_type": "size_t",
+          "offset": 56
+        },
+        {
+          "name": "colormap",
+          "c_type": "PixelInfo *",
+          "offset": 64
+        },
+        {
+          "name": "alpha_color",
+          "c_type": "PixelInfo",
+          "offset": 72
+        },
+        {
+          "name": "background_color",
+          "c_type": "PixelInfo",
+          "offset": 160
+        },
+        {
+          "name": "border_color",
+          "c_type": "PixelInfo",
+          "offset": 248
+        },
+        {
+          "name": "transparent_color",
+          "c_type": "PixelInfo",
+          "offset": 336
+        },
+        {
+          "name": "gamma",
+          "c_type": "double",
+          "offset": 424
+        },
+        {
+          "name": "chromaticity",
+          "c_type": "ChromaticityInfo",
+          "offset": 432
+        },
+        {
+          "name": "rendering_intent",
+          "c_type": "RenderingIntent",
+          "offset": 528
+        },
+        {
+          "name": "profiles",
+          "c_type": "void *",
+          "offset": 536
+        },
+        {
+          "name": "units",
+          "c_type": "ResolutionType",
+          "offset": 544
+        },
+        {
+          "name": "montage",
+          "c_type": "char *",
+          "offset": 552
+        },
+        {
+          "name": "directory",
+          "c_type": "char *",
+          "offset": 560
+        },
+        {
+          "name": "geometry",
+          "c_type": "char *",
+          "offset": 568
+        },
+        {
+          "name": "offset",
+          "c_type": "ssize_t",
+          "offset": 576
+        },
+        {
+          "name": "resolution",
+          "c_type": "PointInfo",
+          "offset": 584
+        },
+        {
+          "name": "page",
+          "c_type": "RectangleInfo",
+          "offset": 600
+        },
+        {
+          "name": "extract_info",
+          "c_type": "RectangleInfo",
+          "offset": 632
+        },
+        {
+          "name": "fuzz",
+          "c_type": "double",
+          "offset": 88
+        },
+        {
+          "name": "filter",
+          "c_type": "FilterType",
+          "offset": 672
+        },
+        {
+          "name": "intensity",
+          "c_type": "PixelIntensityMethod",
+          "offset": 676
+        },
+        {
+          "name": "interlace",
+          "c_type": "InterlaceType",
+          "offset": 680
+        },
+        {
+          "name": "endian",
+          "c_type": "EndianType",
+          "offset": 684
+        },
+        {
+          "name": "gravity",
+          "c_type": "GravityType",
+          "offset": 688
+        },
+        {
+          "name": "compose",
+          "c_type": "CompositeOperator",
+          "offset": 692
+        },
+        {
+          "name": "dispose",
+          "c_type": "DisposeType",
+          "offset": 696
+        },
+        {
+          "name": "scene",
+          "c_type": "size_t",
+          "offset": 704
+        },
+        {
+          "name": "delay",
+          "c_type": "size_t",
+          "offset": 712
+        },
+        {
+          "name": "duration",
+          "c_type": "size_t",
+          "offset": 720
+        },
+        {
+          "name": "ticks_per_second",
+          "c_type": "ssize_t",
+          "offset": 728
+        },
+        {
+          "name": "iterations",
+          "c_type": "size_t",
+          "offset": 736
+        },
+        {
+          "name": "total_colors",
+          "c_type": "size_t",
+          "offset": 744
+        },
+        {
+          "name": "start_loop",
+          "c_type": "ssize_t",
+          "offset": 752
+        },
+        {
+          "name": "interpolate",
+          "c_type": "PixelInterpolateMethod",
+          "offset": 760
+        },
+        {
+          "name": "black_point_compensation",
+          "c_type": "MagickBooleanType",
+          "offset": 764
+        },
+        {
+          "name": "tile_offset",
+          "c_type": "RectangleInfo",
+          "offset": 768
+        },
+        {
+          "name": "type",
+          "c_type": "ImageType",
+          "offset": 800
+        },
+        {
+          "name": "dither",
+          "c_type": "MagickBooleanType",
+          "offset": 804
+        },
+        {
+          "name": "extent",
+          "c_type": "MagickSizeType",
+          "offset": 808
+        },
+        {
+          "name": "ping",
+          "c_type": "MagickBooleanType",
+          "offset": 816
+        },
+        {
+          "name": "read_mask",
+          "c_type": "MagickBooleanType",
+          "offset": 820
+        },
+        {
+          "name": "write_mask",
+          "c_type": "MagickBooleanType",
+          "offset": 824
+        },
+        {
+          "name": "alpha_trait",
+          "c_type": "PixelTrait",
+          "offset": 80
+        },
+        {
+          "name": "number_channels",
+          "c_type": "size_t",
+          "offset": 832
+        },
+        {
+          "name": "number_meta_channels",
+          "c_type": "size_t",
+          "offset": 840
+        },
+        {
+          "name": "metacontent_extent",
+          "c_type": "size_t",
+          "offset": 848
+        },
+        {
+          "name": "channel_mask",
+          "c_type": "ChannelType",
+          "offset": 856
+        },
+        {
+          "name": "channel_map",
+          "c_type": "PixelChannelMap *",
+          "offset": 864
+        },
+        {
+          "name": "cache",
+          "c_type": "void *",
+          "offset": 872
+        },
+        {
+          "name": "error",
+          "c_type": "ErrorInfo",
+          "offset": 880
+        },
+        {
+          "name": "timer",
+          "c_type": "TimerInfo",
+          "offset": 904
+        },
+        {
+          "name": "progress_monitor",
+          "c_type": "MagickProgressMonitor",
+          "offset": 968
+        },
+        {
+          "name": "client_data",
+          "c_type": "void *",
+          "offset": 976
+        },
+        {
+          "name": "ascii85",
+          "c_type": "Ascii85Info *",
+          "offset": 984
+        },
+        {
+          "name": "generic_profile",
+          "c_type": "ProfileInfo *",
+          "offset": 992
+        },
+        {
+          "name": "properties",
+          "c_type": "void *",
+          "offset": 1000
+        },
+        {
+          "name": "artifacts",
+          "c_type": "void *",
+          "offset": 1008
+        },
+        {
+          "name": "filename",
+          "c_type": "char[4096]",
+          "offset": 1016
+        },
+        {
+          "name": "magick_filename",
+          "c_type": "char[4096]",
+          "offset": 5112
+        },
+        {
+          "name": "magick",
+          "c_type": "char[4096]",
+          "offset": 9208
+        },
+        {
+          "name": "magick_columns",
+          "c_type": "size_t",
+          "offset": 13304
+        },
+        {
+          "name": "magick_rows",
+          "c_type": "size_t",
+          "offset": 13312
+        },
+        {
+          "name": "blob",
+          "c_type": "BlobInfo *",
+          "offset": 13320
+        },
+        {
+          "name": "timestamp",
+          "c_type": "time_t",
+          "offset": 13328
+        },
+        {
+          "name": "debug",
+          "c_type": "MagickBooleanType",
+          "offset": 13336
+        },
+        {
+          "name": "reference_count",
+          "c_type": "ssize_t",
+          "offset": 13344
+        },
+        {
+          "name": "semaphore",
+          "c_type": "SemaphoreInfo *",
+          "offset": 13352
+        },
+        {
+          "name": "image_info",
+          "c_type": "struct _ImageInfo *",
+          "offset": 13360
+        },
+        {
+          "name": "list",
+          "c_type": "struct _Image *",
+          "offset": 13368
+        },
+        {
+          "name": "previous",
+          "c_type": "struct _Image *",
+          "offset": 13376
+        },
+        {
+          "name": "next",
+          "c_type": "struct _Image *",
+          "offset": 13384
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 960
+        },
+        {
+          "name": "matte_color",
+          "c_type": "PixelInfo",
+          "offset": 13400
+        },
+        {
+          "name": "composite_mask",
+          "c_type": "MagickBooleanType",
+          "offset": 13488
+        },
+        {
+          "name": "mask_trait",
+          "c_type": "PixelTrait",
+          "offset": 13492
+        },
+        {
+          "name": "channels",
+          "c_type": "ChannelType",
+          "offset": 13496
+        },
+        {
+          "name": "ttl",
+          "c_type": "time_t",
+          "offset": 13504
+        }
+      ]
+    },
+    {
+      "name": "_ImageInfo",
+      "kind": "struct",
+      "size": 13032,
+      "align": 8,
+      "fields": [
+        {
+          "name": "compression",
+          "c_type": "CompressionType",
+          "offset": 0
+        },
+        {
+          "name": "orientation",
+          "c_type": "OrientationType",
+          "offset": 4
+        },
+        {
+          "name": "temporary",
+          "c_type": "MagickBooleanType",
+          "offset": 8
+        },
+        {
+          "name": "adjoin",
+          "c_type": "MagickBooleanType",
+          "offset": 12
+        },
+        {
+          "name": "affirm",
+          "c_type": "MagickBooleanType",
+          "offset": 16
+        },
+        {
+          "name": "antialias",
+          "c_type": "MagickBooleanType",
+          "offset": 20
+        },
+        {
+          "name": "size",
+          "c_type": "char *",
+          "offset": 24
+        },
+        {
+          "name": "extract",
+          "c_type": "char *",
+          "offset": 32
+        },
+        {
+          "name": "page",
+          "c_type": "char *",
+          "offset": 40
+        },
+        {
+          "name": "scenes",
+          "c_type": "char *",
+          "offset": 48
+        },
+        {
+          "name": "scene",
+          "c_type": "size_t",
+          "offset": 56
+        },
+        {
+          "name": "number_scenes",
+          "c_type": "size_t",
+          "offset": 64
+        },
+        {
+          "name": "depth",
+          "c_type": "size_t",
+          "offset": 72
+        },
+        {
+          "name": "interlace",
+          "c_type": "InterlaceType",
+          "offset": 80
+        },
+        {
+          "name": "endian",
+          "c_type": "EndianType",
+          "offset": 84
+        },
+        {
+          "name": "units",
+          "c_type": "ResolutionType",
+          "offset": 88
+        },
+        {
+          "name": "quality",
+          "c_type": "size_t",
+          "offset": 96
+        },
+        {
+          "name": "sampling_factor",
+          "c_type": "char *",
+          "offset": 104
+        },
+        {
+          "name": "server_name",
+          "c_type": "char *",
+          "offset": 112
+        },
+        {
+          "name": "font",
+          "c_type": "char *",
+          "offset": 120
+        },
+        {
+          "name": "texture",
+          "c_type": "char *",
+          "offset": 128
+        },
+        {
+          "name": "density",
+          "c_type": "char *",
+          "offset": 136
+        },
+        {
+          "name": "pointsize",
+          "c_type": "double",
+          "offset": 144
+        },
+        {
+          "name": "fuzz",
+          "c_type": "double",
+          "offset": 152
+        },
+        {
+          "name": "alpha_color",
+          "c_type": "PixelInfo",
+          "offset": 160
+        },
+        {
+          "name": "background_color",
+          "c_type": "PixelInfo",
+          "offset": 248
+        },
+        {
+          "name": "border_color",
+          "c_type": "PixelInfo",
+          "offset": 336
+        },
+        {
+          "name": "transparent_color",
+          "c_type": "PixelInfo",
+          "offset": 424
+        },
+        {
+          "name": "dither",
+          "c_type": "MagickBooleanType",
+          "offset": 512
+        },
+        {
+          "name": "monochrome",
+          "c_type": "MagickBooleanType",
+          "offset": 516
+        },
+        {
+          "name": "colorspace",
+          "c_type": "ColorspaceType",
+          "offset": 164
+        },
+        {
+          "name": "compose",
+          "c_type": "CompositeOperator",
+          "offset": 524
+        },
+        {
+          "name": "type",
+          "c_type": "ImageType",
+          "offset": 528
+        },
+        {
+          "name": "ping",
+          "c_type": "MagickBooleanType",
+          "offset": 532
+        },
+        {
+          "name": "verbose",
+          "c_type": "MagickBooleanType",
+          "offset": 536
+        },
+        {
+          "name": "channel",
+          "c_type": "ChannelType",
+          "offset": 540
+        },
+        {
+          "name": "options",
+          "c_type": "void *",
+          "offset": 544
+        },
+        {
+          "name": "profile",
+          "c_type": "void *",
+          "offset": 552
+        },
+        {
+          "name": "synchronize",
+          "c_type": "MagickBooleanType",
+          "offset": 560
+        },
+        {
+          "name": "progress_monitor",
+          "c_type": "MagickProgressMonitor",
+          "offset": 568
+        },
+        {
+          "name": "client_data",
+          "c_type": "void *",
+          "offset": 576
+        },
+        {
+          "name": "cache",
+          "c_type": "void *",
+          "offset": 584
+        },
+        {
+          "name": "stream",
+          "c_type": "StreamHandler",
+          "offset": 592
+        },
+        {
+          "name": "file",
+          "c_type": "FILE *",
+          "offset": 600
+        },
+        {
+          "name": "blob",
+          "c_type": "void *",
+          "offset": 608
+        },
+        {
+          "name": "length",
+          "c_type": "size_t",
+          "offset": 616
+        },
+        {
+          "name": "magick",
+          "c_type": "char[4096]",
+          "offset": 624
+        },
+        {
+          "name": "unique",
+          "c_type": "char[4096]",
+          "offset": 4720
+        },
+        {
+          "name": "filename",
+          "c_type": "char[4096]",
+          "offset": 8816
+        },
+        {
+          "name": "debug",
+          "c_type": "MagickBooleanType",
+          "offset": 12912
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 12920
+        },
+        {
+          "name": "custom_stream",
+          "c_type": "CustomStreamInfo *",
+          "offset": 12928
+        },
+        {
+          "name": "matte_color",
+          "c_type": "PixelInfo",
+          "offset": 12936
+        },
+        {
+          "name": "coder_depth",
+          "c_type": "size_t",
+          "offset": 13024
+        }
+      ]
+    },
+    {
+      "name": "_KernelInfo",
+      "kind": "struct",
+      "size": 104,
+      "align": 8,
+      "fields": [
+        {
+          "name": "type",
+          "c_type": "KernelInfoType",
+          "offset": 0
+        },
+        {
+          "name": "width",
+          "c_type": "size_t",
+          "offset": 8
+        },
+        {
+          "name": "height",
+          "c_type": "size_t",
+          "offset": 16
+        },
+        {
+          "name": "x",
+          "c_type": "ssize_t",
+          "offset": 24
+        },
+        {
+          "name": "y",
+          "c_type": "ssize_t",
+          "offset": 32
+        },
+        {
+          "name": "values",
+          "c_type": "MagickRealType *",
+          "offset": 40
+        },
+        {
+          "name": "minimum",
+          "c_type": "double",
+          "offset": 48
+        },
+        {
+          "name": "maximum",
+          "c_type": "double",
+          "offset": 56
+        },
+        {
+          "name": "negative_range",
+          "c_type": "double",
+          "offset": 64
+        },
+        {
+          "name": "positive_range",
+          "c_type": "double",
+          "offset": 72
+        },
+        {
+          "name": "angle",
+          "c_type": "double",
+          "offset": 80
+        },
+        {
+          "name": "next",
+          "c_type": "struct _KernelInfo *",
+          "offset": 88
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 96
+        }
+      ]
+    },
+    {
+      "name": "_KernelProfileRecord",
+      "kind": "struct",
+      "size": 40,
+      "align": 8,
+      "fields": [
+        {
+          "name": "kernel_name",
+          "c_type": "char *",
+          "offset": 0
+        },
+        {
+          "name": "count",
+          "c_type": "unsigned long",
+          "offset": 8
+        },
+        {
+          "name": "max",
+          "c_type": "unsigned long",
+          "offset": 16
+        },
+        {
+          "name": "min",
+          "c_type": "unsigned long",
+          "offset": 24
+        },
+        {
+          "name": "total",
+          "c_type": "unsigned long",
+          "offset": 32
+        }
+      ]
+    },
+    {
+      "name": "_LocaleInfo",
+      "kind": "struct",
+      "size": 40,
+      "align": 8,
+      "fields": [
+        {
+          "name": "path",
+          "c_type": "char *",
+          "offset": 0
+        },
+        {
+          "name": "tag",
+          "c_type": "char *",
+          "offset": 8
+        },
+        {
+          "name": "message",
+          "c_type": "char *",
+          "offset": 16
+        },
+        {
+          "name": "stealth",
+          "c_type": "MagickBooleanType",
+          "offset": 24
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 32
+        }
+      ]
+    },
+    {
+      "name": "_MagickInfo",
+      "kind": "struct",
+      "size": 112,
+      "align": 8,
+      "fields": [
+        {
+          "name": "name",
+          "c_type": "char *",
+          "offset": 0
+        },
+        {
+          "name": "description",
+          "c_type": "char *",
+          "offset": 8
+        },
+        {
+          "name": "version",
+          "c_type": "char *",
+          "offset": 16
+        },
+        {
+          "name": "mime_type",
+          "c_type": "char *",
+          "offset": 24
+        },
+        {
+          "name": "note",
+          "c_type": "char *",
+          "offset": 32
+        },
+        {
+          "name": "module",
+          "c_type": "char *",
+          "offset": 40
+        },
+        {
+          "name": "decoder",
+          "c_type": "DecodeImageHandler *",
+          "offset": 48
+        },
+        {
+          "name": "encoder",
+          "c_type": "EncodeImageHandler *",
+          "offset": 56
+        },
+        {
+          "name": "image_info",
+          "c_type": "ImageInfo *",
+          "offset": 64
+        },
+        {
+          "name": "magick",
+          "c_type": "IsImageFormatHandler *",
+          "offset": 72
+        },
+        {
+          "name": "format_type",
+          "c_type": "MagickFormatType",
+          "offset": 80
+        },
+        {
+          "name": "flags",
+          "c_type": "MagickStatusType",
+          "offset": 84
+        },
+        {
+          "name": "semaphore",
+          "c_type": "SemaphoreInfo *",
+          "offset": 88
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 96
+        },
+        {
+          "name": "client_data",
+          "c_type": "void *",
+          "offset": 104
+        }
+      ]
+    },
+    {
+      "name": "_ModuleInfo",
+      "kind": "struct",
+      "size": 64,
+      "align": 8,
+      "fields": [
+        {
+          "name": "path",
+          "c_type": "char *",
+          "offset": 0
+        },
+        {
+          "name": "tag",
+          "c_type": "char *",
+          "offset": 8
+        },
+        {
+          "name": "handle",
+          "c_type": "void *",
+          "offset": 16
+        },
+        {
+          "name": "unregister_module",
+          "c_type": "void (*)(void)",
+          "offset": 24
+        },
+        {
+          "name": "register_module",
+          "c_type": "size_t (*)(void)",
+          "offset": 32
+        },
+        {
+          "name": "timestamp",
+          "c_type": "time_t",
+          "offset": 40
+        },
+        {
+          "name": "stealth",
+          "c_type": "MagickBooleanType",
+          "offset": 48
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 56
+        }
+      ]
+    },
+    {
+      "name": "_MontageInfo",
+      "kind": "struct",
+      "size": 4712,
+      "align": 8,
+      "fields": [
+        {
+          "name": "geometry",
+          "c_type": "char *",
+          "offset": 0
+        },
+        {
+          "name": "tile",
+          "c_type": "char *",
+          "offset": 8
+        },
+        {
+          "name": "title",
+          "c_type": "char *",
+          "offset": 16
+        },
+        {
+          "name": "frame",
+          "c_type": "char *",
+          "offset": 24
+        },
+        {
+          "name": "texture",
+          "c_type": "char *",
+          "offset": 32
+        },
+        {
+          "name": "font",
+          "c_type": "char *",
+          "offset": 40
+        },
+        {
+          "name": "pointsize",
+          "c_type": "double",
+          "offset": 48
+        },
+        {
+          "name": "border_width",
+          "c_type": "size_t",
+          "offset": 56
+        },
+        {
+          "name": "shadow",
+          "c_type": "MagickBooleanType",
+          "offset": 64
+        },
+        {
+          "name": "alpha_color",
+          "c_type": "PixelInfo",
+          "offset": 72
+        },
+        {
+          "name": "background_color",
+          "c_type": "PixelInfo",
+          "offset": 160
+        },
+        {
+          "name": "border_color",
+          "c_type": "PixelInfo",
+          "offset": 248
+        },
+        {
+          "name": "fill",
+          "c_type": "PixelInfo",
+          "offset": 336
+        },
+        {
+          "name": "stroke",
+          "c_type": "PixelInfo",
+          "offset": 424
+        },
+        {
+          "name": "gravity",
+          "c_type": "GravityType",
+          "offset": 512
+        },
+        {
+          "name": "filename",
+          "c_type": "char[4096]",
+          "offset": 516
+        },
+        {
+          "name": "debug",
+          "c_type": "MagickBooleanType",
+          "offset": 4612
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 4616
+        },
+        {
+          "name": "matte_color",
+          "c_type": "PixelInfo",
+          "offset": 4624
+        }
+      ]
+    },
+    {
+      "name": "_OffsetInfo",
+      "kind": "struct",
+      "size": 16,
+      "align": 8,
+      "fields": [
+        {
+          "name": "x",
+          "c_type": "ssize_t",
+          "offset": 0
+        },
+        {
+          "name": "y",
+          "c_type": "ssize_t",
+          "offset": 8
+        }
+      ]
+    },
+    {
+      "name": "_OptionInfo",
+      "kind": "struct",
+      "size": 32,
+      "align": 8,
+      "fields": [
+        {
+          "name": "mnemonic",
+          "c_type": "const char *",
+          "offset": 0
+        },
+        {
+          "name": "type",
+          "c_type": "ssize_t",
+          "offset": 8
+        },
+        {
+          "name": "flags",
+          "c_type": "ssize_t",
+          "offset": 16
+        },
+        {
+          "name": "stealth",
+          "c_type": "MagickBooleanType",
+          "offset": 24
+        }
+      ]
+    },
+    {
+      "name": "_PixelChannelMap",
+      "kind": "struct",
+      "size": 16,
+      "align": 8,
+      "fields": [
+        {
+          "name": "channel",
+          "c_type": "PixelChannel",
+          "offset": 0
+        },
+        {
+          "name": "traits",
+          "c_type": "PixelTrait",
+          "offset": 4
+        },
+        {
+          "name": "offset",
+          "c_type": "ssize_t",
+          "offset": 8
+        }
+      ]
+    },
+    {
+      "name": "_PixelInfo",
+      "kind": "struct",
+      "size": 88,
+      "align": 8,
+      "fields": [
+        {
+          "name": "storage_class",
+          "c_type": "ClassType",
+          "offset": 0
+        },
+        {
+          "name": "colorspace",
+          "c_type": "ColorspaceType",
+          "offset": 4
+        },
+        {
+          "name": "alpha_trait",
+          "c_type": "PixelTrait",
+          "offset": 8
+        },
+        {
+          "name": "fuzz",
+          "c_type": "double",
+          "offset": 16
+        },
+        {
+          "name": "depth",
+          "c_type": "size_t",
+          "offset": 24
+        },
+        {
+          "name": "count",
+          "c_type": "MagickSizeType",
+          "offset": 32
+        },
+        {
+          "name": "red",
+          "c_type": "MagickRealType",
+          "offset": 40
+        },
+        {
+          "name": "green",
+          "c_type": "MagickRealType",
+          "offset": 48
+        },
+        {
+          "name": "blue",
+          "c_type": "MagickRealType",
+          "offset": 56
+        },
+        {
+          "name": "black",
+          "c_type": "MagickRealType",
+          "offset": 64
+        },
+        {
+          "name": "alpha",
+          "c_type": "MagickRealType",
+          "offset": 72
+        },
+        {
+          "name": "index",
+          "c_type": "MagickRealType",
+          "offset": 80
+        }
+      ]
+    },
+    {
+      "name": "_PixelPacket",
+      "kind": "struct",
+      "size": 20,
+      "align": 4,
+      "fields": [
+        {
+          "name": "red",
+          "c_type": "unsigned int",
+          "offset": 0
+        },
+        {
+          "name": "green",
+          "c_type": "unsigned int",
+          "offset": 4
+        },
+        {
+          "name": "blue",
+          "c_type": "unsigned int",
+          "offset": 8
+        },
+        {
+          "name": "alpha",
+          "c_type": "unsigned int",
+          "offset": 12
+        },
+        {
+          "name": "black",
+          "c_type": "unsigned int",
+          "offset": 16
+        }
+      ]
+    },
+    {
+      "name": "_PointInfo",
+      "kind": "struct",
+      "size": 16,
+      "align": 8,
+      "fields": [
+        {
+          "name": "x",
+          "c_type": "double",
+          "offset": 0
+        },
+        {
+          "name": "y",
+          "c_type": "double",
+          "offset": 8
+        }
+      ]
+    },
+    {
+      "name": "_PrimaryInfo",
+      "kind": "struct",
+      "size": 24,
+      "align": 8,
+      "fields": [
+        {
+          "name": "x",
+          "c_type": "double",
+          "offset": 0
+        },
+        {
+          "name": "y",
+          "c_type": "double",
+          "offset": 8
+        },
+        {
+          "name": "z",
+          "c_type": "double",
+          "offset": 16
+        }
+      ]
+    },
+    {
+      "name": "_PrimitiveInfo",
+      "kind": "struct",
+      "size": 48,
+      "align": 8,
+      "fields": [
+        {
+          "name": "point",
+          "c_type": "PointInfo",
+          "offset": 0
+        },
+        {
+          "name": "coordinates",
+          "c_type": "size_t",
+          "offset": 16
+        },
+        {
+          "name": "primitive",
+          "c_type": "PrimitiveType",
+          "offset": 24
+        },
+        {
+          "name": "method",
+          "c_type": "PaintMethod",
+          "offset": 28
+        },
+        {
+          "name": "text",
+          "c_type": "char *",
+          "offset": 32
+        },
+        {
+          "name": "closed_subpath",
+          "c_type": "MagickBooleanType",
+          "offset": 40
+        }
+      ]
+    },
+    {
+      "name": "_QuantizeInfo",
+      "kind": "struct",
+      "size": 40,
+      "align": 8,
+      "fields": [
+        {
+          "name": "number_colors",
+          "c_type": "size_t",
+          "offset": 0
+        },
+        {
+          "name": "tree_depth",
+          "c_type": "size_t",
+          "offset": 8
+        },
+        {
+          "name": "colorspace",
+          "c_type": "ColorspaceType",
+          "offset": 16
+        },
+        {
+          "name": "dither_method",
+          "c_type": "DitherMethod",
+          "offset": 20
+        },
+        {
+          "name": "measure_error",
+          "c_type": "MagickBooleanType",
+          "offset": 24
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 32
+        }
+      ]
+    },
+    {
+      "name": "_RectangleInfo",
+      "kind": "struct",
+      "size": 32,
+      "align": 8,
+      "fields": [
+        {
+          "name": "width",
+          "c_type": "size_t",
+          "offset": 0
+        },
+        {
+          "name": "height",
+          "c_type": "size_t",
+          "offset": 8
+        },
+        {
+          "name": "x",
+          "c_type": "ssize_t",
+          "offset": 16
+        },
+        {
+          "name": "y",
+          "c_type": "ssize_t",
+          "offset": 24
+        }
+      ]
+    },
+    {
+      "name": "_SegmentInfo",
+      "kind": "struct",
+      "size": 32,
+      "align": 8,
+      "fields": [
+        {
+          "name": "x1",
+          "c_type": "double",
+          "offset": 0
+        },
+        {
+          "name": "y1",
+          "c_type": "double",
+          "offset": 8
+        },
+        {
+          "name": "x2",
+          "c_type": "double",
+          "offset": 16
+        },
+        {
+          "name": "y2",
+          "c_type": "double",
+          "offset": 24
+        }
+      ]
+    },
+    {
+      "name": "_StopInfo",
+      "kind": "struct",
+      "size": 96,
+      "align": 8,
+      "fields": [
+        {
+          "name": "color",
+          "c_type": "PixelInfo",
+          "offset": 0
+        },
+        {
+          "name": "offset",
+          "c_type": "double",
+          "offset": 88
+        }
+      ]
+    },
+    {
+      "name": "_StringInfo",
+      "kind": "struct",
+      "size": 40,
+      "align": 8,
+      "fields": [
+        {
+          "name": "path",
+          "c_type": "char *",
+          "offset": 0
+        },
+        {
+          "name": "datum",
+          "c_type": "unsigned char *",
+          "offset": 8
+        },
+        {
+          "name": "length",
+          "c_type": "size_t",
+          "offset": 16
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 24
+        },
+        {
+          "name": "name",
+          "c_type": "char *",
+          "offset": 32
+        }
+      ]
+    },
+    {
+      "name": "_Timer",
+      "kind": "struct",
+      "size": 24,
+      "align": 8,
+      "fields": [
+        {
+          "name": "start",
+          "c_type": "double",
+          "offset": 0
+        },
+        {
+          "name": "stop",
+          "c_type": "double",
+          "offset": 8
+        },
+        {
+          "name": "total",
+          "c_type": "double",
+          "offset": 16
+        }
+      ]
+    },
+    {
+      "name": "_TimerInfo",
+      "kind": "struct",
+      "size": 64,
+      "align": 8,
+      "fields": [
+        {
+          "name": "user",
+          "c_type": "Timer",
+          "offset": 0
+        },
+        {
+          "name": "elapsed",
+          "c_type": "Timer",
+          "offset": 24
+        },
+        {
+          "name": "state",
+          "c_type": "TimerState",
+          "offset": 48
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 56
+        }
+      ]
+    },
+    {
+      "name": "_TypeInfo",
+      "kind": "struct",
+      "size": 112,
+      "align": 8,
+      "fields": [
+        {
+          "name": "face",
+          "c_type": "size_t",
+          "offset": 0
+        },
+        {
+          "name": "path",
+          "c_type": "char *",
+          "offset": 8
+        },
+        {
+          "name": "name",
+          "c_type": "char *",
+          "offset": 16
+        },
+        {
+          "name": "description",
+          "c_type": "char *",
+          "offset": 24
+        },
+        {
+          "name": "family",
+          "c_type": "char *",
+          "offset": 32
+        },
+        {
+          "name": "style",
+          "c_type": "StyleType",
+          "offset": 40
+        },
+        {
+          "name": "stretch",
+          "c_type": "StretchType",
+          "offset": 44
+        },
+        {
+          "name": "weight",
+          "c_type": "size_t",
+          "offset": 48
+        },
+        {
+          "name": "encoding",
+          "c_type": "char *",
+          "offset": 56
+        },
+        {
+          "name": "foundry",
+          "c_type": "char *",
+          "offset": 64
+        },
+        {
+          "name": "format",
+          "c_type": "char *",
+          "offset": 72
+        },
+        {
+          "name": "metrics",
+          "c_type": "char *",
+          "offset": 80
+        },
+        {
+          "name": "glyphs",
+          "c_type": "char *",
+          "offset": 88
+        },
+        {
+          "name": "stealth",
+          "c_type": "MagickBooleanType",
+          "offset": 96
+        },
+        {
+          "name": "signature",
+          "c_type": "size_t",
+          "offset": 104
+        }
+      ]
+    },
+    {
+      "name": "_TypeMetric",
+      "kind": "struct",
+      "size": 120,
+      "align": 8,
+      "fields": [
+        {
+          "name": "pixels_per_em",
+          "c_type": "PointInfo",
+          "offset": 0
+        },
+        {
+          "name": "ascent",
+          "c_type": "double",
+          "offset": 16
+        },
+        {
+          "name": "descent",
+          "c_type": "double",
+          "offset": 24
+        },
+        {
+          "name": "width",
+          "c_type": "double",
+          "offset": 32
+        },
+        {
+          "name": "height",
+          "c_type": "double",
+          "offset": 40
+        },
+        {
+          "name": "max_advance",
+          "c_type": "double",
+          "offset": 48
+        },
+        {
+          "name": "underline_position",
+          "c_type": "double",
+          "offset": 56
+        },
+        {
+          "name": "underline_thickness",
+          "c_type": "double",
+          "offset": 64
+        },
+        {
+          "name": "bounds",
+          "c_type": "SegmentInfo",
+          "offset": 72
+        },
+        {
+          "name": "origin",
+          "c_type": "PointInfo",
+          "offset": 104
+        }
+      ]
+    },
+    {
+      "name": "_XImportInfo",
+      "kind": "struct",
+      "size": 20,
+      "align": 4,
+      "fields": [
+        {
+          "name": "frame",
+          "c_type": "MagickBooleanType",
+          "offset": 0
+        },
+        {
+          "name": "borders",
+          "c_type": "MagickBooleanType",
+          "offset": 4
+        },
+        {
+          "name": "screen",
+          "c_type": "MagickBooleanType",
+          "offset": 8
+        },
+        {
+          "name": "descend",
+          "c_type": "MagickBooleanType",
+          "offset": 12
+        },
+        {
+          "name": "silent",
+          "c_type": "MagickBooleanType",
+          "offset": 16
+        }
+      ]
+    },
+    {
+      "name": "__locale_struct",
+      "kind": "struct",
+      "size": 232,
+      "align": 8,
+      "fields": [
+        {
+          "name": "__locales",
+          "c_type": "struct __locale_data *[13]",
+          "offset": 0
+        },
+        {
+          "name": "__ctype_b",
+          "c_type": "const unsigned short *",
+          "offset": 104
+        },
+        {
+          "name": "__ctype_tolower",
+          "c_type": "const int *",
+          "offset": 112
+        },
+        {
+          "name": "__ctype_toupper",
+          "c_type": "const int *",
+          "offset": 120
+        },
+        {
+          "name": "__names",
+          "c_type": "const char *[13]",
+          "offset": 128
+        }
+      ]
+    },
+    {
+      "name": "__pthread_cond_s",
+      "kind": "struct",
+      "size": 48,
+      "align": 8,
+      "fields": [
+        {
+          "name": "__wseq",
+          "c_type": "__atomic_wide_counter",
+          "offset": 0
+        },
+        {
+          "name": "__g1_start",
+          "c_type": "__atomic_wide_counter",
+          "offset": 8
+        },
+        {
+          "name": "__g_refs",
+          "c_type": "unsigned int[2]",
+          "offset": 16
+        },
+        {
+          "name": "__g_size",
+          "c_type": "unsigned int[2]",
+          "offset": 24
+        },
+        {
+          "name": "__g1_orig_size",
+          "c_type": "unsigned int",
+          "offset": 32
+        },
+        {
+          "name": "__wrefs",
+          "c_type": "unsigned int",
+          "offset": 36
+        },
+        {
+          "name": "__g_signals",
+          "c_type": "unsigned int[2]",
+          "offset": 40
+        }
+      ]
+    },
+    {
+      "name": "__pthread_internal_list",
+      "kind": "struct",
+      "size": 16,
+      "align": 8,
+      "fields": [
+        {
+          "name": "__prev",
+          "c_type": "struct __pthread_internal_list *",
+          "offset": 0
+        },
+        {
+          "name": "__next",
+          "c_type": "struct __pthread_internal_list *",
+          "offset": 8
+        }
+      ]
+    },
+    {
+      "name": "__pthread_internal_slist",
+      "kind": "struct",
+      "size": 8,
+      "align": 8,
+      "fields": [
+        {
+          "name": "__next",
+          "c_type": "struct __pthread_internal_slist *",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "name": "__pthread_mutex_s",
+      "kind": "struct",
+      "size": 40,
+      "align": 8,
+      "fields": [
+        {
+          "name": "__lock",
+          "c_type": "int",
+          "offset": 0
+        },
+        {
+          "name": "__count",
+          "c_type": "unsigned int",
+          "offset": 4
+        },
+        {
+          "name": "__owner",
+          "c_type": "int",
+          "offset": 8
+        },
+        {
+          "name": "__nusers",
+          "c_type": "unsigned int",
+          "offset": 12
+        },
+        {
+          "name": "__kind",
+          "c_type": "int",
+          "offset": 16
+        },
+        {
+          "name": "__spins",
+          "c_type": "short",
+          "offset": 20
+        },
+        {
+          "name": "__elision",
+          "c_type": "short",
+          "offset": 22
+        },
+        {
+          "name": "__list",
+          "c_type": "__pthread_list_t",
+          "offset": 24
+        }
+      ]
+    },
+    {
+      "name": "__pthread_rwlock_arch_t",
+      "kind": "struct",
+      "size": 56,
+      "align": 8,
+      "fields": [
+        {
+          "name": "__readers",
+          "c_type": "unsigned int",
+          "offset": 0
+        },
+        {
+          "name": "__writers",
+          "c_type": "unsigned int",
+          "offset": 4
+        },
+        {
+          "name": "__wrphase_futex",
+          "c_type": "unsigned int",
+          "offset": 8
+        },
+        {
+          "name": "__writers_futex",
+          "c_type": "unsigned int",
+          "offset": 12
+        },
+        {
+          "name": "__pad3",
+          "c_type": "unsigned int",
+          "offset": 16
+        },
+        {
+          "name": "__pad4",
+          "c_type": "unsigned int",
+          "offset": 20
+        },
+        {
+          "name": "__cur_writer",
+          "c_type": "int",
+          "offset": 24
+        },
+        {
+          "name": "__shared",
+          "c_type": "int",
+          "offset": 28
+        },
+        {
+          "name": "__rwelision",
+          "c_type": "signed char",
+          "offset": 32
+        },
+        {
+          "name": "__pad1",
+          "c_type": "unsigned char[7]",
+          "offset": 33
+        },
+        {
+          "name": "__pad2",
+          "c_type": "unsigned long",
+          "offset": 40
+        },
+        {
+          "name": "__flags",
+          "c_type": "unsigned int",
+          "offset": 48
+        }
+      ]
+    },
+    {
+      "name": "drand48_data",
+      "kind": "struct",
+      "size": 24,
+      "align": 8,
+      "fields": [
+        {
+          "name": "__x",
+          "c_type": "unsigned short[3]",
+          "offset": 0
+        },
+        {
+          "name": "__old_x",
+          "c_type": "unsigned short[3]",
+          "offset": 6
+        },
+        {
+          "name": "__c",
+          "c_type": "unsigned short",
+          "offset": 12
+        },
+        {
+          "name": "__init",
+          "c_type": "unsigned short",
+          "offset": 14
+        },
+        {
+          "name": "__a",
+          "c_type": "unsigned long long",
+          "offset": 16
+        }
+      ]
+    },
+    {
+      "name": "itimerspec",
+      "kind": "struct",
+      "size": 32,
+      "align": 8,
+      "fields": [
+        {
+          "name": "it_interval",
+          "c_type": "struct timespec",
+          "offset": 0
+        },
+        {
+          "name": "it_value",
+          "c_type": "struct timespec",
+          "offset": 16
+        }
+      ]
+    },
+    {
+      "name": "pthread_attr_t",
+      "kind": "union",
+      "size": 56,
+      "align": 8,
+      "fields": [
+        {
+          "name": "__size",
+          "c_type": "char[56]",
+          "offset": 0
+        },
+        {
+          "name": "__align",
+          "c_type": "long",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "name": "random_data",
+      "kind": "struct",
+      "size": 48,
+      "align": 8,
+      "fields": [
+        {
+          "name": "fptr",
+          "c_type": "int32_t *",
+          "offset": 0
+        },
+        {
+          "name": "rptr",
+          "c_type": "int32_t *",
+          "offset": 8
+        },
+        {
+          "name": "state",
+          "c_type": "int32_t *",
+          "offset": 16
+        },
+        {
+          "name": "rand_type",
+          "c_type": "int",
+          "offset": 24
+        },
+        {
+          "name": "rand_deg",
+          "c_type": "int",
+          "offset": 28
+        },
+        {
+          "name": "rand_sep",
+          "c_type": "int",
+          "offset": 32
+        },
+        {
+          "name": "end_ptr",
+          "c_type": "int32_t *",
+          "offset": 40
+        }
+      ]
+    },
+    {
+      "name": "timespec",
+      "kind": "struct",
+      "size": 16,
+      "align": 8,
+      "fields": [
+        {
+          "name": "tv_sec",
+          "c_type": "__time_t",
+          "offset": 0
+        },
+        {
+          "name": "tv_nsec",
+          "c_type": "__syscall_slong_t",
+          "offset": 8
+        }
+      ]
+    },
+    {
+      "name": "timeval",
+      "kind": "struct",
+      "size": 16,
+      "align": 8,
+      "fields": [
+        {
+          "name": "tv_sec",
+          "c_type": "__time_t",
+          "offset": 0
+        },
+        {
+          "name": "tv_usec",
+          "c_type": "__suseconds_t",
+          "offset": 8
+        }
+      ]
+    },
+    {
+      "name": "timex",
+      "kind": "struct",
+      "size": 208,
+      "align": 8,
+      "fields": [
+        {
+          "name": "modes",
+          "c_type": "unsigned int",
+          "offset": 0
+        },
+        {
+          "name": "offset",
+          "c_type": "__syscall_slong_t",
+          "offset": 8
+        },
+        {
+          "name": "freq",
+          "c_type": "__syscall_slong_t",
+          "offset": 16
+        },
+        {
+          "name": "maxerror",
+          "c_type": "__syscall_slong_t",
+          "offset": 24
+        },
+        {
+          "name": "esterror",
+          "c_type": "__syscall_slong_t",
+          "offset": 32
+        },
+        {
+          "name": "status",
+          "c_type": "int",
+          "offset": 40
+        },
+        {
+          "name": "constant",
+          "c_type": "__syscall_slong_t",
+          "offset": 48
+        },
+        {
+          "name": "precision",
+          "c_type": "__syscall_slong_t",
+          "offset": 56
+        },
+        {
+          "name": "tolerance",
+          "c_type": "__syscall_slong_t",
+          "offset": 64
+        },
+        {
+          "name": "time",
+          "c_type": "struct timeval",
+          "offset": 72
+        },
+        {
+          "name": "tick",
+          "c_type": "__syscall_slong_t",
+          "offset": 88
+        },
+        {
+          "name": "ppsfreq",
+          "c_type": "__syscall_slong_t",
+          "offset": 96
+        },
+        {
+          "name": "jitter",
+          "c_type": "__syscall_slong_t",
+          "offset": 104
+        },
+        {
+          "name": "shift",
+          "c_type": "int",
+          "offset": 112
+        },
+        {
+          "name": "stabil",
+          "c_type": "__syscall_slong_t",
+          "offset": 120
+        },
+        {
+          "name": "jitcnt",
+          "c_type": "__syscall_slong_t",
+          "offset": 128
+        },
+        {
+          "name": "calcnt",
+          "c_type": "__syscall_slong_t",
+          "offset": 136
+        },
+        {
+          "name": "errcnt",
+          "c_type": "__syscall_slong_t",
+          "offset": 144
+        },
+        {
+          "name": "stbcnt",
+          "c_type": "__syscall_slong_t",
+          "offset": 152
+        },
+        {
+          "name": "tai",
+          "c_type": "int",
+          "offset": 160
+        }
+      ]
+    },
+    {
+      "name": "tm",
+      "kind": "struct",
+      "size": 56,
+      "align": 8,
+      "fields": [
+        {
+          "name": "tm_sec",
+          "c_type": "int",
+          "offset": 0
+        },
+        {
+          "name": "tm_min",
+          "c_type": "int",
+          "offset": 4
+        },
+        {
+          "name": "tm_hour",
+          "c_type": "int",
+          "offset": 8
+        },
+        {
+          "name": "tm_mday",
+          "c_type": "int",
+          "offset": 12
+        },
+        {
+          "name": "tm_mon",
+          "c_type": "int",
+          "offset": 16
+        },
+        {
+          "name": "tm_year",
+          "c_type": "int",
+          "offset": 20
+        },
+        {
+          "name": "tm_wday",
+          "c_type": "int",
+          "offset": 24
+        },
+        {
+          "name": "tm_yday",
+          "c_type": "int",
+          "offset": 28
+        },
+        {
+          "name": "tm_isdst",
+          "c_type": "int",
+          "offset": 32
+        },
+        {
+          "name": "tm_gmtoff",
+          "c_type": "long",
+          "offset": 40
+        },
+        {
+          "name": "tm_zone",
+          "c_type": "const char *",
+          "offset": 48
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
 /target/
+/inventory/raw/
 *.swp
 .DS_Store
