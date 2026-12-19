@@ -1,0 +1,4654 @@
+{
+  "provenance": {
+    "reference_version": "7.1.2-38",
+    "commit_sha": "66f4398441a0cdc08324962a98b0c472f7df0cee",
+    "configs": [
+      "q16"
+    ],
+    "command": "bash harness/scripts/run_inventory.sh q16"
+  },
+  "enums": [
+    {
+      "name": "AlignType",
+      "constants": [
+        {
+          "name": "UndefinedAlign",
+          "value": "0"
+        },
+        {
+          "name": "LeftAlign",
+          "value": "1"
+        },
+        {
+          "name": "CenterAlign",
+          "value": "2"
+        },
+        {
+          "name": "RightAlign",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "AlphaChannelOption",
+      "constants": [
+        {
+          "name": "UndefinedAlphaChannel",
+          "value": "0"
+        },
+        {
+          "name": "ActivateAlphaChannel",
+          "value": "1"
+        },
+        {
+          "name": "AssociateAlphaChannel",
+          "value": "2"
+        },
+        {
+          "name": "BackgroundAlphaChannel",
+          "value": "3"
+        },
+        {
+          "name": "CopyAlphaChannel",
+          "value": "4"
+        },
+        {
+          "name": "DeactivateAlphaChannel",
+          "value": "5"
+        },
+        {
+          "name": "DiscreteAlphaChannel",
+          "value": "6"
+        },
+        {
+          "name": "DisassociateAlphaChannel",
+          "value": "7"
+        },
+        {
+          "name": "ExtractAlphaChannel",
+          "value": "8"
+        },
+        {
+          "name": "OffAlphaChannel",
+          "value": "9"
+        },
+        {
+          "name": "OnAlphaChannel",
+          "value": "10"
+        },
+        {
+          "name": "OpaqueAlphaChannel",
+          "value": "11"
+        },
+        {
+          "name": "RemoveAlphaChannel",
+          "value": "12"
+        },
+        {
+          "name": "SetAlphaChannel",
+          "value": "13"
+        },
+        {
+          "name": "ShapeAlphaChannel",
+          "value": "14"
+        },
+        {
+          "name": "TransparentAlphaChannel",
+          "value": "15"
+        },
+        {
+          "name": "OffIfOpaqueAlphaChannel",
+          "value": "16"
+        }
+      ]
+    },
+    {
+      "name": "AutoThresholdMethod",
+      "constants": [
+        {
+          "name": "UndefinedThresholdMethod",
+          "value": "0"
+        },
+        {
+          "name": "KapurThresholdMethod",
+          "value": "1"
+        },
+        {
+          "name": "OTSUThresholdMethod",
+          "value": "2"
+        },
+        {
+          "name": "TriangleThresholdMethod",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "CacheType",
+      "constants": [
+        {
+          "name": "UndefinedCache",
+          "value": "0"
+        },
+        {
+          "name": "DiskCache",
+          "value": "1"
+        },
+        {
+          "name": "DistributedCache",
+          "value": "2"
+        },
+        {
+          "name": "MapCache",
+          "value": "3"
+        },
+        {
+          "name": "MemoryCache",
+          "value": "4"
+        },
+        {
+          "name": "PingCache",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "name": "ChannelType",
+      "constants": [
+        {
+          "name": "UndefinedChannel",
+          "value": "0"
+        },
+        {
+          "name": "RedChannel",
+          "value": "1"
+        },
+        {
+          "name": "GrayChannel",
+          "value": "1"
+        },
+        {
+          "name": "CyanChannel",
+          "value": "1"
+        },
+        {
+          "name": "LChannel",
+          "value": "1"
+        },
+        {
+          "name": "GreenChannel",
+          "value": "2"
+        },
+        {
+          "name": "MagentaChannel",
+          "value": "2"
+        },
+        {
+          "name": "aChannel",
+          "value": "2"
+        },
+        {
+          "name": "BlueChannel",
+          "value": "4"
+        },
+        {
+          "name": "bChannel",
+          "value": "4"
+        },
+        {
+          "name": "YellowChannel",
+          "value": "4"
+        },
+        {
+          "name": "BlackChannel",
+          "value": "8"
+        },
+        {
+          "name": "AlphaChannel",
+          "value": "16"
+        },
+        {
+          "name": "OpacityChannel",
+          "value": "16"
+        },
+        {
+          "name": "IndexChannel",
+          "value": "32"
+        },
+        {
+          "name": "ReadMaskChannel",
+          "value": "64"
+        },
+        {
+          "name": "WriteMaskChannel",
+          "value": "128"
+        },
+        {
+          "name": "MetaChannel",
+          "value": "256"
+        },
+        {
+          "name": "CompositeMaskChannel",
+          "value": "512"
+        },
+        {
+          "name": "CompositeChannels",
+          "value": "31"
+        },
+        {
+          "name": "AllChannels",
+          "value": "134217727"
+        },
+        {
+          "name": "TrueAlphaChannel",
+          "value": "256"
+        },
+        {
+          "name": "RGBChannels",
+          "value": "512"
+        },
+        {
+          "name": "GrayChannels",
+          "value": "1024"
+        },
+        {
+          "name": "SyncChannels",
+          "value": "131072"
+        },
+        {
+          "name": "DefaultChannels",
+          "value": "134217727"
+        }
+      ]
+    },
+    {
+      "name": "ClassType",
+      "constants": [
+        {
+          "name": "UndefinedClass",
+          "value": "0"
+        },
+        {
+          "name": "DirectClass",
+          "value": "1"
+        },
+        {
+          "name": "PseudoClass",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "name": "ClipPathUnits",
+      "constants": [
+        {
+          "name": "UndefinedPathUnits",
+          "value": "0"
+        },
+        {
+          "name": "UserSpace",
+          "value": "1"
+        },
+        {
+          "name": "UserSpaceOnUse",
+          "value": "2"
+        },
+        {
+          "name": "ObjectBoundingBox",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "ColorspaceType",
+      "constants": [
+        {
+          "name": "UndefinedColorspace",
+          "value": "0"
+        },
+        {
+          "name": "CMYColorspace",
+          "value": "1"
+        },
+        {
+          "name": "CMYKColorspace",
+          "value": "2"
+        },
+        {
+          "name": "GRAYColorspace",
+          "value": "3"
+        },
+        {
+          "name": "HCLColorspace",
+          "value": "4"
+        },
+        {
+          "name": "HCLpColorspace",
+          "value": "5"
+        },
+        {
+          "name": "HSBColorspace",
+          "value": "6"
+        },
+        {
+          "name": "HSIColorspace",
+          "value": "7"
+        },
+        {
+          "name": "HSLColorspace",
+          "value": "8"
+        },
+        {
+          "name": "HSVColorspace",
+          "value": "9"
+        },
+        {
+          "name": "HWBColorspace",
+          "value": "10"
+        },
+        {
+          "name": "LabColorspace",
+          "value": "11"
+        },
+        {
+          "name": "LCHColorspace",
+          "value": "12"
+        },
+        {
+          "name": "LCHabColorspace",
+          "value": "13"
+        },
+        {
+          "name": "LCHuvColorspace",
+          "value": "14"
+        },
+        {
+          "name": "LogColorspace",
+          "value": "15"
+        },
+        {
+          "name": "LMSColorspace",
+          "value": "16"
+        },
+        {
+          "name": "LuvColorspace",
+          "value": "17"
+        },
+        {
+          "name": "OHTAColorspace",
+          "value": "18"
+        },
+        {
+          "name": "Rec601YCbCrColorspace",
+          "value": "19"
+        },
+        {
+          "name": "Rec709YCbCrColorspace",
+          "value": "20"
+        },
+        {
+          "name": "RGBColorspace",
+          "value": "21"
+        },
+        {
+          "name": "scRGBColorspace",
+          "value": "22"
+        },
+        {
+          "name": "sRGBColorspace",
+          "value": "23"
+        },
+        {
+          "name": "TransparentColorspace",
+          "value": "24"
+        },
+        {
+          "name": "xyYColorspace",
+          "value": "25"
+        },
+        {
+          "name": "XYZColorspace",
+          "value": "26"
+        },
+        {
+          "name": "YCbCrColorspace",
+          "value": "27"
+        },
+        {
+          "name": "YCCColorspace",
+          "value": "28"
+        },
+        {
+          "name": "YDbDrColorspace",
+          "value": "29"
+        },
+        {
+          "name": "YIQColorspace",
+          "value": "30"
+        },
+        {
+          "name": "YPbPrColorspace",
+          "value": "31"
+        },
+        {
+          "name": "YUVColorspace",
+          "value": "32"
+        },
+        {
+          "name": "LinearGRAYColorspace",
+          "value": "33"
+        },
+        {
+          "name": "JzazbzColorspace",
+          "value": "34"
+        },
+        {
+          "name": "DisplayP3Colorspace",
+          "value": "35"
+        },
+        {
+          "name": "Adobe98Colorspace",
+          "value": "36"
+        },
+        {
+          "name": "ProPhotoColorspace",
+          "value": "37"
+        },
+        {
+          "name": "OklabColorspace",
+          "value": "38"
+        },
+        {
+          "name": "OklchColorspace",
+          "value": "39"
+        },
+        {
+          "name": "CAT02LMSColorspace",
+          "value": "40"
+        }
+      ]
+    },
+    {
+      "name": "CommandOption",
+      "constants": [
+        {
+          "name": "MagickUndefinedOptions",
+          "value": "-1"
+        },
+        {
+          "name": "MagickAlignOptions",
+          "value": "0"
+        },
+        {
+          "name": "MagickAlphaChannelOptions",
+          "value": "1"
+        },
+        {
+          "name": "MagickBooleanOptions",
+          "value": "2"
+        },
+        {
+          "name": "MagickCacheOptions",
+          "value": "3"
+        },
+        {
+          "name": "MagickChannelOptions",
+          "value": "4"
+        },
+        {
+          "name": "MagickClassOptions",
+          "value": "5"
+        },
+        {
+          "name": "MagickClipPathOptions",
+          "value": "6"
+        },
+        {
+          "name": "MagickCoderOptions",
+          "value": "7"
+        },
+        {
+          "name": "MagickColorOptions",
+          "value": "8"
+        },
+        {
+          "name": "MagickColorspaceOptions",
+          "value": "9"
+        },
+        {
+          "name": "MagickCommandOptions",
+          "value": "10"
+        },
+        {
+          "name": "MagickComplexOptions",
+          "value": "11"
+        },
+        {
+          "name": "MagickComplianceOptions",
+          "value": "12"
+        },
+        {
+          "name": "MagickComposeOptions",
+          "value": "13"
+        },
+        {
+          "name": "MagickCompressOptions",
+          "value": "14"
+        },
+        {
+          "name": "MagickConfigureOptions",
+          "value": "15"
+        },
+        {
+          "name": "MagickDataTypeOptions",
+          "value": "16"
+        },
+        {
+          "name": "MagickDebugOptions",
+          "value": "17"
+        },
+        {
+          "name": "MagickDecorateOptions",
+          "value": "18"
+        },
+        {
+          "name": "MagickDelegateOptions",
+          "value": "19"
+        },
+        {
+          "name": "MagickDirectionOptions",
+          "value": "20"
+        },
+        {
+          "name": "MagickDisposeOptions",
+          "value": "21"
+        },
+        {
+          "name": "MagickDistortOptions",
+          "value": "22"
+        },
+        {
+          "name": "MagickDitherOptions",
+          "value": "23"
+        },
+        {
+          "name": "MagickEndianOptions",
+          "value": "24"
+        },
+        {
+          "name": "MagickEvaluateOptions",
+          "value": "25"
+        },
+        {
+          "name": "MagickFillRuleOptions",
+          "value": "26"
+        },
+        {
+          "name": "MagickFilterOptions",
+          "value": "27"
+        },
+        {
+          "name": "MagickFontOptions",
+          "value": "28"
+        },
+        {
+          "name": "MagickFontsOptions",
+          "value": "29"
+        },
+        {
+          "name": "MagickFormatOptions",
+          "value": "30"
+        },
+        {
+          "name": "MagickFunctionOptions",
+          "value": "31"
+        },
+        {
+          "name": "MagickGradientOptions",
+          "value": "32"
+        },
+        {
+          "name": "MagickGravityOptions",
+          "value": "33"
+        },
+        {
+          "name": "MagickIntensityOptions",
+          "value": "34"
+        },
+        {
+          "name": "MagickIntentOptions",
+          "value": "35"
+        },
+        {
+          "name": "MagickInterlaceOptions",
+          "value": "36"
+        },
+        {
+          "name": "MagickInterpolateOptions",
+          "value": "37"
+        },
+        {
+          "name": "MagickKernelOptions",
+          "value": "38"
+        },
+        {
+          "name": "MagickLayerOptions",
+          "value": "39"
+        },
+        {
+          "name": "MagickLineCapOptions",
+          "value": "40"
+        },
+        {
+          "name": "MagickLineJoinOptions",
+          "value": "41"
+        },
+        {
+          "name": "MagickListOptions",
+          "value": "42"
+        },
+        {
+          "name": "MagickLocaleOptions",
+          "value": "43"
+        },
+        {
+          "name": "MagickLogEventOptions",
+          "value": "44"
+        },
+        {
+          "name": "MagickLogOptions",
+          "value": "45"
+        },
+        {
+          "name": "MagickMagicOptions",
+          "value": "46"
+        },
+        {
+          "name": "MagickMethodOptions",
+          "value": "47"
+        },
+        {
+          "name": "MagickMetricOptions",
+          "value": "48"
+        },
+        {
+          "name": "MagickMimeOptions",
+          "value": "49"
+        },
+        {
+          "name": "MagickModeOptions",
+          "value": "50"
+        },
+        {
+          "name": "MagickModuleOptions",
+          "value": "51"
+        },
+        {
+          "name": "MagickMorphologyOptions",
+          "value": "52"
+        },
+        {
+          "name": "MagickNoiseOptions",
+          "value": "53"
+        },
+        {
+          "name": "MagickOrientationOptions",
+          "value": "54"
+        },
+        {
+          "name": "MagickPixelChannelOptions",
+          "value": "55"
+        },
+        {
+          "name": "MagickPixelIntensityOptions",
+          "value": "56"
+        },
+        {
+          "name": "MagickPixelMaskOptions",
+          "value": "57"
+        },
+        {
+          "name": "MagickPixelTraitOptions",
+          "value": "58"
+        },
+        {
+          "name": "MagickPolicyOptions",
+          "value": "59"
+        },
+        {
+          "name": "MagickPolicyDomainOptions",
+          "value": "60"
+        },
+        {
+          "name": "MagickPolicyRightsOptions",
+          "value": "61"
+        },
+        {
+          "name": "MagickPreviewOptions",
+          "value": "62"
+        },
+        {
+          "name": "MagickPrimitiveOptions",
+          "value": "63"
+        },
+        {
+          "name": "MagickQuantumFormatOptions",
+          "value": "64"
+        },
+        {
+          "name": "MagickResolutionOptions",
+          "value": "65"
+        },
+        {
+          "name": "MagickResourceOptions",
+          "value": "66"
+        },
+        {
+          "name": "MagickSparseColorOptions",
+          "value": "67"
+        },
+        {
+          "name": "MagickStatisticOptions",
+          "value": "68"
+        },
+        {
+          "name": "MagickStorageOptions",
+          "value": "69"
+        },
+        {
+          "name": "MagickStretchOptions",
+          "value": "70"
+        },
+        {
+          "name": "MagickStyleOptions",
+          "value": "71"
+        },
+        {
+          "name": "MagickThresholdOptions",
+          "value": "72"
+        },
+        {
+          "name": "MagickTypeOptions",
+          "value": "73"
+        },
+        {
+          "name": "MagickValidateOptions",
+          "value": "74"
+        },
+        {
+          "name": "MagickVirtualPixelOptions",
+          "value": "75"
+        },
+        {
+          "name": "MagickWeightOptions",
+          "value": "76"
+        },
+        {
+          "name": "MagickAutoThresholdOptions",
+          "value": "77"
+        },
+        {
+          "name": "MagickToolOptions",
+          "value": "78"
+        },
+        {
+          "name": "MagickCLIOptions",
+          "value": "79"
+        },
+        {
+          "name": "MagickIlluminantOptions",
+          "value": "80"
+        },
+        {
+          "name": "MagickWordBreakOptions",
+          "value": "81"
+        },
+        {
+          "name": "MagickPagesizeOptions",
+          "value": "82"
+        },
+        {
+          "name": "MagickShuffleOptions",
+          "value": "83"
+        }
+      ]
+    },
+    {
+      "name": "CommandOptionFlags",
+      "constants": [
+        {
+          "name": "UndefinedOptionFlag",
+          "value": "0"
+        },
+        {
+          "name": "ImageInfoOptionFlag",
+          "value": "1"
+        },
+        {
+          "name": "DrawInfoOptionFlag",
+          "value": "2"
+        },
+        {
+          "name": "QuantizeInfoOptionFlag",
+          "value": "4"
+        },
+        {
+          "name": "GlobalOptionFlag",
+          "value": "8"
+        },
+        {
+          "name": "SettingOptionFlags",
+          "value": "15"
+        },
+        {
+          "name": "NoImageOperatorFlag",
+          "value": "16"
+        },
+        {
+          "name": "SimpleOperatorFlag",
+          "value": "32"
+        },
+        {
+          "name": "ListOperatorFlag",
+          "value": "64"
+        },
+        {
+          "name": "GenesisOptionFlag",
+          "value": "128"
+        },
+        {
+          "name": "SpecialOptionFlag",
+          "value": "256"
+        },
+        {
+          "name": "AlwaysInterpretArgsFlag",
+          "value": "1024"
+        },
+        {
+          "name": "NeverInterpretArgsFlag",
+          "value": "2048"
+        },
+        {
+          "name": "NonMagickOptionFlag",
+          "value": "4096"
+        },
+        {
+          "name": "FireOptionFlag",
+          "value": "8192"
+        },
+        {
+          "name": "DeprecateOptionFlag",
+          "value": "16384"
+        },
+        {
+          "name": "ReplacedOptionFlag",
+          "value": "34816"
+        }
+      ]
+    },
+    {
+      "name": "ComplexOperator",
+      "constants": [
+        {
+          "name": "UndefinedComplexOperator",
+          "value": "0"
+        },
+        {
+          "name": "AddComplexOperator",
+          "value": "1"
+        },
+        {
+          "name": "ConjugateComplexOperator",
+          "value": "2"
+        },
+        {
+          "name": "DivideComplexOperator",
+          "value": "3"
+        },
+        {
+          "name": "MagnitudePhaseComplexOperator",
+          "value": "4"
+        },
+        {
+          "name": "MultiplyComplexOperator",
+          "value": "5"
+        },
+        {
+          "name": "RealImaginaryComplexOperator",
+          "value": "6"
+        },
+        {
+          "name": "SubtractComplexOperator",
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "name": "ComplianceType",
+      "constants": [
+        {
+          "name": "UndefinedCompliance",
+          "value": "0"
+        },
+        {
+          "name": "NoCompliance",
+          "value": "0"
+        },
+        {
+          "name": "CSSCompliance",
+          "value": "1"
+        },
+        {
+          "name": "SVGCompliance",
+          "value": "1"
+        },
+        {
+          "name": "X11Compliance",
+          "value": "2"
+        },
+        {
+          "name": "XPMCompliance",
+          "value": "4"
+        },
+        {
+          "name": "MVGCompliance",
+          "value": "8"
+        },
+        {
+          "name": "AllCompliance",
+          "value": "2147483647"
+        }
+      ]
+    },
+    {
+      "name": "CompositeOperator",
+      "constants": [
+        {
+          "name": "UndefinedCompositeOp",
+          "value": "0"
+        },
+        {
+          "name": "AlphaCompositeOp",
+          "value": "1"
+        },
+        {
+          "name": "AtopCompositeOp",
+          "value": "2"
+        },
+        {
+          "name": "BlendCompositeOp",
+          "value": "3"
+        },
+        {
+          "name": "BlurCompositeOp",
+          "value": "4"
+        },
+        {
+          "name": "BumpmapCompositeOp",
+          "value": "5"
+        },
+        {
+          "name": "ChangeMaskCompositeOp",
+          "value": "6"
+        },
+        {
+          "name": "ClearCompositeOp",
+          "value": "7"
+        },
+        {
+          "name": "ColorBurnCompositeOp",
+          "value": "8"
+        },
+        {
+          "name": "ColorDodgeCompositeOp",
+          "value": "9"
+        },
+        {
+          "name": "ColorizeCompositeOp",
+          "value": "10"
+        },
+        {
+          "name": "CopyBlackCompositeOp",
+          "value": "11"
+        },
+        {
+          "name": "CopyBlueCompositeOp",
+          "value": "12"
+        },
+        {
+          "name": "CopyCompositeOp",
+          "value": "13"
+        },
+        {
+          "name": "CopyCyanCompositeOp",
+          "value": "14"
+        },
+        {
+          "name": "CopyGreenCompositeOp",
+          "value": "15"
+        },
+        {
+          "name": "CopyMagentaCompositeOp",
+          "value": "16"
+        },
+        {
+          "name": "CopyAlphaCompositeOp",
+          "value": "17"
+        },
+        {
+          "name": "CopyRedCompositeOp",
+          "value": "18"
+        },
+        {
+          "name": "CopyYellowCompositeOp",
+          "value": "19"
+        },
+        {
+          "name": "DarkenCompositeOp",
+          "value": "20"
+        },
+        {
+          "name": "DarkenIntensityCompositeOp",
+          "value": "21"
+        },
+        {
+          "name": "DifferenceCompositeOp",
+          "value": "22"
+        },
+        {
+          "name": "DisplaceCompositeOp",
+          "value": "23"
+        },
+        {
+          "name": "DissolveCompositeOp",
+          "value": "24"
+        },
+        {
+          "name": "DistortCompositeOp",
+          "value": "25"
+        },
+        {
+          "name": "DivideDstCompositeOp",
+          "value": "26"
+        },
+        {
+          "name": "DivideSrcCompositeOp",
+          "value": "27"
+        },
+        {
+          "name": "DstAtopCompositeOp",
+          "value": "28"
+        },
+        {
+          "name": "DstCompositeOp",
+          "value": "29"
+        },
+        {
+          "name": "DstInCompositeOp",
+          "value": "30"
+        },
+        {
+          "name": "DstOutCompositeOp",
+          "value": "31"
+        },
+        {
+          "name": "DstOverCompositeOp",
+          "value": "32"
+        },
+        {
+          "name": "ExclusionCompositeOp",
+          "value": "33"
+        },
+        {
+          "name": "HardLightCompositeOp",
+          "value": "34"
+        },
+        {
+          "name": "HardMixCompositeOp",
+          "value": "35"
+        },
+        {
+          "name": "HueCompositeOp",
+          "value": "36"
+        },
+        {
+          "name": "InCompositeOp",
+          "value": "37"
+        },
+        {
+          "name": "IntensityCompositeOp",
+          "value": "38"
+        },
+        {
+          "name": "LightenCompositeOp",
+          "value": "39"
+        },
+        {
+          "name": "LightenIntensityCompositeOp",
+          "value": "40"
+        },
+        {
+          "name": "LinearBurnCompositeOp",
+          "value": "41"
+        },
+        {
+          "name": "LinearDodgeCompositeOp",
+          "value": "42"
+        },
+        {
+          "name": "LinearLightCompositeOp",
+          "value": "43"
+        },
+        {
+          "name": "LuminizeCompositeOp",
+          "value": "44"
+        },
+        {
+          "name": "MathematicsCompositeOp",
+          "value": "45"
+        },
+        {
+          "name": "MinusDstCompositeOp",
+          "value": "46"
+        },
+        {
+          "name": "MinusSrcCompositeOp",
+          "value": "47"
+        },
+        {
+          "name": "ModulateCompositeOp",
+          "value": "48"
+        },
+        {
+          "name": "ModulusAddCompositeOp",
+          "value": "49"
+        },
+        {
+          "name": "ModulusSubtractCompositeOp",
+          "value": "50"
+        },
+        {
+          "name": "MultiplyCompositeOp",
+          "value": "51"
+        },
+        {
+          "name": "NoCompositeOp",
+          "value": "52"
+        },
+        {
+          "name": "OutCompositeOp",
+          "value": "53"
+        },
+        {
+          "name": "OverCompositeOp",
+          "value": "54"
+        },
+        {
+          "name": "OverlayCompositeOp",
+          "value": "55"
+        },
+        {
+          "name": "PegtopLightCompositeOp",
+          "value": "56"
+        },
+        {
+          "name": "PinLightCompositeOp",
+          "value": "57"
+        },
+        {
+          "name": "PlusCompositeOp",
+          "value": "58"
+        },
+        {
+          "name": "ReplaceCompositeOp",
+          "value": "59"
+        },
+        {
+          "name": "SaturateCompositeOp",
+          "value": "60"
+        },
+        {
+          "name": "ScreenCompositeOp",
+          "value": "61"
+        },
+        {
+          "name": "SoftLightCompositeOp",
+          "value": "62"
+        },
+        {
+          "name": "SrcAtopCompositeOp",
+          "value": "63"
+        },
+        {
+          "name": "SrcCompositeOp",
+          "value": "64"
+        },
+        {
+          "name": "SrcInCompositeOp",
+          "value": "65"
+        },
+        {
+          "name": "SrcOutCompositeOp",
+          "value": "66"
+        },
+        {
+          "name": "SrcOverCompositeOp",
+          "value": "67"
+        },
+        {
+          "name": "ThresholdCompositeOp",
+          "value": "68"
+        },
+        {
+          "name": "VividLightCompositeOp",
+          "value": "69"
+        },
+        {
+          "name": "XorCompositeOp",
+          "value": "70"
+        },
+        {
+          "name": "StereoCompositeOp",
+          "value": "71"
+        },
+        {
+          "name": "FreezeCompositeOp",
+          "value": "72"
+        },
+        {
+          "name": "InterpolateCompositeOp",
+          "value": "73"
+        },
+        {
+          "name": "NegateCompositeOp",
+          "value": "74"
+        },
+        {
+          "name": "ReflectCompositeOp",
+          "value": "75"
+        },
+        {
+          "name": "SoftBurnCompositeOp",
+          "value": "76"
+        },
+        {
+          "name": "SoftDodgeCompositeOp",
+          "value": "77"
+        },
+        {
+          "name": "StampCompositeOp",
+          "value": "78"
+        },
+        {
+          "name": "RMSECompositeOp",
+          "value": "79"
+        },
+        {
+          "name": "SaliencyBlendCompositeOp",
+          "value": "80"
+        },
+        {
+          "name": "SeamlessBlendCompositeOp",
+          "value": "81"
+        },
+        {
+          "name": "DivideCompositeOp",
+          "value": "82"
+        }
+      ]
+    },
+    {
+      "name": "CompressionType",
+      "constants": [
+        {
+          "name": "UndefinedCompression",
+          "value": "0"
+        },
+        {
+          "name": "B44ACompression",
+          "value": "1"
+        },
+        {
+          "name": "B44Compression",
+          "value": "2"
+        },
+        {
+          "name": "BZipCompression",
+          "value": "3"
+        },
+        {
+          "name": "DXT1Compression",
+          "value": "4"
+        },
+        {
+          "name": "DXT3Compression",
+          "value": "5"
+        },
+        {
+          "name": "DXT5Compression",
+          "value": "6"
+        },
+        {
+          "name": "FaxCompression",
+          "value": "7"
+        },
+        {
+          "name": "Group4Compression",
+          "value": "8"
+        },
+        {
+          "name": "JBIG1Compression",
+          "value": "9"
+        },
+        {
+          "name": "JBIG2Compression",
+          "value": "10"
+        },
+        {
+          "name": "JPEG2000Compression",
+          "value": "11"
+        },
+        {
+          "name": "JPEGCompression",
+          "value": "12"
+        },
+        {
+          "name": "LosslessJPEGCompression",
+          "value": "13"
+        },
+        {
+          "name": "LZMACompression",
+          "value": "14"
+        },
+        {
+          "name": "LZWCompression",
+          "value": "15"
+        },
+        {
+          "name": "NoCompression",
+          "value": "16"
+        },
+        {
+          "name": "PizCompression",
+          "value": "17"
+        },
+        {
+          "name": "Pxr24Compression",
+          "value": "18"
+        },
+        {
+          "name": "RLECompression",
+          "value": "19"
+        },
+        {
+          "name": "ZipCompression",
+          "value": "20"
+        },
+        {
+          "name": "ZipSCompression",
+          "value": "21"
+        },
+        {
+          "name": "ZstdCompression",
+          "value": "22"
+        },
+        {
+          "name": "WebPCompression",
+          "value": "23"
+        },
+        {
+          "name": "DWAACompression",
+          "value": "24"
+        },
+        {
+          "name": "DWABCompression",
+          "value": "25"
+        },
+        {
+          "name": "BC7Compression",
+          "value": "26"
+        },
+        {
+          "name": "BC5Compression",
+          "value": "27"
+        },
+        {
+          "name": "LERCCompression",
+          "value": "28"
+        }
+      ]
+    },
+    {
+      "name": "DecorationType",
+      "constants": [
+        {
+          "name": "UndefinedDecoration",
+          "value": "0"
+        },
+        {
+          "name": "NoDecoration",
+          "value": "1"
+        },
+        {
+          "name": "UnderlineDecoration",
+          "value": "2"
+        },
+        {
+          "name": "OverlineDecoration",
+          "value": "3"
+        },
+        {
+          "name": "LineThroughDecoration",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "name": "DirectionType",
+      "constants": [
+        {
+          "name": "UndefinedDirection",
+          "value": "0"
+        },
+        {
+          "name": "RightToLeftDirection",
+          "value": "1"
+        },
+        {
+          "name": "LeftToRightDirection",
+          "value": "2"
+        },
+        {
+          "name": "TopToBottomDirection",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "DisposeType",
+      "constants": [
+        {
+          "name": "UnrecognizedDispose",
+          "value": "0"
+        },
+        {
+          "name": "UndefinedDispose",
+          "value": "0"
+        },
+        {
+          "name": "NoneDispose",
+          "value": "1"
+        },
+        {
+          "name": "BackgroundDispose",
+          "value": "2"
+        },
+        {
+          "name": "PreviousDispose",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "DistortMethod",
+      "constants": [
+        {
+          "name": "UndefinedDistortion",
+          "value": "0"
+        },
+        {
+          "name": "AffineDistortion",
+          "value": "1"
+        },
+        {
+          "name": "AffineProjectionDistortion",
+          "value": "2"
+        },
+        {
+          "name": "ScaleRotateTranslateDistortion",
+          "value": "3"
+        },
+        {
+          "name": "PerspectiveDistortion",
+          "value": "4"
+        },
+        {
+          "name": "PerspectiveProjectionDistortion",
+          "value": "5"
+        },
+        {
+          "name": "BilinearForwardDistortion",
+          "value": "6"
+        },
+        {
+          "name": "BilinearDistortion",
+          "value": "6"
+        },
+        {
+          "name": "BilinearReverseDistortion",
+          "value": "7"
+        },
+        {
+          "name": "PolynomialDistortion",
+          "value": "8"
+        },
+        {
+          "name": "ArcDistortion",
+          "value": "9"
+        },
+        {
+          "name": "PolarDistortion",
+          "value": "10"
+        },
+        {
+          "name": "DePolarDistortion",
+          "value": "11"
+        },
+        {
+          "name": "Cylinder2PlaneDistortion",
+          "value": "12"
+        },
+        {
+          "name": "Plane2CylinderDistortion",
+          "value": "13"
+        },
+        {
+          "name": "BarrelDistortion",
+          "value": "14"
+        },
+        {
+          "name": "BarrelInverseDistortion",
+          "value": "15"
+        },
+        {
+          "name": "ShepardsDistortion",
+          "value": "16"
+        },
+        {
+          "name": "ResizeDistortion",
+          "value": "17"
+        },
+        {
+          "name": "SentinelDistortion",
+          "value": "18"
+        },
+        {
+          "name": "RigidAffineDistortion",
+          "value": "19"
+        }
+      ]
+    },
+    {
+      "name": "DitherMethod",
+      "constants": [
+        {
+          "name": "UndefinedDitherMethod",
+          "value": "0"
+        },
+        {
+          "name": "NoDitherMethod",
+          "value": "1"
+        },
+        {
+          "name": "RiemersmaDitherMethod",
+          "value": "2"
+        },
+        {
+          "name": "FloydSteinbergDitherMethod",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "EndianType",
+      "constants": [
+        {
+          "name": "UndefinedEndian",
+          "value": "0"
+        },
+        {
+          "name": "LSBEndian",
+          "value": "1"
+        },
+        {
+          "name": "MSBEndian",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "name": "ExceptionType",
+      "constants": [
+        {
+          "name": "UndefinedException",
+          "value": "0"
+        },
+        {
+          "name": "WarningException",
+          "value": "300"
+        },
+        {
+          "name": "ResourceLimitWarning",
+          "value": "300"
+        },
+        {
+          "name": "TypeWarning",
+          "value": "305"
+        },
+        {
+          "name": "OptionWarning",
+          "value": "310"
+        },
+        {
+          "name": "DelegateWarning",
+          "value": "315"
+        },
+        {
+          "name": "MissingDelegateWarning",
+          "value": "320"
+        },
+        {
+          "name": "CorruptImageWarning",
+          "value": "325"
+        },
+        {
+          "name": "FileOpenWarning",
+          "value": "330"
+        },
+        {
+          "name": "BlobWarning",
+          "value": "335"
+        },
+        {
+          "name": "StreamWarning",
+          "value": "340"
+        },
+        {
+          "name": "CacheWarning",
+          "value": "345"
+        },
+        {
+          "name": "CoderWarning",
+          "value": "350"
+        },
+        {
+          "name": "FilterWarning",
+          "value": "352"
+        },
+        {
+          "name": "ModuleWarning",
+          "value": "355"
+        },
+        {
+          "name": "DrawWarning",
+          "value": "360"
+        },
+        {
+          "name": "ImageWarning",
+          "value": "365"
+        },
+        {
+          "name": "WandWarning",
+          "value": "370"
+        },
+        {
+          "name": "RandomWarning",
+          "value": "375"
+        },
+        {
+          "name": "XServerWarning",
+          "value": "380"
+        },
+        {
+          "name": "MonitorWarning",
+          "value": "385"
+        },
+        {
+          "name": "RegistryWarning",
+          "value": "390"
+        },
+        {
+          "name": "ConfigureWarning",
+          "value": "395"
+        },
+        {
+          "name": "PolicyWarning",
+          "value": "399"
+        },
+        {
+          "name": "ErrorException",
+          "value": "400"
+        },
+        {
+          "name": "ResourceLimitError",
+          "value": "400"
+        },
+        {
+          "name": "TypeError",
+          "value": "405"
+        },
+        {
+          "name": "OptionError",
+          "value": "410"
+        },
+        {
+          "name": "DelegateError",
+          "value": "415"
+        },
+        {
+          "name": "MissingDelegateError",
+          "value": "420"
+        },
+        {
+          "name": "CorruptImageError",
+          "value": "425"
+        },
+        {
+          "name": "FileOpenError",
+          "value": "430"
+        },
+        {
+          "name": "BlobError",
+          "value": "435"
+        },
+        {
+          "name": "StreamError",
+          "value": "440"
+        },
+        {
+          "name": "CacheError",
+          "value": "445"
+        },
+        {
+          "name": "CoderError",
+          "value": "450"
+        },
+        {
+          "name": "FilterError",
+          "value": "452"
+        },
+        {
+          "name": "ModuleError",
+          "value": "455"
+        },
+        {
+          "name": "DrawError",
+          "value": "460"
+        },
+        {
+          "name": "ImageError",
+          "value": "465"
+        },
+        {
+          "name": "WandError",
+          "value": "470"
+        },
+        {
+          "name": "RandomError",
+          "value": "475"
+        },
+        {
+          "name": "XServerError",
+          "value": "480"
+        },
+        {
+          "name": "MonitorError",
+          "value": "485"
+        },
+        {
+          "name": "RegistryError",
+          "value": "490"
+        },
+        {
+          "name": "ConfigureError",
+          "value": "495"
+        },
+        {
+          "name": "PolicyError",
+          "value": "499"
+        },
+        {
+          "name": "FatalErrorException",
+          "value": "700"
+        },
+        {
+          "name": "ResourceLimitFatalError",
+          "value": "700"
+        },
+        {
+          "name": "TypeFatalError",
+          "value": "705"
+        },
+        {
+          "name": "OptionFatalError",
+          "value": "710"
+        },
+        {
+          "name": "DelegateFatalError",
+          "value": "715"
+        },
+        {
+          "name": "MissingDelegateFatalError",
+          "value": "720"
+        },
+        {
+          "name": "CorruptImageFatalError",
+          "value": "725"
+        },
+        {
+          "name": "FileOpenFatalError",
+          "value": "730"
+        },
+        {
+          "name": "BlobFatalError",
+          "value": "735"
+        },
+        {
+          "name": "StreamFatalError",
+          "value": "740"
+        },
+        {
+          "name": "CacheFatalError",
+          "value": "745"
+        },
+        {
+          "name": "CoderFatalError",
+          "value": "750"
+        },
+        {
+          "name": "FilterFatalError",
+          "value": "752"
+        },
+        {
+          "name": "ModuleFatalError",
+          "value": "755"
+        },
+        {
+          "name": "DrawFatalError",
+          "value": "760"
+        },
+        {
+          "name": "ImageFatalError",
+          "value": "765"
+        },
+        {
+          "name": "WandFatalError",
+          "value": "770"
+        },
+        {
+          "name": "RandomFatalError",
+          "value": "775"
+        },
+        {
+          "name": "XServerFatalError",
+          "value": "780"
+        },
+        {
+          "name": "MonitorFatalError",
+          "value": "785"
+        },
+        {
+          "name": "RegistryFatalError",
+          "value": "790"
+        },
+        {
+          "name": "ConfigureFatalError",
+          "value": "795"
+        },
+        {
+          "name": "PolicyFatalError",
+          "value": "799"
+        }
+      ]
+    },
+    {
+      "name": "FillRule",
+      "constants": [
+        {
+          "name": "UndefinedRule",
+          "value": "0"
+        },
+        {
+          "name": "EvenOddRule",
+          "value": "1"
+        },
+        {
+          "name": "NonZeroRule",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "name": "FilterType",
+      "constants": [
+        {
+          "name": "UndefinedFilter",
+          "value": "0"
+        },
+        {
+          "name": "PointFilter",
+          "value": "1"
+        },
+        {
+          "name": "BoxFilter",
+          "value": "2"
+        },
+        {
+          "name": "TriangleFilter",
+          "value": "3"
+        },
+        {
+          "name": "HermiteFilter",
+          "value": "4"
+        },
+        {
+          "name": "HannFilter",
+          "value": "5"
+        },
+        {
+          "name": "HammingFilter",
+          "value": "6"
+        },
+        {
+          "name": "BlackmanFilter",
+          "value": "7"
+        },
+        {
+          "name": "GaussianFilter",
+          "value": "8"
+        },
+        {
+          "name": "QuadraticFilter",
+          "value": "9"
+        },
+        {
+          "name": "CubicFilter",
+          "value": "10"
+        },
+        {
+          "name": "CatromFilter",
+          "value": "11"
+        },
+        {
+          "name": "MitchellFilter",
+          "value": "12"
+        },
+        {
+          "name": "JincFilter",
+          "value": "13"
+        },
+        {
+          "name": "SincFilter",
+          "value": "14"
+        },
+        {
+          "name": "SincFastFilter",
+          "value": "15"
+        },
+        {
+          "name": "KaiserFilter",
+          "value": "16"
+        },
+        {
+          "name": "WelchFilter",
+          "value": "17"
+        },
+        {
+          "name": "ParzenFilter",
+          "value": "18"
+        },
+        {
+          "name": "BohmanFilter",
+          "value": "19"
+        },
+        {
+          "name": "BartlettFilter",
+          "value": "20"
+        },
+        {
+          "name": "LagrangeFilter",
+          "value": "21"
+        },
+        {
+          "name": "LanczosFilter",
+          "value": "22"
+        },
+        {
+          "name": "LanczosSharpFilter",
+          "value": "23"
+        },
+        {
+          "name": "Lanczos2Filter",
+          "value": "24"
+        },
+        {
+          "name": "Lanczos2SharpFilter",
+          "value": "25"
+        },
+        {
+          "name": "RobidouxFilter",
+          "value": "26"
+        },
+        {
+          "name": "RobidouxSharpFilter",
+          "value": "27"
+        },
+        {
+          "name": "CosineFilter",
+          "value": "28"
+        },
+        {
+          "name": "SplineFilter",
+          "value": "29"
+        },
+        {
+          "name": "LanczosRadiusFilter",
+          "value": "30"
+        },
+        {
+          "name": "CubicSplineFilter",
+          "value": "31"
+        },
+        {
+          "name": "MagicKernelSharp2013Filter",
+          "value": "32"
+        },
+        {
+          "name": "MagicKernelSharp2021Filter",
+          "value": "33"
+        },
+        {
+          "name": "SentinelFilter",
+          "value": "34"
+        }
+      ]
+    },
+    {
+      "name": "GeometryFlags",
+      "constants": [
+        {
+          "name": "NoValue",
+          "value": "0"
+        },
+        {
+          "name": "XValue",
+          "value": "1"
+        },
+        {
+          "name": "XiValue",
+          "value": "1"
+        },
+        {
+          "name": "YValue",
+          "value": "2"
+        },
+        {
+          "name": "PsiValue",
+          "value": "2"
+        },
+        {
+          "name": "WidthValue",
+          "value": "4"
+        },
+        {
+          "name": "RhoValue",
+          "value": "4"
+        },
+        {
+          "name": "HeightValue",
+          "value": "8"
+        },
+        {
+          "name": "SigmaValue",
+          "value": "8"
+        },
+        {
+          "name": "ChiValue",
+          "value": "16"
+        },
+        {
+          "name": "XiNegative",
+          "value": "32"
+        },
+        {
+          "name": "XNegative",
+          "value": "32"
+        },
+        {
+          "name": "PsiNegative",
+          "value": "64"
+        },
+        {
+          "name": "YNegative",
+          "value": "64"
+        },
+        {
+          "name": "ChiNegative",
+          "value": "128"
+        },
+        {
+          "name": "PercentValue",
+          "value": "4096"
+        },
+        {
+          "name": "AspectValue",
+          "value": "8192"
+        },
+        {
+          "name": "NormalizeValue",
+          "value": "8192"
+        },
+        {
+          "name": "LessValue",
+          "value": "16384"
+        },
+        {
+          "name": "GreaterValue",
+          "value": "32768"
+        },
+        {
+          "name": "MinimumValue",
+          "value": "65536"
+        },
+        {
+          "name": "CorrelateNormalizeValue",
+          "value": "65536"
+        },
+        {
+          "name": "AreaValue",
+          "value": "131072"
+        },
+        {
+          "name": "DecimalValue",
+          "value": "262144"
+        },
+        {
+          "name": "SeparatorValue",
+          "value": "524288"
+        },
+        {
+          "name": "AspectRatioValue",
+          "value": "1048576"
+        },
+        {
+          "name": "AlphaValue",
+          "value": "2097152"
+        },
+        {
+          "name": "MaximumValue",
+          "value": "4194304"
+        },
+        {
+          "name": "AllValues",
+          "value": "2147483647"
+        }
+      ]
+    },
+    {
+      "name": "GradientType",
+      "constants": [
+        {
+          "name": "UndefinedGradient",
+          "value": "0"
+        },
+        {
+          "name": "LinearGradient",
+          "value": "1"
+        },
+        {
+          "name": "RadialGradient",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "name": "GravityType",
+      "constants": [
+        {
+          "name": "UndefinedGravity",
+          "value": "0"
+        },
+        {
+          "name": "ForgetGravity",
+          "value": "0"
+        },
+        {
+          "name": "NorthWestGravity",
+          "value": "1"
+        },
+        {
+          "name": "NorthGravity",
+          "value": "2"
+        },
+        {
+          "name": "NorthEastGravity",
+          "value": "3"
+        },
+        {
+          "name": "WestGravity",
+          "value": "4"
+        },
+        {
+          "name": "CenterGravity",
+          "value": "5"
+        },
+        {
+          "name": "EastGravity",
+          "value": "6"
+        },
+        {
+          "name": "SouthWestGravity",
+          "value": "7"
+        },
+        {
+          "name": "SouthGravity",
+          "value": "8"
+        },
+        {
+          "name": "SouthEastGravity",
+          "value": "9"
+        }
+      ]
+    },
+    {
+      "name": "IlluminantType",
+      "constants": [
+        {
+          "name": "UndefinedIlluminant",
+          "value": "5"
+        },
+        {
+          "name": "AIlluminant",
+          "value": "0"
+        },
+        {
+          "name": "BIlluminant",
+          "value": "1"
+        },
+        {
+          "name": "CIlluminant",
+          "value": "2"
+        },
+        {
+          "name": "D50Illuminant",
+          "value": "3"
+        },
+        {
+          "name": "D55Illuminant",
+          "value": "4"
+        },
+        {
+          "name": "D65Illuminant",
+          "value": "5"
+        },
+        {
+          "name": "D75Illuminant",
+          "value": "6"
+        },
+        {
+          "name": "EIlluminant",
+          "value": "7"
+        },
+        {
+          "name": "F2Illuminant",
+          "value": "8"
+        },
+        {
+          "name": "F7Illuminant",
+          "value": "9"
+        },
+        {
+          "name": "F11Illuminant",
+          "value": "10"
+        }
+      ]
+    },
+    {
+      "name": "ImageType",
+      "constants": [
+        {
+          "name": "UndefinedType",
+          "value": "0"
+        },
+        {
+          "name": "BilevelType",
+          "value": "1"
+        },
+        {
+          "name": "GrayscaleType",
+          "value": "2"
+        },
+        {
+          "name": "GrayscaleAlphaType",
+          "value": "3"
+        },
+        {
+          "name": "PaletteType",
+          "value": "4"
+        },
+        {
+          "name": "PaletteAlphaType",
+          "value": "5"
+        },
+        {
+          "name": "TrueColorType",
+          "value": "6"
+        },
+        {
+          "name": "TrueColorAlphaType",
+          "value": "7"
+        },
+        {
+          "name": "ColorSeparationType",
+          "value": "8"
+        },
+        {
+          "name": "ColorSeparationAlphaType",
+          "value": "9"
+        },
+        {
+          "name": "OptimizeType",
+          "value": "10"
+        },
+        {
+          "name": "PaletteBilevelAlphaType",
+          "value": "11"
+        }
+      ]
+    },
+    {
+      "name": "InterlaceType",
+      "constants": [
+        {
+          "name": "UndefinedInterlace",
+          "value": "0"
+        },
+        {
+          "name": "NoInterlace",
+          "value": "1"
+        },
+        {
+          "name": "LineInterlace",
+          "value": "2"
+        },
+        {
+          "name": "PlaneInterlace",
+          "value": "3"
+        },
+        {
+          "name": "PartitionInterlace",
+          "value": "4"
+        },
+        {
+          "name": "GIFInterlace",
+          "value": "5"
+        },
+        {
+          "name": "JPEGInterlace",
+          "value": "6"
+        },
+        {
+          "name": "PNGInterlace",
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "name": "KernelInfoType",
+      "constants": [
+        {
+          "name": "UndefinedKernel",
+          "value": "0"
+        },
+        {
+          "name": "UnityKernel",
+          "value": "1"
+        },
+        {
+          "name": "GaussianKernel",
+          "value": "2"
+        },
+        {
+          "name": "DoGKernel",
+          "value": "3"
+        },
+        {
+          "name": "LoGKernel",
+          "value": "4"
+        },
+        {
+          "name": "BlurKernel",
+          "value": "5"
+        },
+        {
+          "name": "CometKernel",
+          "value": "6"
+        },
+        {
+          "name": "BinomialKernel",
+          "value": "7"
+        },
+        {
+          "name": "LaplacianKernel",
+          "value": "8"
+        },
+        {
+          "name": "SobelKernel",
+          "value": "9"
+        },
+        {
+          "name": "FreiChenKernel",
+          "value": "10"
+        },
+        {
+          "name": "RobertsKernel",
+          "value": "11"
+        },
+        {
+          "name": "PrewittKernel",
+          "value": "12"
+        },
+        {
+          "name": "CompassKernel",
+          "value": "13"
+        },
+        {
+          "name": "KirschKernel",
+          "value": "14"
+        },
+        {
+          "name": "DiamondKernel",
+          "value": "15"
+        },
+        {
+          "name": "SquareKernel",
+          "value": "16"
+        },
+        {
+          "name": "RectangleKernel",
+          "value": "17"
+        },
+        {
+          "name": "OctagonKernel",
+          "value": "18"
+        },
+        {
+          "name": "DiskKernel",
+          "value": "19"
+        },
+        {
+          "name": "PlusKernel",
+          "value": "20"
+        },
+        {
+          "name": "CrossKernel",
+          "value": "21"
+        },
+        {
+          "name": "RingKernel",
+          "value": "22"
+        },
+        {
+          "name": "PeaksKernel",
+          "value": "23"
+        },
+        {
+          "name": "EdgesKernel",
+          "value": "24"
+        },
+        {
+          "name": "CornersKernel",
+          "value": "25"
+        },
+        {
+          "name": "DiagonalsKernel",
+          "value": "26"
+        },
+        {
+          "name": "LineEndsKernel",
+          "value": "27"
+        },
+        {
+          "name": "LineJunctionsKernel",
+          "value": "28"
+        },
+        {
+          "name": "RidgesKernel",
+          "value": "29"
+        },
+        {
+          "name": "ConvexHullKernel",
+          "value": "30"
+        },
+        {
+          "name": "ThinSEKernel",
+          "value": "31"
+        },
+        {
+          "name": "SkeletonKernel",
+          "value": "32"
+        },
+        {
+          "name": "ChebyshevKernel",
+          "value": "33"
+        },
+        {
+          "name": "ManhattanKernel",
+          "value": "34"
+        },
+        {
+          "name": "OctagonalKernel",
+          "value": "35"
+        },
+        {
+          "name": "EuclideanKernel",
+          "value": "36"
+        },
+        {
+          "name": "UserDefinedKernel",
+          "value": "37"
+        }
+      ]
+    },
+    {
+      "name": "LayerMethod",
+      "constants": [
+        {
+          "name": "UndefinedLayer",
+          "value": "0"
+        },
+        {
+          "name": "CoalesceLayer",
+          "value": "1"
+        },
+        {
+          "name": "CompareAnyLayer",
+          "value": "2"
+        },
+        {
+          "name": "CompareClearLayer",
+          "value": "3"
+        },
+        {
+          "name": "CompareOverlayLayer",
+          "value": "4"
+        },
+        {
+          "name": "DisposeLayer",
+          "value": "5"
+        },
+        {
+          "name": "OptimizeLayer",
+          "value": "6"
+        },
+        {
+          "name": "OptimizeImageLayer",
+          "value": "7"
+        },
+        {
+          "name": "OptimizePlusLayer",
+          "value": "8"
+        },
+        {
+          "name": "OptimizeTransLayer",
+          "value": "9"
+        },
+        {
+          "name": "RemoveDupsLayer",
+          "value": "10"
+        },
+        {
+          "name": "RemoveZeroLayer",
+          "value": "11"
+        },
+        {
+          "name": "CompositeLayer",
+          "value": "12"
+        },
+        {
+          "name": "MergeLayer",
+          "value": "13"
+        },
+        {
+          "name": "FlattenLayer",
+          "value": "14"
+        },
+        {
+          "name": "MosaicLayer",
+          "value": "15"
+        },
+        {
+          "name": "TrimBoundsLayer",
+          "value": "16"
+        }
+      ]
+    },
+    {
+      "name": "LineCap",
+      "constants": [
+        {
+          "name": "UndefinedCap",
+          "value": "0"
+        },
+        {
+          "name": "ButtCap",
+          "value": "1"
+        },
+        {
+          "name": "RoundCap",
+          "value": "2"
+        },
+        {
+          "name": "SquareCap",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "LineJoin",
+      "constants": [
+        {
+          "name": "UndefinedJoin",
+          "value": "0"
+        },
+        {
+          "name": "MiterJoin",
+          "value": "1"
+        },
+        {
+          "name": "RoundJoin",
+          "value": "2"
+        },
+        {
+          "name": "BevelJoin",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "LogEventType",
+      "constants": [
+        {
+          "name": "UndefinedEvents",
+          "value": "0"
+        },
+        {
+          "name": "NoEvents",
+          "value": "0"
+        },
+        {
+          "name": "AccelerateEvent",
+          "value": "1"
+        },
+        {
+          "name": "AnnotateEvent",
+          "value": "2"
+        },
+        {
+          "name": "BlobEvent",
+          "value": "4"
+        },
+        {
+          "name": "CacheEvent",
+          "value": "8"
+        },
+        {
+          "name": "CoderEvent",
+          "value": "16"
+        },
+        {
+          "name": "ConfigureEvent",
+          "value": "32"
+        },
+        {
+          "name": "DeprecateEvent",
+          "value": "64"
+        },
+        {
+          "name": "DrawEvent",
+          "value": "128"
+        },
+        {
+          "name": "ExceptionEvent",
+          "value": "256"
+        },
+        {
+          "name": "ImageEvent",
+          "value": "512"
+        },
+        {
+          "name": "LocaleEvent",
+          "value": "1024"
+        },
+        {
+          "name": "ModuleEvent",
+          "value": "2048"
+        },
+        {
+          "name": "PixelEvent",
+          "value": "4096"
+        },
+        {
+          "name": "PolicyEvent",
+          "value": "8192"
+        },
+        {
+          "name": "ResourceEvent",
+          "value": "16384"
+        },
+        {
+          "name": "TraceEvent",
+          "value": "32768"
+        },
+        {
+          "name": "TransformEvent",
+          "value": "65536"
+        },
+        {
+          "name": "UserEvent",
+          "value": "131072"
+        },
+        {
+          "name": "WandEvent",
+          "value": "262144"
+        },
+        {
+          "name": "X11Event",
+          "value": "524288"
+        },
+        {
+          "name": "CommandEvent",
+          "value": "1048576"
+        },
+        {
+          "name": "AllEvents",
+          "value": "2147483647"
+        }
+      ]
+    },
+    {
+      "name": "MagickBooleanType",
+      "constants": [
+        {
+          "name": "MagickFalse",
+          "value": "0"
+        },
+        {
+          "name": "MagickTrue",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "name": "MagickCLDeviceType",
+      "constants": [
+        {
+          "name": "UndefinedCLDeviceType",
+          "value": "0"
+        },
+        {
+          "name": "CpuCLDeviceType",
+          "value": "1"
+        },
+        {
+          "name": "GpuCLDeviceType",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "name": "MagickEvaluateOperator",
+      "constants": [
+        {
+          "name": "UndefinedEvaluateOperator",
+          "value": "0"
+        },
+        {
+          "name": "AbsEvaluateOperator",
+          "value": "1"
+        },
+        {
+          "name": "AddEvaluateOperator",
+          "value": "2"
+        },
+        {
+          "name": "AddModulusEvaluateOperator",
+          "value": "3"
+        },
+        {
+          "name": "AndEvaluateOperator",
+          "value": "4"
+        },
+        {
+          "name": "CosineEvaluateOperator",
+          "value": "5"
+        },
+        {
+          "name": "DivideEvaluateOperator",
+          "value": "6"
+        },
+        {
+          "name": "ExponentialEvaluateOperator",
+          "value": "7"
+        },
+        {
+          "name": "GaussianNoiseEvaluateOperator",
+          "value": "8"
+        },
+        {
+          "name": "ImpulseNoiseEvaluateOperator",
+          "value": "9"
+        },
+        {
+          "name": "LaplacianNoiseEvaluateOperator",
+          "value": "10"
+        },
+        {
+          "name": "LeftShiftEvaluateOperator",
+          "value": "11"
+        },
+        {
+          "name": "LogEvaluateOperator",
+          "value": "12"
+        },
+        {
+          "name": "MaxEvaluateOperator",
+          "value": "13"
+        },
+        {
+          "name": "MeanEvaluateOperator",
+          "value": "14"
+        },
+        {
+          "name": "MedianEvaluateOperator",
+          "value": "15"
+        },
+        {
+          "name": "MinEvaluateOperator",
+          "value": "16"
+        },
+        {
+          "name": "MultiplicativeNoiseEvaluateOperator",
+          "value": "17"
+        },
+        {
+          "name": "MultiplyEvaluateOperator",
+          "value": "18"
+        },
+        {
+          "name": "OrEvaluateOperator",
+          "value": "19"
+        },
+        {
+          "name": "PoissonNoiseEvaluateOperator",
+          "value": "20"
+        },
+        {
+          "name": "PowEvaluateOperator",
+          "value": "21"
+        },
+        {
+          "name": "RightShiftEvaluateOperator",
+          "value": "22"
+        },
+        {
+          "name": "RootMeanSquareEvaluateOperator",
+          "value": "23"
+        },
+        {
+          "name": "SetEvaluateOperator",
+          "value": "24"
+        },
+        {
+          "name": "SineEvaluateOperator",
+          "value": "25"
+        },
+        {
+          "name": "SubtractEvaluateOperator",
+          "value": "26"
+        },
+        {
+          "name": "SumEvaluateOperator",
+          "value": "27"
+        },
+        {
+          "name": "ThresholdBlackEvaluateOperator",
+          "value": "28"
+        },
+        {
+          "name": "ThresholdEvaluateOperator",
+          "value": "29"
+        },
+        {
+          "name": "ThresholdWhiteEvaluateOperator",
+          "value": "30"
+        },
+        {
+          "name": "UniformNoiseEvaluateOperator",
+          "value": "31"
+        },
+        {
+          "name": "XorEvaluateOperator",
+          "value": "32"
+        },
+        {
+          "name": "InverseLogEvaluateOperator",
+          "value": "33"
+        }
+      ]
+    },
+    {
+      "name": "MagickFormatType",
+      "constants": [
+        {
+          "name": "UndefinedFormatType",
+          "value": "0"
+        },
+        {
+          "name": "ImplicitFormatType",
+          "value": "1"
+        },
+        {
+          "name": "ExplicitFormatType",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "name": "MagickFunction",
+      "constants": [
+        {
+          "name": "UndefinedFunction",
+          "value": "0"
+        },
+        {
+          "name": "ArcsinFunction",
+          "value": "1"
+        },
+        {
+          "name": "ArctanFunction",
+          "value": "2"
+        },
+        {
+          "name": "PolynomialFunction",
+          "value": "3"
+        },
+        {
+          "name": "SinusoidFunction",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "name": "MagickInfoFlag",
+      "constants": [
+        {
+          "name": "CoderNoFlag",
+          "value": "0"
+        },
+        {
+          "name": "CoderAdjoinFlag",
+          "value": "1"
+        },
+        {
+          "name": "CoderBlobSupportFlag",
+          "value": "2"
+        },
+        {
+          "name": "CoderDecoderThreadSupportFlag",
+          "value": "4"
+        },
+        {
+          "name": "CoderEncoderThreadSupportFlag",
+          "value": "8"
+        },
+        {
+          "name": "CoderEndianSupportFlag",
+          "value": "16"
+        },
+        {
+          "name": "CoderRawSupportFlag",
+          "value": "32"
+        },
+        {
+          "name": "CoderSeekableStreamFlag",
+          "value": "64"
+        },
+        {
+          "name": "CoderStealthFlag",
+          "value": "128"
+        },
+        {
+          "name": "CoderUseExtensionFlag",
+          "value": "256"
+        },
+        {
+          "name": "CoderDecoderSeekableStreamFlag",
+          "value": "512"
+        },
+        {
+          "name": "CoderEncoderSeekableStreamFlag",
+          "value": "1024"
+        },
+        {
+          "name": "CoderExplicitAllowedFlag",
+          "value": "2048"
+        }
+      ]
+    },
+    {
+      "name": "MagickModuleType",
+      "constants": [
+        {
+          "name": "MagickImageCoderModule",
+          "value": "0"
+        },
+        {
+          "name": "MagickImageFilterModule",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "name": "MapMode",
+      "constants": [
+        {
+          "name": "ReadMode",
+          "value": "0"
+        },
+        {
+          "name": "WriteMode",
+          "value": "1"
+        },
+        {
+          "name": "IOMode",
+          "value": "2"
+        },
+        {
+          "name": "PersistMode",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "MetricType",
+      "constants": [
+        {
+          "name": "UndefinedErrorMetric",
+          "value": "0"
+        },
+        {
+          "name": "AbsoluteErrorMetric",
+          "value": "1"
+        },
+        {
+          "name": "FuzzErrorMetric",
+          "value": "2"
+        },
+        {
+          "name": "MeanAbsoluteErrorMetric",
+          "value": "3"
+        },
+        {
+          "name": "MeanErrorPerPixelErrorMetric",
+          "value": "4"
+        },
+        {
+          "name": "MeanSquaredErrorMetric",
+          "value": "5"
+        },
+        {
+          "name": "NormalizedCrossCorrelationErrorMetric",
+          "value": "6"
+        },
+        {
+          "name": "PeakAbsoluteErrorMetric",
+          "value": "7"
+        },
+        {
+          "name": "PeakSignalToNoiseRatioErrorMetric",
+          "value": "8"
+        },
+        {
+          "name": "PerceptualHashErrorMetric",
+          "value": "9"
+        },
+        {
+          "name": "RootMeanSquaredErrorMetric",
+          "value": "10"
+        },
+        {
+          "name": "StructuralSimilarityErrorMetric",
+          "value": "11"
+        },
+        {
+          "name": "StructuralDissimilarityErrorMetric",
+          "value": "12"
+        },
+        {
+          "name": "PhaseCorrelationErrorMetric",
+          "value": "13"
+        },
+        {
+          "name": "DotProductCorrelationErrorMetric",
+          "value": "14"
+        },
+        {
+          "name": "PixelDifferenceCountErrorMetric",
+          "value": "15"
+        }
+      ]
+    },
+    {
+      "name": "MontageMode",
+      "constants": [
+        {
+          "name": "UndefinedMode",
+          "value": "0"
+        },
+        {
+          "name": "FrameMode",
+          "value": "1"
+        },
+        {
+          "name": "UnframeMode",
+          "value": "2"
+        },
+        {
+          "name": "ConcatenateMode",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "MorphologyMethod",
+      "constants": [
+        {
+          "name": "UndefinedMorphology",
+          "value": "0"
+        },
+        {
+          "name": "ConvolveMorphology",
+          "value": "1"
+        },
+        {
+          "name": "CorrelateMorphology",
+          "value": "2"
+        },
+        {
+          "name": "ErodeMorphology",
+          "value": "3"
+        },
+        {
+          "name": "DilateMorphology",
+          "value": "4"
+        },
+        {
+          "name": "ErodeIntensityMorphology",
+          "value": "5"
+        },
+        {
+          "name": "DilateIntensityMorphology",
+          "value": "6"
+        },
+        {
+          "name": "IterativeDistanceMorphology",
+          "value": "7"
+        },
+        {
+          "name": "OpenMorphology",
+          "value": "8"
+        },
+        {
+          "name": "CloseMorphology",
+          "value": "9"
+        },
+        {
+          "name": "OpenIntensityMorphology",
+          "value": "10"
+        },
+        {
+          "name": "CloseIntensityMorphology",
+          "value": "11"
+        },
+        {
+          "name": "SmoothMorphology",
+          "value": "12"
+        },
+        {
+          "name": "EdgeInMorphology",
+          "value": "13"
+        },
+        {
+          "name": "EdgeOutMorphology",
+          "value": "14"
+        },
+        {
+          "name": "EdgeMorphology",
+          "value": "15"
+        },
+        {
+          "name": "TopHatMorphology",
+          "value": "16"
+        },
+        {
+          "name": "BottomHatMorphology",
+          "value": "17"
+        },
+        {
+          "name": "HitAndMissMorphology",
+          "value": "18"
+        },
+        {
+          "name": "ThinningMorphology",
+          "value": "19"
+        },
+        {
+          "name": "ThickenMorphology",
+          "value": "20"
+        },
+        {
+          "name": "DistanceMorphology",
+          "value": "21"
+        },
+        {
+          "name": "VoronoiMorphology",
+          "value": "22"
+        }
+      ]
+    },
+    {
+      "name": "NoiseType",
+      "constants": [
+        {
+          "name": "UndefinedNoise",
+          "value": "0"
+        },
+        {
+          "name": "UniformNoise",
+          "value": "1"
+        },
+        {
+          "name": "GaussianNoise",
+          "value": "2"
+        },
+        {
+          "name": "MultiplicativeGaussianNoise",
+          "value": "3"
+        },
+        {
+          "name": "ImpulseNoise",
+          "value": "4"
+        },
+        {
+          "name": "LaplacianNoise",
+          "value": "5"
+        },
+        {
+          "name": "PoissonNoise",
+          "value": "6"
+        },
+        {
+          "name": "RandomNoise",
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "name": "OrientationType",
+      "constants": [
+        {
+          "name": "UndefinedOrientation",
+          "value": "0"
+        },
+        {
+          "name": "TopLeftOrientation",
+          "value": "1"
+        },
+        {
+          "name": "TopRightOrientation",
+          "value": "2"
+        },
+        {
+          "name": "BottomRightOrientation",
+          "value": "3"
+        },
+        {
+          "name": "BottomLeftOrientation",
+          "value": "4"
+        },
+        {
+          "name": "LeftTopOrientation",
+          "value": "5"
+        },
+        {
+          "name": "RightTopOrientation",
+          "value": "6"
+        },
+        {
+          "name": "RightBottomOrientation",
+          "value": "7"
+        },
+        {
+          "name": "LeftBottomOrientation",
+          "value": "8"
+        }
+      ]
+    },
+    {
+      "name": "PaintMethod",
+      "constants": [
+        {
+          "name": "UndefinedMethod",
+          "value": "0"
+        },
+        {
+          "name": "PointMethod",
+          "value": "1"
+        },
+        {
+          "name": "ReplaceMethod",
+          "value": "2"
+        },
+        {
+          "name": "FloodfillMethod",
+          "value": "3"
+        },
+        {
+          "name": "FillToBorderMethod",
+          "value": "4"
+        },
+        {
+          "name": "ResetMethod",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "name": "PathType",
+      "constants": [
+        {
+          "name": "UndefinedPath",
+          "value": "0"
+        },
+        {
+          "name": "MagickPath",
+          "value": "1"
+        },
+        {
+          "name": "RootPath",
+          "value": "2"
+        },
+        {
+          "name": "HeadPath",
+          "value": "3"
+        },
+        {
+          "name": "TailPath",
+          "value": "4"
+        },
+        {
+          "name": "BasePath",
+          "value": "5"
+        },
+        {
+          "name": "ExtensionPath",
+          "value": "6"
+        },
+        {
+          "name": "SubimagePath",
+          "value": "7"
+        },
+        {
+          "name": "CanonicalPath",
+          "value": "8"
+        },
+        {
+          "name": "SubcanonicalPath",
+          "value": "9"
+        },
+        {
+          "name": "BasePathSansCompressExtension",
+          "value": "10"
+        }
+      ]
+    },
+    {
+      "name": "PixelChannel",
+      "constants": [
+        {
+          "name": "UndefinedPixelChannel",
+          "value": "0"
+        },
+        {
+          "name": "RedPixelChannel",
+          "value": "0"
+        },
+        {
+          "name": "CyanPixelChannel",
+          "value": "0"
+        },
+        {
+          "name": "GrayPixelChannel",
+          "value": "0"
+        },
+        {
+          "name": "LPixelChannel",
+          "value": "0"
+        },
+        {
+          "name": "LabelPixelChannel",
+          "value": "0"
+        },
+        {
+          "name": "YPixelChannel",
+          "value": "0"
+        },
+        {
+          "name": "aPixelChannel",
+          "value": "1"
+        },
+        {
+          "name": "GreenPixelChannel",
+          "value": "1"
+        },
+        {
+          "name": "MagentaPixelChannel",
+          "value": "1"
+        },
+        {
+          "name": "CbPixelChannel",
+          "value": "1"
+        },
+        {
+          "name": "bPixelChannel",
+          "value": "2"
+        },
+        {
+          "name": "BluePixelChannel",
+          "value": "2"
+        },
+        {
+          "name": "YellowPixelChannel",
+          "value": "2"
+        },
+        {
+          "name": "CrPixelChannel",
+          "value": "2"
+        },
+        {
+          "name": "BlackPixelChannel",
+          "value": "3"
+        },
+        {
+          "name": "AlphaPixelChannel",
+          "value": "4"
+        },
+        {
+          "name": "IndexPixelChannel",
+          "value": "5"
+        },
+        {
+          "name": "ReadMaskPixelChannel",
+          "value": "6"
+        },
+        {
+          "name": "WriteMaskPixelChannel",
+          "value": "7"
+        },
+        {
+          "name": "MetaPixelChannel",
+          "value": "8"
+        },
+        {
+          "name": "CompositeMaskPixelChannel",
+          "value": "9"
+        },
+        {
+          "name": "MetaPixelChannels",
+          "value": "10"
+        },
+        {
+          "name": "IntensityPixelChannel",
+          "value": "64"
+        },
+        {
+          "name": "CompositePixelChannel",
+          "value": "64"
+        },
+        {
+          "name": "SyncPixelChannel",
+          "value": "65"
+        }
+      ]
+    },
+    {
+      "name": "PixelIntensityMethod",
+      "constants": [
+        {
+          "name": "UndefinedPixelIntensityMethod",
+          "value": "0"
+        },
+        {
+          "name": "AveragePixelIntensityMethod",
+          "value": "1"
+        },
+        {
+          "name": "BrightnessPixelIntensityMethod",
+          "value": "2"
+        },
+        {
+          "name": "LightnessPixelIntensityMethod",
+          "value": "3"
+        },
+        {
+          "name": "MSPixelIntensityMethod",
+          "value": "4"
+        },
+        {
+          "name": "Rec601LumaPixelIntensityMethod",
+          "value": "5"
+        },
+        {
+          "name": "Rec601LuminancePixelIntensityMethod",
+          "value": "6"
+        },
+        {
+          "name": "Rec709LumaPixelIntensityMethod",
+          "value": "7"
+        },
+        {
+          "name": "Rec709LuminancePixelIntensityMethod",
+          "value": "8"
+        },
+        {
+          "name": "RMSPixelIntensityMethod",
+          "value": "9"
+        }
+      ]
+    },
+    {
+      "name": "PixelInterpolateMethod",
+      "constants": [
+        {
+          "name": "UndefinedInterpolatePixel",
+          "value": "0"
+        },
+        {
+          "name": "AverageInterpolatePixel",
+          "value": "1"
+        },
+        {
+          "name": "Average9InterpolatePixel",
+          "value": "2"
+        },
+        {
+          "name": "Average16InterpolatePixel",
+          "value": "3"
+        },
+        {
+          "name": "BackgroundInterpolatePixel",
+          "value": "4"
+        },
+        {
+          "name": "BilinearInterpolatePixel",
+          "value": "5"
+        },
+        {
+          "name": "BlendInterpolatePixel",
+          "value": "6"
+        },
+        {
+          "name": "CatromInterpolatePixel",
+          "value": "7"
+        },
+        {
+          "name": "IntegerInterpolatePixel",
+          "value": "8"
+        },
+        {
+          "name": "MeshInterpolatePixel",
+          "value": "9"
+        },
+        {
+          "name": "NearestInterpolatePixel",
+          "value": "10"
+        },
+        {
+          "name": "SplineInterpolatePixel",
+          "value": "11"
+        }
+      ]
+    },
+    {
+      "name": "PixelMask",
+      "constants": [
+        {
+          "name": "UndefinedPixelMask",
+          "value": "0"
+        },
+        {
+          "name": "ReadPixelMask",
+          "value": "1"
+        },
+        {
+          "name": "WritePixelMask",
+          "value": "2"
+        },
+        {
+          "name": "CompositePixelMask",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "name": "PixelTrait",
+      "constants": [
+        {
+          "name": "UndefinedPixelTrait",
+          "value": "0"
+        },
+        {
+          "name": "CopyPixelTrait",
+          "value": "1"
+        },
+        {
+          "name": "UpdatePixelTrait",
+          "value": "2"
+        },
+        {
+          "name": "BlendPixelTrait",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "name": "PolicyDomain",
+      "constants": [
+        {
+          "name": "UndefinedPolicyDomain",
+          "value": "0"
+        },
+        {
+          "name": "CoderPolicyDomain",
+          "value": "1"
+        },
+        {
+          "name": "DelegatePolicyDomain",
+          "value": "2"
+        },
+        {
+          "name": "FilterPolicyDomain",
+          "value": "3"
+        },
+        {
+          "name": "PathPolicyDomain",
+          "value": "4"
+        },
+        {
+          "name": "ResourcePolicyDomain",
+          "value": "5"
+        },
+        {
+          "name": "SystemPolicyDomain",
+          "value": "6"
+        },
+        {
+          "name": "CachePolicyDomain",
+          "value": "7"
+        },
+        {
+          "name": "ModulePolicyDomain",
+          "value": "8"
+        }
+      ]
+    },
+    {
+      "name": "PolicyRights",
+      "constants": [
+        {
+          "name": "UndefinedPolicyRights",
+          "value": "0"
+        },
+        {
+          "name": "NoPolicyRights",
+          "value": "0"
+        },
+        {
+          "name": "ReadPolicyRights",
+          "value": "1"
+        },
+        {
+          "name": "WritePolicyRights",
+          "value": "2"
+        },
+        {
+          "name": "ExecutePolicyRights",
+          "value": "4"
+        },
+        {
+          "name": "AllPolicyRights",
+          "value": "255"
+        }
+      ]
+    },
+    {
+      "name": "PreviewType",
+      "constants": [
+        {
+          "name": "UndefinedPreview",
+          "value": "0"
+        },
+        {
+          "name": "RotatePreview",
+          "value": "1"
+        },
+        {
+          "name": "ShearPreview",
+          "value": "2"
+        },
+        {
+          "name": "RollPreview",
+          "value": "3"
+        },
+        {
+          "name": "HuePreview",
+          "value": "4"
+        },
+        {
+          "name": "SaturationPreview",
+          "value": "5"
+        },
+        {
+          "name": "BrightnessPreview",
+          "value": "6"
+        },
+        {
+          "name": "GammaPreview",
+          "value": "7"
+        },
+        {
+          "name": "SpiffPreview",
+          "value": "8"
+        },
+        {
+          "name": "DullPreview",
+          "value": "9"
+        },
+        {
+          "name": "GrayscalePreview",
+          "value": "10"
+        },
+        {
+          "name": "QuantizePreview",
+          "value": "11"
+        },
+        {
+          "name": "DespecklePreview",
+          "value": "12"
+        },
+        {
+          "name": "ReduceNoisePreview",
+          "value": "13"
+        },
+        {
+          "name": "AddNoisePreview",
+          "value": "14"
+        },
+        {
+          "name": "SharpenPreview",
+          "value": "15"
+        },
+        {
+          "name": "BlurPreview",
+          "value": "16"
+        },
+        {
+          "name": "ThresholdPreview",
+          "value": "17"
+        },
+        {
+          "name": "EdgeDetectPreview",
+          "value": "18"
+        },
+        {
+          "name": "SpreadPreview",
+          "value": "19"
+        },
+        {
+          "name": "SolarizePreview",
+          "value": "20"
+        },
+        {
+          "name": "ShadePreview",
+          "value": "21"
+        },
+        {
+          "name": "RaisePreview",
+          "value": "22"
+        },
+        {
+          "name": "SegmentPreview",
+          "value": "23"
+        },
+        {
+          "name": "SwirlPreview",
+          "value": "24"
+        },
+        {
+          "name": "ImplodePreview",
+          "value": "25"
+        },
+        {
+          "name": "WavePreview",
+          "value": "26"
+        },
+        {
+          "name": "OilPaintPreview",
+          "value": "27"
+        },
+        {
+          "name": "CharcoalDrawingPreview",
+          "value": "28"
+        },
+        {
+          "name": "JPEGPreview",
+          "value": "29"
+        }
+      ]
+    },
+    {
+      "name": "PrimitiveType",
+      "constants": [
+        {
+          "name": "UndefinedPrimitive",
+          "value": "0"
+        },
+        {
+          "name": "AlphaPrimitive",
+          "value": "1"
+        },
+        {
+          "name": "ArcPrimitive",
+          "value": "2"
+        },
+        {
+          "name": "BezierPrimitive",
+          "value": "3"
+        },
+        {
+          "name": "CirclePrimitive",
+          "value": "4"
+        },
+        {
+          "name": "ColorPrimitive",
+          "value": "5"
+        },
+        {
+          "name": "EllipsePrimitive",
+          "value": "6"
+        },
+        {
+          "name": "ImagePrimitive",
+          "value": "7"
+        },
+        {
+          "name": "LinePrimitive",
+          "value": "8"
+        },
+        {
+          "name": "PathPrimitive",
+          "value": "9"
+        },
+        {
+          "name": "PointPrimitive",
+          "value": "10"
+        },
+        {
+          "name": "PolygonPrimitive",
+          "value": "11"
+        },
+        {
+          "name": "PolylinePrimitive",
+          "value": "12"
+        },
+        {
+          "name": "RectanglePrimitive",
+          "value": "13"
+        },
+        {
+          "name": "RoundRectanglePrimitive",
+          "value": "14"
+        },
+        {
+          "name": "TextPrimitive",
+          "value": "15"
+        }
+      ]
+    },
+    {
+      "name": "QuantumAlphaType",
+      "constants": [
+        {
+          "name": "UndefinedQuantumAlpha",
+          "value": "0"
+        },
+        {
+          "name": "AssociatedQuantumAlpha",
+          "value": "1"
+        },
+        {
+          "name": "DisassociatedQuantumAlpha",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "name": "QuantumFormatType",
+      "constants": [
+        {
+          "name": "UndefinedQuantumFormat",
+          "value": "0"
+        },
+        {
+          "name": "FloatingPointQuantumFormat",
+          "value": "1"
+        },
+        {
+          "name": "SignedQuantumFormat",
+          "value": "2"
+        },
+        {
+          "name": "UnsignedQuantumFormat",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "QuantumType",
+      "constants": [
+        {
+          "name": "UndefinedQuantum",
+          "value": "0"
+        },
+        {
+          "name": "AlphaQuantum",
+          "value": "1"
+        },
+        {
+          "name": "BGRAQuantum",
+          "value": "2"
+        },
+        {
+          "name": "BGROQuantum",
+          "value": "3"
+        },
+        {
+          "name": "BGRQuantum",
+          "value": "4"
+        },
+        {
+          "name": "BlackQuantum",
+          "value": "5"
+        },
+        {
+          "name": "BlueQuantum",
+          "value": "6"
+        },
+        {
+          "name": "CbYCrAQuantum",
+          "value": "7"
+        },
+        {
+          "name": "CbYCrQuantum",
+          "value": "8"
+        },
+        {
+          "name": "CbYCrYQuantum",
+          "value": "9"
+        },
+        {
+          "name": "CMYKAQuantum",
+          "value": "10"
+        },
+        {
+          "name": "CMYKOQuantum",
+          "value": "11"
+        },
+        {
+          "name": "CMYKQuantum",
+          "value": "12"
+        },
+        {
+          "name": "CyanQuantum",
+          "value": "13"
+        },
+        {
+          "name": "GrayAlphaQuantum",
+          "value": "14"
+        },
+        {
+          "name": "GrayQuantum",
+          "value": "15"
+        },
+        {
+          "name": "GreenQuantum",
+          "value": "16"
+        },
+        {
+          "name": "IndexAlphaQuantum",
+          "value": "17"
+        },
+        {
+          "name": "IndexQuantum",
+          "value": "18"
+        },
+        {
+          "name": "MagentaQuantum",
+          "value": "19"
+        },
+        {
+          "name": "OpacityQuantum",
+          "value": "20"
+        },
+        {
+          "name": "RedQuantum",
+          "value": "21"
+        },
+        {
+          "name": "RGBAQuantum",
+          "value": "22"
+        },
+        {
+          "name": "RGBOQuantum",
+          "value": "23"
+        },
+        {
+          "name": "RGBPadQuantum",
+          "value": "24"
+        },
+        {
+          "name": "RGBQuantum",
+          "value": "25"
+        },
+        {
+          "name": "YellowQuantum",
+          "value": "26"
+        },
+        {
+          "name": "MultispectralQuantum",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "name": "ReferenceType",
+      "constants": [
+        {
+          "name": "UndefinedReference",
+          "value": "0"
+        },
+        {
+          "name": "GradientReference",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "name": "RegistryType",
+      "constants": [
+        {
+          "name": "UndefinedRegistryType",
+          "value": "0"
+        },
+        {
+          "name": "ImageRegistryType",
+          "value": "1"
+        },
+        {
+          "name": "ImageInfoRegistryType",
+          "value": "2"
+        },
+        {
+          "name": "StringRegistryType",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "RenderingIntent",
+      "constants": [
+        {
+          "name": "UndefinedIntent",
+          "value": "0"
+        },
+        {
+          "name": "SaturationIntent",
+          "value": "1"
+        },
+        {
+          "name": "PerceptualIntent",
+          "value": "2"
+        },
+        {
+          "name": "AbsoluteIntent",
+          "value": "3"
+        },
+        {
+          "name": "RelativeIntent",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "name": "ResolutionType",
+      "constants": [
+        {
+          "name": "UndefinedResolution",
+          "value": "0"
+        },
+        {
+          "name": "PixelsPerInchResolution",
+          "value": "1"
+        },
+        {
+          "name": "PixelsPerCentimeterResolution",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "name": "ResourceType",
+      "constants": [
+        {
+          "name": "UndefinedResource",
+          "value": "0"
+        },
+        {
+          "name": "AreaResource",
+          "value": "1"
+        },
+        {
+          "name": "DiskResource",
+          "value": "2"
+        },
+        {
+          "name": "FileResource",
+          "value": "3"
+        },
+        {
+          "name": "HeightResource",
+          "value": "4"
+        },
+        {
+          "name": "MapResource",
+          "value": "5"
+        },
+        {
+          "name": "MemoryResource",
+          "value": "6"
+        },
+        {
+          "name": "ThreadResource",
+          "value": "7"
+        },
+        {
+          "name": "ThrottleResource",
+          "value": "8"
+        },
+        {
+          "name": "TimeResource",
+          "value": "9"
+        },
+        {
+          "name": "WidthResource",
+          "value": "10"
+        },
+        {
+          "name": "ListLengthResource",
+          "value": "11"
+        }
+      ]
+    },
+    {
+      "name": "ShuffleMode",
+      "constants": [
+        {
+          "name": "UndefinedShuffle",
+          "value": "0"
+        },
+        {
+          "name": "RandomShuffle",
+          "value": "1"
+        },
+        {
+          "name": "AscendingShuffle",
+          "value": "2"
+        },
+        {
+          "name": "DescendingShuffle",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "SparseColorMethod",
+      "constants": [
+        {
+          "name": "UndefinedColorInterpolate",
+          "value": "0"
+        },
+        {
+          "name": "BarycentricColorInterpolate",
+          "value": "1"
+        },
+        {
+          "name": "BilinearColorInterpolate",
+          "value": "7"
+        },
+        {
+          "name": "PolynomialColorInterpolate",
+          "value": "8"
+        },
+        {
+          "name": "ShepardsColorInterpolate",
+          "value": "16"
+        },
+        {
+          "name": "VoronoiColorInterpolate",
+          "value": "18"
+        },
+        {
+          "name": "InverseColorInterpolate",
+          "value": "19"
+        },
+        {
+          "name": "ManhattanColorInterpolate",
+          "value": "20"
+        }
+      ]
+    },
+    {
+      "name": "SpreadMethod",
+      "constants": [
+        {
+          "name": "UndefinedSpread",
+          "value": "0"
+        },
+        {
+          "name": "PadSpread",
+          "value": "1"
+        },
+        {
+          "name": "ReflectSpread",
+          "value": "2"
+        },
+        {
+          "name": "RepeatSpread",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "StatisticType",
+      "constants": [
+        {
+          "name": "UndefinedStatistic",
+          "value": "0"
+        },
+        {
+          "name": "GradientStatistic",
+          "value": "1"
+        },
+        {
+          "name": "MaximumStatistic",
+          "value": "2"
+        },
+        {
+          "name": "MeanStatistic",
+          "value": "3"
+        },
+        {
+          "name": "MedianStatistic",
+          "value": "4"
+        },
+        {
+          "name": "MinimumStatistic",
+          "value": "5"
+        },
+        {
+          "name": "ModeStatistic",
+          "value": "6"
+        },
+        {
+          "name": "NonpeakStatistic",
+          "value": "7"
+        },
+        {
+          "name": "RootMeanSquareStatistic",
+          "value": "8"
+        },
+        {
+          "name": "StandardDeviationStatistic",
+          "value": "9"
+        },
+        {
+          "name": "ContrastStatistic",
+          "value": "10"
+        }
+      ]
+    },
+    {
+      "name": "StorageType",
+      "constants": [
+        {
+          "name": "UndefinedPixel",
+          "value": "0"
+        },
+        {
+          "name": "CharPixel",
+          "value": "1"
+        },
+        {
+          "name": "DoublePixel",
+          "value": "2"
+        },
+        {
+          "name": "FloatPixel",
+          "value": "3"
+        },
+        {
+          "name": "LongPixel",
+          "value": "4"
+        },
+        {
+          "name": "LongLongPixel",
+          "value": "5"
+        },
+        {
+          "name": "QuantumPixel",
+          "value": "6"
+        },
+        {
+          "name": "ShortPixel",
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "name": "StretchType",
+      "constants": [
+        {
+          "name": "UndefinedStretch",
+          "value": "0"
+        },
+        {
+          "name": "NormalStretch",
+          "value": "1"
+        },
+        {
+          "name": "UltraCondensedStretch",
+          "value": "2"
+        },
+        {
+          "name": "ExtraCondensedStretch",
+          "value": "3"
+        },
+        {
+          "name": "CondensedStretch",
+          "value": "4"
+        },
+        {
+          "name": "SemiCondensedStretch",
+          "value": "5"
+        },
+        {
+          "name": "SemiExpandedStretch",
+          "value": "6"
+        },
+        {
+          "name": "ExpandedStretch",
+          "value": "7"
+        },
+        {
+          "name": "ExtraExpandedStretch",
+          "value": "8"
+        },
+        {
+          "name": "UltraExpandedStretch",
+          "value": "9"
+        },
+        {
+          "name": "AnyStretch",
+          "value": "10"
+        }
+      ]
+    },
+    {
+      "name": "StyleType",
+      "constants": [
+        {
+          "name": "UndefinedStyle",
+          "value": "0"
+        },
+        {
+          "name": "NormalStyle",
+          "value": "1"
+        },
+        {
+          "name": "ItalicStyle",
+          "value": "2"
+        },
+        {
+          "name": "ObliqueStyle",
+          "value": "3"
+        },
+        {
+          "name": "AnyStyle",
+          "value": "4"
+        },
+        {
+          "name": "BoldStyle",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "name": "TimerState",
+      "constants": [
+        {
+          "name": "UndefinedTimerState",
+          "value": "0"
+        },
+        {
+          "name": "StoppedTimerState",
+          "value": "1"
+        },
+        {
+          "name": "RunningTimerState",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "name": "TransmitType",
+      "constants": [
+        {
+          "name": "UndefinedTransmitType",
+          "value": "0"
+        },
+        {
+          "name": "FileTransmitType",
+          "value": "1"
+        },
+        {
+          "name": "BlobTransmitType",
+          "value": "2"
+        },
+        {
+          "name": "StreamTransmitType",
+          "value": "3"
+        },
+        {
+          "name": "ImageTransmitType",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "name": "ValidateType",
+      "constants": [
+        {
+          "name": "UndefinedValidate",
+          "value": "0"
+        },
+        {
+          "name": "NoValidate",
+          "value": "0"
+        },
+        {
+          "name": "ColorspaceValidate",
+          "value": "1"
+        },
+        {
+          "name": "CompareValidate",
+          "value": "2"
+        },
+        {
+          "name": "CompositeValidate",
+          "value": "4"
+        },
+        {
+          "name": "ConvertValidate",
+          "value": "8"
+        },
+        {
+          "name": "FormatsDiskValidate",
+          "value": "16"
+        },
+        {
+          "name": "FormatsMapValidate",
+          "value": "32"
+        },
+        {
+          "name": "FormatsMemoryValidate",
+          "value": "64"
+        },
+        {
+          "name": "IdentifyValidate",
+          "value": "128"
+        },
+        {
+          "name": "ImportExportValidate",
+          "value": "256"
+        },
+        {
+          "name": "MontageValidate",
+          "value": "512"
+        },
+        {
+          "name": "StreamValidate",
+          "value": "1024"
+        },
+        {
+          "name": "MagickValidate",
+          "value": "2048"
+        },
+        {
+          "name": "AllValidate",
+          "value": "2147483647"
+        }
+      ]
+    },
+    {
+      "name": "VirtualPixelMethod",
+      "constants": [
+        {
+          "name": "UndefinedVirtualPixelMethod",
+          "value": "0"
+        },
+        {
+          "name": "BackgroundVirtualPixelMethod",
+          "value": "1"
+        },
+        {
+          "name": "DitherVirtualPixelMethod",
+          "value": "2"
+        },
+        {
+          "name": "EdgeVirtualPixelMethod",
+          "value": "3"
+        },
+        {
+          "name": "MirrorVirtualPixelMethod",
+          "value": "4"
+        },
+        {
+          "name": "RandomVirtualPixelMethod",
+          "value": "5"
+        },
+        {
+          "name": "TileVirtualPixelMethod",
+          "value": "6"
+        },
+        {
+          "name": "TransparentVirtualPixelMethod",
+          "value": "7"
+        },
+        {
+          "name": "MaskVirtualPixelMethod",
+          "value": "8"
+        },
+        {
+          "name": "BlackVirtualPixelMethod",
+          "value": "9"
+        },
+        {
+          "name": "GrayVirtualPixelMethod",
+          "value": "10"
+        },
+        {
+          "name": "WhiteVirtualPixelMethod",
+          "value": "11"
+        },
+        {
+          "name": "HorizontalTileVirtualPixelMethod",
+          "value": "12"
+        },
+        {
+          "name": "VerticalTileVirtualPixelMethod",
+          "value": "13"
+        },
+        {
+          "name": "HorizontalTileEdgeVirtualPixelMethod",
+          "value": "14"
+        },
+        {
+          "name": "VerticalTileEdgeVirtualPixelMethod",
+          "value": "15"
+        },
+        {
+          "name": "CheckerTileVirtualPixelMethod",
+          "value": "16"
+        }
+      ]
+    },
+    {
+      "name": "WordBreakType",
+      "constants": [
+        {
+          "name": "UndefinedWordBreakType",
+          "value": "0"
+        },
+        {
+          "name": "NormalWordBreakType",
+          "value": "1"
+        },
+        {
+          "name": "BreakWordBreakType",
+          "value": "2"
+        }
+      ]
+    }
+  ]
+}

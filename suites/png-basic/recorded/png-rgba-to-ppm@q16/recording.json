@@ -1,0 +1,46 @@
+{
+  "case": {
+    "id": "png-rgba-to-ppm@q16",
+    "suite": "png-basic",
+    "config": "q16",
+    "inputs": [
+      "png-rgba@q16"
+    ],
+    "operations": [],
+    "outputs": [
+      "out.ppm"
+    ],
+    "expected_exit": 0
+  },
+  "provenance": {
+    "reference_version": "7.1.2-38",
+    "commit_sha": "66f4398441a0cdc08324962a98b0c472f7df0cee",
+    "configs": [
+      "q16"
+    ],
+    "command": "mrs-harness record --suite png-basic --config q16 --engine ref",
+    "reference_digest": "ghcr.io/hermespromox/magick-rs-ref@sha256:2f6dbd1446c3f0dc6f9df945cc94620a072521ef3621516e2ef013ec2f990102"
+  },
+  "limits": {
+    "timeout": {
+      "secs": 30,
+      "nanos": 0
+    },
+    "memory_bytes": 2147483648,
+    "max_file_bytes": 67108864,
+    "max_total_bytes": 268435456
+  },
+  "stdout": [],
+  "stderr": [],
+  "exit_code": 0,
+  "files": [
+    {
+      "name": "out.ppm",
+      "sha256": "18dee08b8ea9cfdf36920302b8cd646b5c2e4c18a28431dbb76933a44c84ac0e",
+      "bytes_path": "out.ppm",
+      "comparison": {
+        "type": "pixels_exact"
+      }
+    }
+  ]
+}

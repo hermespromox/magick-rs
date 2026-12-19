@@ -1,0 +1,108 @@
+name: Fuzz and Bench
+
+on:
+  push:
+    paths:
+      - "harness/src/**"
+      - "harness/benches/**"
+      - "harness/tests/bench_smoke.rs"
+      - "harness/Cargo.toml"
+      - "fuzz/**"
+      - "bench/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/fuzz-bench.yml"
+  pull_request:
+    paths:
+      - "harness/src/**"
+      - "harness/benches/**"
+      - "harness/tests/bench_smoke.rs"
+      - "harness/Cargo.toml"
+      - "fuzz/**"
+      - "bench/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/fuzz-bench.yml"
+
+jobs:
+  fuzz-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned nightly toolchain
+        # Pinned nightly date used to build and run the fuzz targets.
+        run: |
+          rustup toolchain install nightly-2026-12-18 --profile minimal
+          rustup show
+          rustc +nightly-2026-12-18 --version
+
+      - name: Install pinned stable toolchain for cargo-fuzz
+        # cargo-fuzz 0.13.1 pulls rustix 0.36.5, which fails to compile under
+        # recent nightly toolchains (`rustc_layout_scalar_valid_range_end`
+        # removed). Install cargo-fuzz with the pinned stable toolchain and run
+        # the targets with the pinned nightly below.
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup show
+          cargo +1.100.1 --version
+
+      - name: Install cargo-fuzz 0.13.1
+        run: cargo +1.100.1 install cargo-fuzz --version =0.13.1
+
+      - name: Smoke-fuzz inventory_ast (60s, 5s input timeout)
+        working-directory: fuzz
+        run: cargo +nightly-2026-12-18 fuzz run inventory_ast -- -max_total_time=60 -timeout=5
+
+      - name: Smoke-fuzz ppm_decode (60s, 5s input timeout)
+        working-directory: fuzz
+        run: cargo +nightly-2026-12-18 fuzz run ppm_decode -- -max_total_time=60 -timeout=5
+
+      - name: Smoke-fuzz suite_json (60s, 5s input timeout)
+        working-directory: fuzz
+        run: cargo +nightly-2026-12-18 fuzz run suite_json -- -max_total_time=60 -timeout=5
+
+      - name: Smoke-fuzz compare_rasters (60s, 5s input timeout)
+        working-directory: fuzz
+        run: cargo +nightly-2026-12-18 fuzz run compare_rasters -- -max_total_time=60 -timeout=5
+
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned toolchain (rust-toolchain.toml)
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+          rustup show
+          cargo --version
+
+      - name: Run compare benchmark (warm-up 1s, measurement 2s)
+        run: cargo bench --bench compare_bench -- --warm-up-time 1 --measurement-time 2
+
+      - name: Run hash benchmark (warm-up 1s, measurement 2s)
+        run: cargo bench --bench hash_bench -- --warm-up-time 1 --measurement-time 2
+
+      - name: Upload criterion report
+        uses: actions/upload-artifact@v4
+        with:
+          name: criterion-report
+          path: target/criterion
+          if-no-files-found: error
+
+  bench-compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned toolchain (rust-toolchain.toml)
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+          rustup show
+          cargo --version
+
+      - name: Compile benchmarks without running them
+        run: cargo bench --no-run

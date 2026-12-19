@@ -1,0 +1,46 @@
+{
+  "case": {
+    "id": "gif-single-to-ppm@q16",
+    "suite": "gif-basic",
+    "config": "q16",
+    "inputs": [
+      "gif-single@q16"
+    ],
+    "operations": [],
+    "outputs": [
+      "out.ppm"
+    ],
+    "expected_exit": 0
+  },
+  "provenance": {
+    "reference_version": "7.1.2-38",
+    "commit_sha": "66f4398441a0cdc08324962a98b0c472f7df0cee",
+    "configs": [
+      "q16"
+    ],
+    "command": "mrs-harness record --suite gif-basic --config q16 --engine ref",
+    "reference_digest": "ghcr.io/hermespromox/magick-rs-ref@sha256:2f6dbd1446c3f0dc6f9df945cc94620a072521ef3621516e2ef013ec2f990102"
+  },
+  "limits": {
+    "timeout": {
+      "secs": 30,
+      "nanos": 0
+    },
+    "memory_bytes": 2147483648,
+    "max_file_bytes": 67108864,
+    "max_total_bytes": 268435456
+  },
+  "stdout": [],
+  "stderr": [],
+  "exit_code": 0,
+  "files": [
+    {
+      "name": "out.ppm",
+      "sha256": "89ab515b2f8c69bd494e3b72ee514d1750800571f452c4496cae2c848dc93945",
+      "bytes_path": "out.ppm",
+      "comparison": {
+        "type": "pixels_exact"
+      }
+    }
+  ]
+}

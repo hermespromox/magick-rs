@@ -452,7 +452,7 @@ use magick_harness::raster::*;
 
 #[test]
 fn ppm_decodes_to_u8_raster() {
-    let r = decode_to_raster(b"P2\n2 1\n255\n10 20 30\n40 50 60\n", "ppm").unwrap();
+    let r = decode_to_raster(b"P3\n2 1\n255\n10 20 30\n40 50 60\n", "ppm").unwrap();
     assert_eq!(r.shape(), RasterShape { width: 2, height: 1, colorspace: Colorspace::RGB });
     match r.storage { SampleStorage::U8(v) => assert_eq!(v, vec![10, 20, 30, 40, 50, 60]), _ => panic!("u8 expected") }
 }
@@ -743,11 +743,11 @@ git commit -m "feat: compare/report CLI, regression fixtures and harness self-te
 Every suite lists, for each logical case, three entries `…@q8`, `…@q16`, `…@q16-hdri` (same inputs/operations, `config` differing):
 - `png-basic`: decode→ppm, decode→resize 50%→png, grayscale→png, rgba→png, palette→png (inputs `png-rgba@<cfg>`, `png-gray@<cfg>`, `png-palette@<cfg>`).
 - `jpeg-basic`: jpeg→ppm, jpeg→resize 64x64→png, progressive→png.
-- `gif-basic`: gif→ppm, animated gif→2 frames (`outputs: ["out-*.png"]`).
+- `gif-basic`: gif→ppm, animated gif→3 frames `out-0.png`/`out-1.png`/`out-2.png` from `gif-3frame@<cfg>` (`operations: ["out-%d.png"]`, `outputs: ["out-*.png"]`).
 - `identify`: `identify -format "%m %wx%h %[colorspace] %z" in.png` (process/stdout fixture).
 - `errors`: missing input, unknown option `-bogus`, truncated PNG from `corpus/errors/truncated@<cfg>`, expected_exit 1 for each.
 
-For q16-hdri raster outputs, suite entries declare `"comparison": "pixels_tol"` with `max_abs_diff: 0.0, allow_out_of_range: true` (the recording stores the mode).
+For q16-hdri raster outputs, the recording stores `ComparisonMode::PixelsTol { max_abs_diff: 0.0, allow_out_of_range: true }` by default (config-dependent default in `record`; there is no per-case `comparison` override field in `suite.json`), while q8/q16 raster outputs default to `PixelsExact`.
 
 - [ ] **Step 2: Record all suites for all three configs**
 

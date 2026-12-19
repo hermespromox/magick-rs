@@ -1,0 +1,1072 @@
+{
+  "provenance": {
+    "reference_version": "7.1.2-38",
+    "commit_sha": "66f4398441a0cdc08324962a98b0c472f7df0cee",
+    "configs": [
+      "q16"
+    ],
+    "command": "bash harness/scripts/run_inventory.sh q16"
+  },
+  "commands": [
+    {
+      "name": "-adjoin",
+      "summary": "join images into a single multi-image file"
+    },
+    {
+      "name": "-affine",
+      "summary": "affine transform matrix"
+    },
+    {
+      "name": "-alpha",
+      "summary": "activate, deactivate, reset, or set the alpha channel"
+    },
+    {
+      "name": "-antialias",
+      "summary": "remove pixel-aliasing"
+    },
+    {
+      "name": "-authenticate",
+      "summary": "decipher image with this password"
+    },
+    {
+      "name": "-attenuate",
+      "summary": "lessen (or intensify) when adding noise to an image"
+    },
+    {
+      "name": "-background",
+      "summary": "background color"
+    },
+    {
+      "name": "-bias",
+      "summary": "add bias when convolving an image"
+    },
+    {
+      "name": "-black-point-compensation",
+      "summary": "use black point compensation"
+    },
+    {
+      "name": "-blue-primary",
+      "summary": "chromaticity blue primary point"
+    },
+    {
+      "name": "-bordercolor",
+      "summary": "border color"
+    },
+    {
+      "name": "-caption",
+      "summary": "assign a caption to an image"
+    },
+    {
+      "name": "-clip",
+      "summary": "clip along the first path from the 8BIM profile"
+    },
+    {
+      "name": "-clip-mask",
+      "summary": "associate a clip mask with the image"
+    },
+    {
+      "name": "-clip-path",
+      "summary": "clip along a named path from the 8BIM profile"
+    },
+    {
+      "name": "-colorspace",
+      "summary": "alternate image colorspace"
+    },
+    {
+      "name": "-comment",
+      "summary": "annotate image with comment"
+    },
+    {
+      "name": "-compose",
+      "summary": "set image composite operator"
+    },
+    {
+      "name": "-compress",
+      "summary": "type of pixel compression when writing the image"
+    },
+    {
+      "name": "-define",
+      "summary": "define one or more image format options"
+    },
+    {
+      "name": "-delay",
+      "summary": "display the next image after pausing"
+    },
+    {
+      "name": "-density",
+      "summary": "horizontal and vertical density of the image"
+    },
+    {
+      "name": "-depth",
+      "summary": "image depth"
+    },
+    {
+      "name": "-direction",
+      "summary": "render text right-to-left or left-to-right"
+    },
+    {
+      "name": "-display",
+      "summary": "get image or font from this X server"
+    },
+    {
+      "name": "-dispose",
+      "summary": "layer disposal method"
+    },
+    {
+      "name": "-dither",
+      "summary": "apply error diffusion to image"
+    },
+    {
+      "name": "-encoding",
+      "summary": "text encoding type"
+    },
+    {
+      "name": "-endian",
+      "summary": "endianness (MSB or LSB) of the image"
+    },
+    {
+      "name": "-family",
+      "summary": "render text with this font family"
+    },
+    {
+      "name": "-features",
+      "summary": "analyze image features (e.g. contrast, correlation)"
+    },
+    {
+      "name": "-fill",
+      "summary": "color to use when filling a graphic primitive"
+    },
+    {
+      "name": "-filter",
+      "summary": "use this filter when resizing an image"
+    },
+    {
+      "name": "-font",
+      "summary": "render text with this font"
+    },
+    {
+      "name": "-format",
+      "summary": "output formatted image characteristics"
+    },
+    {
+      "name": "-fuzz",
+      "summary": "colors within this distance are considered equal"
+    },
+    {
+      "name": "-gravity",
+      "summary": "horizontal and vertical text placement"
+    },
+    {
+      "name": "-green-primary",
+      "summary": "chromaticity green primary point"
+    },
+    {
+      "name": "-illuminant",
+      "summary": "reference illuminant"
+    },
+    {
+      "name": "-intensity",
+      "summary": "method to generate an intensity value from a pixel"
+    },
+    {
+      "name": "-intent",
+      "summary": "type of rendering intent when managing the image color"
+    },
+    {
+      "name": "-interlace",
+      "summary": "type of image interlacing scheme"
+    },
+    {
+      "name": "-interline-spacing",
+      "summary": "set the space between two text lines"
+    },
+    {
+      "name": "-interpolate",
+      "summary": "pixel color interpolation method"
+    },
+    {
+      "name": "-interword-spacing",
+      "summary": "set the space between two words"
+    },
+    {
+      "name": "-kerning",
+      "summary": "set the space between two letters"
+    },
+    {
+      "name": "-label",
+      "summary": "assign a label to an image"
+    },
+    {
+      "name": "-limit",
+      "summary": "pixel cache resource limit"
+    },
+    {
+      "name": "-loop",
+      "summary": "add Netscape loop extension to your GIF animation"
+    },
+    {
+      "name": "-matte",
+      "summary": "store matte channel if the image has one"
+    },
+    {
+      "name": "-mattecolor",
+      "summary": "frame color"
+    },
+    {
+      "name": "-moments",
+      "summary": "report image moments"
+    },
+    {
+      "name": "-monitor",
+      "summary": "monitor progress"
+    },
+    {
+      "name": "-orient",
+      "summary": "image orientation"
+    },
+    {
+      "name": "-page",
+      "summary": "size and location of an image canvas (setting)"
+    },
+    {
+      "name": "-ping",
+      "summary": "efficiently determine image attributes"
+    },
+    {
+      "name": "-pointsize",
+      "summary": "font point size"
+    },
+    {
+      "name": "-precision",
+      "summary": "maximum number of significant digits to print"
+    },
+    {
+      "name": "-preview",
+      "summary": "image preview type"
+    },
+    {
+      "name": "-quality",
+      "summary": "JPEG/MIFF/PNG compression level"
+    },
+    {
+      "name": "-quiet",
+      "summary": "suppress all warning messages"
+    },
+    {
+      "name": "-read-mask",
+      "summary": "associate a read mask with the image"
+    },
+    {
+      "name": "-red-primary",
+      "summary": "chromaticity red primary point"
+    },
+    {
+      "name": "-regard-warnings",
+      "summary": "pay attention to warning messages"
+    },
+    {
+      "name": "-remap",
+      "summary": "transform image colors to match this set of colors"
+    },
+    {
+      "name": "-repage",
+      "summary": "size and location of an image canvas"
+    },
+    {
+      "name": "-respect-parentheses",
+      "summary": "settings remain in effect until parenthesis boundary"
+    },
+    {
+      "name": "-sampling-factor",
+      "summary": "horizontal and vertical sampling factor"
+    },
+    {
+      "name": "-scene",
+      "summary": "image scene number"
+    },
+    {
+      "name": "-seed",
+      "summary": "seed a new sequence of pseudo-random numbers"
+    },
+    {
+      "name": "-size",
+      "summary": "width and height of image"
+    },
+    {
+      "name": "-stretch",
+      "summary": "render text with this font stretch"
+    },
+    {
+      "name": "-stroke",
+      "summary": "graphic primitive stroke color"
+    },
+    {
+      "name": "-strokewidth",
+      "summary": "graphic primitive stroke width"
+    },
+    {
+      "name": "-style",
+      "summary": "render text with this font style"
+    },
+    {
+      "name": "-synchronize",
+      "summary": "synchronize image to storage device"
+    },
+    {
+      "name": "-taint",
+      "summary": "declare the image as modified"
+    },
+    {
+      "name": "-texture",
+      "summary": "name of texture to tile onto the image background"
+    },
+    {
+      "name": "-tile-offset",
+      "summary": "tile offset"
+    },
+    {
+      "name": "-treedepth",
+      "summary": "color tree depth"
+    },
+    {
+      "name": "-transparent-color",
+      "summary": "transparent color"
+    },
+    {
+      "name": "-undercolor",
+      "summary": "annotation bounding box color"
+    },
+    {
+      "name": "-units",
+      "summary": "the units of image resolution"
+    },
+    {
+      "name": "-verbose",
+      "summary": "print detailed information about the image"
+    },
+    {
+      "name": "-view",
+      "summary": "FlashPix viewing transforms"
+    },
+    {
+      "name": "-virtual-pixel",
+      "summary": "virtual pixel access method"
+    },
+    {
+      "name": "-weight",
+      "summary": "render text with this font weight"
+    },
+    {
+      "name": "-white-point",
+      "summary": "chromaticity white point"
+    },
+    {
+      "name": "-write-mask",
+      "summary": "associate a write mask with the image"
+    },
+    {
+      "name": "-word-break",
+      "summary": "sets whether line breaks appear wherever the text would otherwise overflow"
+    },
+    {
+      "name": "-adaptive-blur",
+      "summary": "adaptively blur pixels; decrease effect near edges"
+    },
+    {
+      "name": "-adaptive-resize",
+      "summary": "adaptively resize image using 'mesh' interpolation"
+    },
+    {
+      "name": "-adaptive-sharpen",
+      "summary": "adaptively sharpen pixels; increase effect near edges"
+    },
+    {
+      "name": "-alpha",
+      "summary": "on, activate, off, deactivate, set, opaque, copy transparent, extract, background, or shape"
+    },
+    {
+      "name": "-annotate",
+      "summary": "annotate the image with text"
+    },
+    {
+      "name": "-auto-gamma",
+      "summary": "automagically adjust gamma level of image"
+    },
+    {
+      "name": "-auto-level",
+      "summary": "automagically adjust color levels of image"
+    },
+    {
+      "name": "-auto-orient",
+      "summary": "automagically orient (rotate) image"
+    },
+    {
+      "name": "-auto-threshold",
+      "summary": "automatically perform image thresholding"
+    },
+    {
+      "name": "-bench",
+      "summary": "measure performance"
+    },
+    {
+      "name": "-bilateral-blur",
+      "summary": "non-linear, edge-preserving, and noise-reducing smoothing filter"
+    },
+    {
+      "name": "-black-threshold",
+      "summary": "force all pixels below the threshold into black"
+    },
+    {
+      "name": "-blue-shift",
+      "summary": "simulate a scene at nighttime in the moonlight"
+    },
+    {
+      "name": "-blur",
+      "summary": "reduce image noise and reduce detail levels"
+    },
+    {
+      "name": "-border",
+      "summary": "surround image with a border of color"
+    },
+    {
+      "name": "-bordercolor",
+      "summary": "border color"
+    },
+    {
+      "name": "-brightness-contrast",
+      "summary": "geometry improve brightness / contrast of the image"
+    },
+    {
+      "name": "-canny",
+      "summary": "detect edges in the image"
+    },
+    {
+      "name": "-cdl",
+      "summary": "color correct with a color decision list"
+    },
+    {
+      "name": "-channel",
+      "summary": "set the image channel mask"
+    },
+    {
+      "name": "-charcoal",
+      "summary": "simulate a charcoal drawing"
+    },
+    {
+      "name": "-chop",
+      "summary": "remove pixels from the image interior"
+    },
+    {
+      "name": "-clahe",
+      "summary": "contrast limited adaptive histogram equalization"
+    },
+    {
+      "name": "-clamp",
+      "summary": "keep pixel values in range (0-QuantumRange)"
+    },
+    {
+      "name": "-colorize",
+      "summary": "colorize the image with the fill color"
+    },
+    {
+      "name": "-color-matrix",
+      "summary": "apply color correction to the image"
+    },
+    {
+      "name": "-colors",
+      "summary": "preferred number of colors in the image"
+    },
+    {
+      "name": "-connected-components",
+      "summary": "connected-components uniquely labeled"
+    },
+    {
+      "name": "-contrast",
+      "summary": "enhance or reduce the image contrast"
+    },
+    {
+      "name": "-contrast-stretch",
+      "summary": "improve contrast by 'stretching' the intensity range"
+    },
+    {
+      "name": "-convolve",
+      "summary": "apply a convolution kernel to the image"
+    },
+    {
+      "name": "-cycle",
+      "summary": "cycle the image colormap"
+    },
+    {
+      "name": "-decipher",
+      "summary": "convert cipher pixels to plain pixels"
+    },
+    {
+      "name": "-deskew",
+      "summary": "straighten an image"
+    },
+    {
+      "name": "-despeckle",
+      "summary": "reduce the speckles within an image"
+    },
+    {
+      "name": "-distort",
+      "summary": "distort images according to given method and args"
+    },
+    {
+      "name": "-draw",
+      "summary": "annotate the image with a graphic primitive"
+    },
+    {
+      "name": "-edge",
+      "summary": "apply a filter to detect edges in the image"
+    },
+    {
+      "name": "-encipher",
+      "summary": "convert plain pixels to cipher pixels"
+    },
+    {
+      "name": "-emboss",
+      "summary": "emboss an image"
+    },
+    {
+      "name": "-enhance",
+      "summary": "apply a digital filter to enhance a noisy image"
+    },
+    {
+      "name": "-equalize",
+      "summary": "perform histogram equalization to an image"
+    },
+    {
+      "name": "-evaluate",
+      "summary": "evaluate an arithmetic, relational, or logical expression"
+    },
+    {
+      "name": "-extent",
+      "summary": "set the image size"
+    },
+    {
+      "name": "-extract",
+      "summary": "extract area from image"
+    },
+    {
+      "name": "-fft",
+      "summary": "implements the discrete Fourier transform (DFT)"
+    },
+    {
+      "name": "-flip",
+      "summary": "flip image vertically"
+    },
+    {
+      "name": "-floodfill",
+      "summary": "floodfill the image with color"
+    },
+    {
+      "name": "-flop",
+      "summary": "flop image horizontally"
+    },
+    {
+      "name": "-frame",
+      "summary": "surround image with an ornamental border"
+    },
+    {
+      "name": "-function",
+      "summary": "apply function over image values"
+    },
+    {
+      "name": "-gamma",
+      "summary": "level of gamma correction"
+    },
+    {
+      "name": "-gaussian-blur",
+      "summary": "reduce image noise and reduce detail levels"
+    },
+    {
+      "name": "-geometry",
+      "summary": "preferred size or location of the image"
+    },
+    {
+      "name": "-grayscale",
+      "summary": "convert image to grayscale"
+    },
+    {
+      "name": "-guided-filter",
+      "summary": "edge-preserving guided image filter"
+    },
+    {
+      "name": "-hough-lines",
+      "summary": "identify lines in the image"
+    },
+    {
+      "name": "-identify",
+      "summary": "identify the format and characteristics of the image"
+    },
+    {
+      "name": "-ift",
+      "summary": "implements the inverse discrete Fourier transform (DFT)"
+    },
+    {
+      "name": "-implode",
+      "summary": "implode image pixels about the center"
+    },
+    {
+      "name": "-integral",
+      "summary": "calculate the sum of values (pixel values) in the image"
+    },
+    {
+      "name": "-interpolative-resize",
+      "summary": "resize image using interpolation"
+    },
+    {
+      "name": "-kmeans",
+      "summary": "K means color reduction"
+    },
+    {
+      "name": "-kuwahara",
+      "summary": "edge preserving noise reduction filter"
+    },
+    {
+      "name": "-lat",
+      "summary": "local adaptive thresholding"
+    },
+    {
+      "name": "-level",
+      "summary": "adjust the level of image contrast"
+    },
+    {
+      "name": "-level-colors",
+      "summary": "level image with the given colors"
+    },
+    {
+      "name": "-linear-stretch",
+      "summary": "improve contrast by 'stretching with saturation'"
+    },
+    {
+      "name": "-liquid-rescale",
+      "summary": "rescale image with seam-carving"
+    },
+    {
+      "name": "-local-contrast",
+      "summary": "enhance local contrast"
+    },
+    {
+      "name": "-mean-shift",
+      "summary": "delineate arbitrarily shaped clusters in the image"
+    },
+    {
+      "name": "-median",
+      "summary": "apply a median filter to the image"
+    },
+    {
+      "name": "-mode",
+      "summary": "make each pixel the 'predominant color' of the neighborhood"
+    },
+    {
+      "name": "-modulate",
+      "summary": "vary the brightness, saturation, and hue"
+    },
+    {
+      "name": "-monochrome",
+      "summary": "transform image to black and white"
+    },
+    {
+      "name": "-morphology",
+      "summary": "apply a morphology method to the image"
+    },
+    {
+      "name": "-motion-blur",
+      "summary": "simulate motion blur"
+    },
+    {
+      "name": "-negate",
+      "summary": "replace every pixel with its complementary color"
+    },
+    {
+      "name": "-noise",
+      "summary": "add or reduce noise in an image"
+    },
+    {
+      "name": "-normalize",
+      "summary": "transform image to span the full range of colors"
+    },
+    {
+      "name": "-opaque",
+      "summary": "change this color to the fill color"
+    },
+    {
+      "name": "-ordered-dither",
+      "summary": "add a noise pattern to the image with specific amplitudes"
+    },
+    {
+      "name": "-paint",
+      "summary": "simulate an oil painting"
+    },
+    {
+      "name": "-perceptible",
+      "summary": "pixel value less than |epsilon| become epsilon or -epsilon"
+    },
+    {
+      "name": "-polaroid",
+      "summary": "simulate a Polaroid picture"
+    },
+    {
+      "name": "-posterize",
+      "summary": "reduce the image to a limited number of color levels"
+    },
+    {
+      "name": "-profile",
+      "summary": "add, delete, or apply an image profile"
+    },
+    {
+      "name": "-quantize",
+      "summary": "reduce colors in this colorspace"
+    },
+    {
+      "name": "-raise",
+      "summary": "lighten/darken image edges to create a 3-D effect"
+    },
+    {
+      "name": "-random-threshold",
+      "summary": "random threshold the image"
+    },
+    {
+      "name": "-range-threshold",
+      "summary": "perform either hard or soft thresholding within some range of values in an image"
+    },
+    {
+      "name": "-region",
+      "summary": "apply options to a portion of the image"
+    },
+    {
+      "name": "-render",
+      "summary": "render vector graphics"
+    },
+    {
+      "name": "-resample",
+      "summary": "change the resolution of an image"
+    },
+    {
+      "name": "-reshape",
+      "summary": "reshape the image"
+    },
+    {
+      "name": "-resize",
+      "summary": "resize the image"
+    },
+    {
+      "name": "-roll",
+      "summary": "roll an image vertically or horizontally"
+    },
+    {
+      "name": "-rotate",
+      "summary": "apply Paeth rotation to the image"
+    },
+    {
+      "name": "-rotational-blur",
+      "summary": "rotational blur the image"
+    },
+    {
+      "name": "-sample",
+      "summary": "scale image with pixel sampling"
+    },
+    {
+      "name": "-scale",
+      "summary": "scale the image"
+    },
+    {
+      "name": "-segment",
+      "summary": "segment an image"
+    },
+    {
+      "name": "-selective-blur",
+      "summary": "selectively blur pixels within a contrast threshold"
+    },
+    {
+      "name": "-sepia-tone",
+      "summary": "simulate a sepia-toned photo"
+    },
+    {
+      "name": "-set",
+      "summary": "set an image property"
+    },
+    {
+      "name": "-shade",
+      "summary": "shade the image using a distant light source"
+    },
+    {
+      "name": "-shadow",
+      "summary": "simulate an image shadow"
+    },
+    {
+      "name": "-sharpen",
+      "summary": "sharpen the image"
+    },
+    {
+      "name": "-shave",
+      "summary": "shave pixels from the image edges"
+    },
+    {
+      "name": "-shear",
+      "summary": "slide one edge of the image along the X or Y axis"
+    },
+    {
+      "name": "-sigmoidal-contrast",
+      "summary": "increase the contrast without saturating highlights or shadows"
+    },
+    {
+      "name": "-sketch",
+      "summary": "simulate a pencil sketch"
+    },
+    {
+      "name": "-solarize",
+      "summary": "negate all pixels above the threshold level"
+    },
+    {
+      "name": "-sort-pixels",
+      "summary": "sort each scanline in ascending order of intensity"
+    },
+    {
+      "name": "-sparse-color",
+      "summary": "args fill in a image based on a few color points"
+    },
+    {
+      "name": "-splice",
+      "summary": "splice the background color into the image"
+    },
+    {
+      "name": "-spread",
+      "summary": "displace image pixels by a random amount"
+    },
+    {
+      "name": "-statistic",
+      "summary": "replace each pixel with corresponding statistic from the neighborhood"
+    },
+    {
+      "name": "-strip",
+      "summary": "strip image of all profiles and comments"
+    },
+    {
+      "name": "-swirl",
+      "summary": "swirl image pixels about the center"
+    },
+    {
+      "name": "-threshold",
+      "summary": "threshold the image"
+    },
+    {
+      "name": "-thumbnail",
+      "summary": "create a thumbnail of the image"
+    },
+    {
+      "name": "-tile",
+      "summary": "tile image when filling a graphic primitive"
+    },
+    {
+      "name": "-tint",
+      "summary": "tint the image with the fill color"
+    },
+    {
+      "name": "-transform",
+      "summary": "affine transform image"
+    },
+    {
+      "name": "-transparent",
+      "summary": "make this color transparent within the image"
+    },
+    {
+      "name": "-transpose",
+      "summary": "flip image vertically and rotate 90 degrees"
+    },
+    {
+      "name": "-transverse",
+      "summary": "flop image horizontally and rotate 270 degrees"
+    },
+    {
+      "name": "-trim",
+      "summary": "trim image edges"
+    },
+    {
+      "name": "-type",
+      "summary": "image type"
+    },
+    {
+      "name": "-unique-colors",
+      "summary": "discard all but one of any pixel color"
+    },
+    {
+      "name": "-unsharp",
+      "summary": "sharpen the image"
+    },
+    {
+      "name": "-vignette",
+      "summary": "soften the edges of the image in vignette style"
+    },
+    {
+      "name": "-wave",
+      "summary": "alter an image along a sine wave"
+    },
+    {
+      "name": "-wavelet-denoise",
+      "summary": "removes noise from the image using a wavelet transform"
+    },
+    {
+      "name": "-white-balance",
+      "summary": "automagically adjust white balance of image"
+    },
+    {
+      "name": "-white-threshold",
+      "summary": "force all pixels above the threshold into white"
+    },
+    {
+      "name": "-channel-fx",
+      "summary": "exchange, extract, or transfer one or more image channels"
+    },
+    {
+      "name": "-separate",
+      "summary": "separate an image channel into a grayscale image"
+    },
+    {
+      "name": "-append",
+      "summary": "append an image sequence"
+    },
+    {
+      "name": "-clut",
+      "summary": "apply a color lookup table to the image"
+    },
+    {
+      "name": "-coalesce",
+      "summary": "merge a sequence of images"
+    },
+    {
+      "name": "-combine",
+      "summary": "combine a sequence of images"
+    },
+    {
+      "name": "-compare",
+      "summary": "mathematically and visually annotate the difference between an image and its reconstruction"
+    },
+    {
+      "name": "-complex",
+      "summary": "perform complex mathematics on an image sequence"
+    },
+    {
+      "name": "-composite",
+      "summary": "composite image"
+    },
+    {
+      "name": "-copy",
+      "summary": "copy pixels from one area of an image to another"
+    },
+    {
+      "name": "-crop",
+      "summary": "cut out a rectangular region of the image"
+    },
+    {
+      "name": "-deconstruct",
+      "summary": "break down an image sequence into constituent parts"
+    },
+    {
+      "name": "-evaluate-sequence",
+      "summary": "evaluate an arithmetic, relational, or logical expression"
+    },
+    {
+      "name": "-flatten",
+      "summary": "flatten a sequence of images"
+    },
+    {
+      "name": "-fx",
+      "summary": "apply mathematical expression to an image channel(s)"
+    },
+    {
+      "name": "-hald-clut",
+      "summary": "apply a Hald color lookup table to the image"
+    },
+    {
+      "name": "-layers",
+      "summary": "optimize, merge, or compare image layers"
+    },
+    {
+      "name": "-morph",
+      "summary": "morph an image sequence"
+    },
+    {
+      "name": "-mosaic",
+      "summary": "create a mosaic from an image sequence"
+    },
+    {
+      "name": "-poly",
+      "summary": "build a polynomial from the image sequence and the corresponding terms (coefficients and degree pairs)."
+    },
+    {
+      "name": "-print",
+      "summary": "interpret string and print to console"
+    },
+    {
+      "name": "-process",
+      "summary": "process the image with a custom image filter"
+    },
+    {
+      "name": "-shuffle",
+      "summary": "reorders the sequence of images"
+    },
+    {
+      "name": "-smush",
+      "summary": "smush an image sequence together"
+    },
+    {
+      "name": "-write",
+      "summary": "write images to this file"
+    },
+    {
+      "name": "-clone",
+      "summary": "clone an image"
+    },
+    {
+      "name": "-delete",
+      "summary": "delete the image from the image sequence"
+    },
+    {
+      "name": "-duplicate",
+      "summary": "duplicate an image one or more times"
+    },
+    {
+      "name": "-insert",
+      "summary": "insert last image into the image sequence"
+    },
+    {
+      "name": "-reverse",
+      "summary": "reverse image sequence"
+    },
+    {
+      "name": "-swap",
+      "summary": "swap two images in the image sequence"
+    },
+    {
+      "name": "-debug",
+      "summary": "display copious debugging information"
+    },
+    {
+      "name": "-distribute-cache",
+      "summary": "distributed pixel cache spanning one or more servers"
+    },
+    {
+      "name": "-help",
+      "summary": "print program options"
+    },
+    {
+      "name": "-list",
+      "summary": "print a list of supported option arguments"
+    },
+    {
+      "name": "-log",
+      "summary": "format of debugging information"
+    },
+    {
+      "name": "-usage",
+      "summary": "print program usage"
+    },
+    {
+      "name": "-version",
+      "summary": "print version information"
+    }
+  ]
+}

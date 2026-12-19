@@ -1,0 +1,48 @@
+[package]
+name = "magick-harness"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+default-run = "mrs-harness"
+
+[lib]
+name = "magick_harness"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mrs-harness"
+path = "src/main.rs"
+
+[[bin]]
+name = "inventory-gen"
+path = "src/bin/inventory_gen.rs"
+
+[[bin]]
+name = "coverage-gen"
+path = "src/bin/coverage_gen.rs"
+
+[[bin]]
+name = "corpus-gen"
+path = "src/bin/corpus_gen.rs"
+
+[dev-dependencies]
+criterion = "=0.5.1"
+
+[[bench]]
+name = "compare_bench"
+harness = false
+
+[[bench]]
+name = "hash_bench"
+harness = false
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+tempfile.workspace = true
+image.workspace = true
+

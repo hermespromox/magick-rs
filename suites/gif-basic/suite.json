@@ -1,0 +1,91 @@
+{
+  "name": "gif-basic",
+  "feature": "GIF*",
+  "variant": "decode",
+  "cases": [
+    {
+      "id": "gif-single-to-ppm@q8",
+      "suite": "gif-basic",
+      "config": "q8",
+      "inputs": [
+        "gif-single@q8"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.ppm"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "gif-3frame-to-png-sequence@q8",
+      "suite": "gif-basic",
+      "config": "q8",
+      "inputs": [
+        "gif-3frame@q8"
+      ],
+      "operations": [
+        "out-%d.png"
+      ],
+      "outputs": [
+        "out-*.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "gif-single-to-ppm@q16",
+      "suite": "gif-basic",
+      "config": "q16",
+      "inputs": [
+        "gif-single@q16"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.ppm"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "gif-3frame-to-png-sequence@q16",
+      "suite": "gif-basic",
+      "config": "q16",
+      "inputs": [
+        "gif-3frame@q16"
+      ],
+      "operations": [
+        "out-%d.png"
+      ],
+      "outputs": [
+        "out-*.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "gif-single-to-ppm@q16-hdri",
+      "suite": "gif-basic",
+      "config": "q16-hdri",
+      "inputs": [
+        "gif-single@q16-hdri"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.ppm"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "gif-3frame-to-png-sequence@q16-hdri",
+      "suite": "gif-basic",
+      "config": "q16-hdri",
+      "inputs": [
+        "gif-3frame@q16-hdri"
+      ],
+      "operations": [
+        "out-%d.png"
+      ],
+      "outputs": [
+        "out-*.png"
+      ],
+      "expected_exit": 0
+    }
+  ]
+}

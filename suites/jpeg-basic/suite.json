@@ -1,0 +1,133 @@
+{
+  "name": "jpeg-basic",
+  "feature": "JPEG*",
+  "variant": "decode",
+  "cases": [
+    {
+      "id": "jpeg-q95-to-ppm@q8",
+      "suite": "jpeg-basic",
+      "config": "q8",
+      "inputs": [
+        "jpeg-q95@q8"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.ppm"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "jpeg-420-resize64@q8",
+      "suite": "jpeg-basic",
+      "config": "q8",
+      "inputs": [
+        "jpeg-420@q8"
+      ],
+      "operations": [
+        "-resize",
+        "64x64"
+      ],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "jpeg-progressive-to-png@q8",
+      "suite": "jpeg-basic",
+      "config": "q8",
+      "inputs": [
+        "jpeg-progressive@q8"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "jpeg-q95-to-ppm@q16",
+      "suite": "jpeg-basic",
+      "config": "q16",
+      "inputs": [
+        "jpeg-q95@q16"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.ppm"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "jpeg-420-resize64@q16",
+      "suite": "jpeg-basic",
+      "config": "q16",
+      "inputs": [
+        "jpeg-420@q16"
+      ],
+      "operations": [
+        "-resize",
+        "64x64"
+      ],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "jpeg-progressive-to-png@q16",
+      "suite": "jpeg-basic",
+      "config": "q16",
+      "inputs": [
+        "jpeg-progressive@q16"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "jpeg-q95-to-ppm@q16-hdri",
+      "suite": "jpeg-basic",
+      "config": "q16-hdri",
+      "inputs": [
+        "jpeg-q95@q16-hdri"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.ppm"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "jpeg-420-resize64@q16-hdri",
+      "suite": "jpeg-basic",
+      "config": "q16-hdri",
+      "inputs": [
+        "jpeg-420@q16-hdri"
+      ],
+      "operations": [
+        "-resize",
+        "64x64"
+      ],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "jpeg-progressive-to-png@q16-hdri",
+      "suite": "jpeg-basic",
+      "config": "q16-hdri",
+      "inputs": [
+        "jpeg-progressive@q16-hdri"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    }
+  ]
+}

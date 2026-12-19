@@ -1,0 +1,1608 @@
+{
+  "provenance": {
+    "reference_version": "7.1.2-38",
+    "commit_sha": "66f4398441a0cdc08324962a98b0c472f7df0cee",
+    "configs": [
+      "q16"
+    ],
+    "command": "bash harness/scripts/run_inventory.sh q16"
+  },
+  "formats": [
+    {
+      "name": "3FR",
+      "module": "",
+      "mode": "r--",
+      "description": "Hasselblad CFV/H3D39II Raw Format"
+    },
+    {
+      "name": "3G2",
+      "module": "",
+      "mode": "r--",
+      "description": "Media Container"
+    },
+    {
+      "name": "3GP",
+      "module": "",
+      "mode": "r--",
+      "description": "Media Container"
+    },
+    {
+      "name": "A*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw alpha samples"
+    },
+    {
+      "name": "AAI*",
+      "module": "",
+      "mode": "rw+",
+      "description": "AAI Dune image"
+    },
+    {
+      "name": "AI",
+      "module": "",
+      "mode": "rw-",
+      "description": "Adobe Illustrator CS2"
+    },
+    {
+      "name": "APNG",
+      "module": "",
+      "mode": "rw+",
+      "description": "Animated Portable Network Graphics"
+    },
+    {
+      "name": "ART*",
+      "module": "",
+      "mode": "rw-",
+      "description": "PFS: 1st Publisher Clip Art"
+    },
+    {
+      "name": "ARW",
+      "module": "",
+      "mode": "r--",
+      "description": "Sony Alpha Raw Format"
+    },
+    {
+      "name": "ASE*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Aseprite Sprite Format"
+    },
+    {
+      "name": "ASEPRITE*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Aseprite Sprite Format"
+    },
+    {
+      "name": "ASHLAR*",
+      "module": "",
+      "mode": "-w+",
+      "description": "Image sequence laid out in continuous irregular courses"
+    },
+    {
+      "name": "AVI",
+      "module": "",
+      "mode": "r--",
+      "description": "Microsoft Audio/Visual Interleaved"
+    },
+    {
+      "name": "AVS*",
+      "module": "",
+      "mode": "rw+",
+      "description": "AVS X image"
+    },
+    {
+      "name": "B*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw blue samples"
+    },
+    {
+      "name": "BAYER",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw mosaiced samples"
+    },
+    {
+      "name": "BAYERA",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw mosaiced and alpha samples"
+    },
+    {
+      "name": "BGR*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw blue, green, and red samples"
+    },
+    {
+      "name": "BGRA*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw blue, green, red, and alpha samples"
+    },
+    {
+      "name": "BGRO*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw blue, green, red, and opacity samples"
+    },
+    {
+      "name": "BMP*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Microsoft Windows bitmap image"
+    },
+    {
+      "name": "BMP2*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Microsoft Windows bitmap image (V2)"
+    },
+    {
+      "name": "BMP3*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Microsoft Windows bitmap image (V3)"
+    },
+    {
+      "name": "BRF*",
+      "module": "",
+      "mode": "-w-",
+      "description": "BRF ASCII Braille format"
+    },
+    {
+      "name": "C*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw cyan samples"
+    },
+    {
+      "name": "C2PA",
+      "module": "",
+      "mode": "r--",
+      "description": "C2PA Provenance Metadata"
+    },
+    {
+      "name": "CAL*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Continuous Acquisition and Life-cycle Support Type 1"
+    },
+    {
+      "name": "CALS*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Continuous Acquisition and Life-cycle Support Type 1"
+    },
+    {
+      "name": "CANVAS*",
+      "module": "",
+      "mode": "r--",
+      "description": "Constant image uniform color"
+    },
+    {
+      "name": "CAPTION*",
+      "module": "",
+      "mode": "r--",
+      "description": "Caption"
+    },
+    {
+      "name": "CIN*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Cineon Image File"
+    },
+    {
+      "name": "CIP*",
+      "module": "",
+      "mode": "-w-",
+      "description": "Cisco IP phone image format"
+    },
+    {
+      "name": "CLIP",
+      "module": "",
+      "mode": "rw+",
+      "description": "Image Clip Mask"
+    },
+    {
+      "name": "CMYK*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw cyan, magenta, yellow, and black samples"
+    },
+    {
+      "name": "CMYKA*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw cyan, magenta, yellow, black, and alpha samples"
+    },
+    {
+      "name": "CR2",
+      "module": "",
+      "mode": "r--",
+      "description": "Canon Digital Camera Raw Format"
+    },
+    {
+      "name": "CR3",
+      "module": "",
+      "mode": "r--",
+      "description": "Canon Digital Camera Raw Format"
+    },
+    {
+      "name": "CRW",
+      "module": "",
+      "mode": "r--",
+      "description": "Canon Digital Camera Raw Format"
+    },
+    {
+      "name": "CUBE*",
+      "module": "",
+      "mode": "r--",
+      "description": "Cube LUT"
+    },
+    {
+      "name": "CUR*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Microsoft icon"
+    },
+    {
+      "name": "CUT*",
+      "module": "",
+      "mode": "r--",
+      "description": "DR Halo"
+    },
+    {
+      "name": "DATA*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Base64-encoded inline images"
+    },
+    {
+      "name": "DCM*",
+      "module": "",
+      "mode": "r--",
+      "description": "Digital Imaging and Communications in Medicine image"
+    },
+    {
+      "name": "DCR",
+      "module": "",
+      "mode": "r--",
+      "description": "Kodak Digital Camera Raw Format"
+    },
+    {
+      "name": "DCRAW",
+      "module": "",
+      "mode": "r--",
+      "description": "Raw Photo Decoder (dcraw)"
+    },
+    {
+      "name": "DCX*",
+      "module": "",
+      "mode": "rw+",
+      "description": "ZSoft IBM PC multi-page Paintbrush"
+    },
+    {
+      "name": "DDS*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Microsoft DirectDraw Surface"
+    },
+    {
+      "name": "DFONT*",
+      "module": "",
+      "mode": "r--",
+      "description": "Multi-face font package (Freetype 2.13.3)"
+    },
+    {
+      "name": "DNG",
+      "module": "",
+      "mode": "r--",
+      "description": "Digital Negative Raw Format"
+    },
+    {
+      "name": "DPX*",
+      "module": "",
+      "mode": "rw-",
+      "description": "SMPTE 268M-2003 (DPX 2.0)"
+    },
+    {
+      "name": "DXT1*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Microsoft DirectDraw Surface"
+    },
+    {
+      "name": "DXT5*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Microsoft DirectDraw Surface"
+    },
+    {
+      "name": "EPDF",
+      "module": "",
+      "mode": "rw-",
+      "description": "Encapsulated Portable Document Format"
+    },
+    {
+      "name": "EPI",
+      "module": "",
+      "mode": "rw-",
+      "description": "Encapsulated PostScript Interchange format"
+    },
+    {
+      "name": "EPS",
+      "module": "",
+      "mode": "rw-",
+      "description": "Encapsulated PostScript"
+    },
+    {
+      "name": "EPS2",
+      "module": "",
+      "mode": "-w-",
+      "description": "Level II Encapsulated PostScript"
+    },
+    {
+      "name": "EPS3",
+      "module": "",
+      "mode": "-w+",
+      "description": "Level III Encapsulated PostScript"
+    },
+    {
+      "name": "EPSF",
+      "module": "",
+      "mode": "rw-",
+      "description": "Encapsulated PostScript"
+    },
+    {
+      "name": "EPSI",
+      "module": "",
+      "mode": "rw-",
+      "description": "Encapsulated PostScript Interchange format"
+    },
+    {
+      "name": "EPT",
+      "module": "",
+      "mode": "rw-",
+      "description": "Encapsulated PostScript with TIFF preview"
+    },
+    {
+      "name": "EPT2",
+      "module": "",
+      "mode": "rw-",
+      "description": "Encapsulated PostScript Level II with TIFF preview"
+    },
+    {
+      "name": "EPT3",
+      "module": "",
+      "mode": "rw-",
+      "description": "Encapsulated PostScript Level III with TIFF preview"
+    },
+    {
+      "name": "ERF",
+      "module": "",
+      "mode": "r--",
+      "description": "Epson Raw Format"
+    },
+    {
+      "name": "FARBFELD*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Farbfeld"
+    },
+    {
+      "name": "FAX*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Group 3 FAX"
+    },
+    {
+      "name": "FF*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Farbfeld"
+    },
+    {
+      "name": "FFF",
+      "module": "",
+      "mode": "r--",
+      "description": "Hasselblad CFV/H3D39II Raw Format"
+    },
+    {
+      "name": "FILE*",
+      "module": "",
+      "mode": "r--",
+      "description": "Uniform Resource Locator (file://)"
+    },
+    {
+      "name": "FITS*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Flexible Image Transport System"
+    },
+    {
+      "name": "FL32*",
+      "module": "",
+      "mode": "rw-",
+      "description": "FilmLight"
+    },
+    {
+      "name": "FLV",
+      "module": "",
+      "mode": "rw+",
+      "description": "Flash Video Stream"
+    },
+    {
+      "name": "FRACTAL*",
+      "module": "",
+      "mode": "r--",
+      "description": "Plasma fractal image"
+    },
+    {
+      "name": "FTP*",
+      "module": "",
+      "mode": "---",
+      "description": "Uniform Resource Locator (ftp://)"
+    },
+    {
+      "name": "FTS*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Flexible Image Transport System"
+    },
+    {
+      "name": "FTXT*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Formatted text image"
+    },
+    {
+      "name": "G*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw green samples"
+    },
+    {
+      "name": "G3*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Group 3 FAX"
+    },
+    {
+      "name": "G4*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Group 4 FAX"
+    },
+    {
+      "name": "GIF*",
+      "module": "",
+      "mode": "rw+",
+      "description": "CompuServe graphics interchange format"
+    },
+    {
+      "name": "GIF87*",
+      "module": "",
+      "mode": "rw-",
+      "description": "CompuServe graphics interchange format (version 87a)"
+    },
+    {
+      "name": "GRADIENT*",
+      "module": "",
+      "mode": "r--",
+      "description": "Gradual linear passing from one shade to another"
+    },
+    {
+      "name": "GRAY*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw gray samples"
+    },
+    {
+      "name": "GRAYA*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw gray and alpha samples"
+    },
+    {
+      "name": "GROUP4*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Raw CCITT Group4"
+    },
+    {
+      "name": "HALD*",
+      "module": "",
+      "mode": "r--",
+      "description": "Identity Hald color lookup table image"
+    },
+    {
+      "name": "HDR*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Radiance RGBE image format"
+    },
+    {
+      "name": "HISTOGRAM",
+      "module": "",
+      "mode": "-w-",
+      "description": "Histogram of the image"
+    },
+    {
+      "name": "HRZ*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Slow Scan TeleVision"
+    },
+    {
+      "name": "HTM",
+      "module": "",
+      "mode": "-w-",
+      "description": "Hypertext Markup Language and a client-side image map"
+    },
+    {
+      "name": "HTML",
+      "module": "",
+      "mode": "-w-",
+      "description": "Hypertext Markup Language and a client-side image map"
+    },
+    {
+      "name": "HTTP*",
+      "module": "",
+      "mode": "r--",
+      "description": "Uniform Resource Locator (http://)"
+    },
+    {
+      "name": "HTTPS*",
+      "module": "",
+      "mode": "r--",
+      "description": "Uniform Resource Locator (https://)"
+    },
+    {
+      "name": "ICB*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Truevision Targa image"
+    },
+    {
+      "name": "ICN*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Microsoft icon"
+    },
+    {
+      "name": "ICO*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Microsoft icon"
+    },
+    {
+      "name": "ICON*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Microsoft icon"
+    },
+    {
+      "name": "IIQ",
+      "module": "",
+      "mode": "r--",
+      "description": "Phase One Raw Format"
+    },
+    {
+      "name": "INFO",
+      "module": "",
+      "mode": "-w+",
+      "description": "The image format and characteristics"
+    },
+    {
+      "name": "INLINE*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Base64-encoded inline images"
+    },
+    {
+      "name": "IPL*",
+      "module": "",
+      "mode": "rw+",
+      "description": "IPL Image Sequence"
+    },
+    {
+      "name": "ISOBRL*",
+      "module": "",
+      "mode": "-w-",
+      "description": "ISO/TR 11548-1 format"
+    },
+    {
+      "name": "ISOBRL6*",
+      "module": "",
+      "mode": "-w-",
+      "description": "ISO/TR 11548-1 format 6dot"
+    },
+    {
+      "name": "JNG*",
+      "module": "",
+      "mode": "rw-",
+      "description": "JPEG Network Graphics"
+    },
+    {
+      "name": "JNX*",
+      "module": "",
+      "mode": "r--",
+      "description": "Garmin tile format"
+    },
+    {
+      "name": "JPE*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Joint Photographic Experts Group JFIF format (libjpeg-turbo 3.1.0)"
+    },
+    {
+      "name": "JPEG*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Joint Photographic Experts Group JFIF format (libjpeg-turbo 3.1.0)"
+    },
+    {
+      "name": "JPG*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Joint Photographic Experts Group JFIF format (libjpeg-turbo 3.1.0)"
+    },
+    {
+      "name": "JPS*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Joint Photographic Experts Group JFIF format (libjpeg-turbo 3.1.0)"
+    },
+    {
+      "name": "JSON",
+      "module": "",
+      "mode": "-w+",
+      "description": "The image format and characteristics"
+    },
+    {
+      "name": "K*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw black samples"
+    },
+    {
+      "name": "K25",
+      "module": "",
+      "mode": "r--",
+      "description": "Kodak Digital Camera Raw Format"
+    },
+    {
+      "name": "KDC",
+      "module": "",
+      "mode": "r--",
+      "description": "Kodak Digital Camera Raw Format"
+    },
+    {
+      "name": "KERNEL*",
+      "module": "",
+      "mode": "-w-",
+      "description": "Morphology Kernel"
+    },
+    {
+      "name": "LABEL*",
+      "module": "",
+      "mode": "r--",
+      "description": "Image label"
+    },
+    {
+      "name": "M*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw magenta samples"
+    },
+    {
+      "name": "M2V",
+      "module": "",
+      "mode": "rw+",
+      "description": "MPEG Video Stream"
+    },
+    {
+      "name": "M4V",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw MPEG-4 Video"
+    },
+    {
+      "name": "MAC*",
+      "module": "",
+      "mode": "r--",
+      "description": "MAC Paint"
+    },
+    {
+      "name": "MAP*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Colormap intensities and indices"
+    },
+    {
+      "name": "MASK",
+      "module": "",
+      "mode": "rw+",
+      "description": "Image Clip Mask"
+    },
+    {
+      "name": "MAT",
+      "module": "",
+      "mode": "rw+",
+      "description": "MATLAB level 5 image format"
+    },
+    {
+      "name": "MATTE",
+      "module": "",
+      "mode": "-w+",
+      "description": "MATTE format"
+    },
+    {
+      "name": "MDC",
+      "module": "",
+      "mode": "r--",
+      "description": "Minolta Digital Camera Raw Format"
+    },
+    {
+      "name": "MEF",
+      "module": "",
+      "mode": "r--",
+      "description": "Mamiya Raw Format"
+    },
+    {
+      "name": "MIFF*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Magick Image File Format"
+    },
+    {
+      "name": "MKV",
+      "module": "",
+      "mode": "rw+",
+      "description": "Multimedia Container"
+    },
+    {
+      "name": "MNG*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Multiple-image Network Graphics (libpng 1.6.47)"
+    },
+    {
+      "name": "MONO*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Raw bi-level bitmap"
+    },
+    {
+      "name": "MOS",
+      "module": "",
+      "mode": "r--",
+      "description": "Aptus Leaf Raw Format"
+    },
+    {
+      "name": "MOV",
+      "module": "",
+      "mode": "rw+",
+      "description": "Apple QuickTime Movie"
+    },
+    {
+      "name": "MP4",
+      "module": "",
+      "mode": "rw+",
+      "description": "MPEG-4 Video Stream"
+    },
+    {
+      "name": "MPC*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Magick Pixel Cache image format"
+    },
+    {
+      "name": "MPEG",
+      "module": "",
+      "mode": "rw+",
+      "description": "MPEG Video Stream"
+    },
+    {
+      "name": "MPG",
+      "module": "",
+      "mode": "rw+",
+      "description": "MPEG Video Stream"
+    },
+    {
+      "name": "MPO*",
+      "module": "",
+      "mode": "r--",
+      "description": "Joint Photographic Experts Group JFIF format (libjpeg-turbo 3.1.0)"
+    },
+    {
+      "name": "MRW",
+      "module": "",
+      "mode": "r--",
+      "description": "Sony (Minolta) Raw Format"
+    },
+    {
+      "name": "MSL",
+      "module": "",
+      "mode": "---",
+      "description": "Magick Scripting Language"
+    },
+    {
+      "name": "MSVG*",
+      "module": "",
+      "mode": "-w+",
+      "description": "ImageMagick's own SVG internal renderer"
+    },
+    {
+      "name": "MTV*",
+      "module": "",
+      "mode": "rw+",
+      "description": "MTV Raytracing image format"
+    },
+    {
+      "name": "MVG*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Magick Vector Graphics"
+    },
+    {
+      "name": "NEF",
+      "module": "",
+      "mode": "r--",
+      "description": "Nikon Digital SLR Camera Raw Format"
+    },
+    {
+      "name": "NRW",
+      "module": "",
+      "mode": "r--",
+      "description": "Nikon Digital SLR Camera Raw Format"
+    },
+    {
+      "name": "NULL",
+      "module": "",
+      "mode": "rw-",
+      "description": "Constant image of uniform color"
+    },
+    {
+      "name": "O*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw opacity samples"
+    },
+    {
+      "name": "ORA",
+      "module": "",
+      "mode": "---",
+      "description": "OpenRaster format"
+    },
+    {
+      "name": "ORF",
+      "module": "",
+      "mode": "r--",
+      "description": "Olympus Digital Camera Raw Format"
+    },
+    {
+      "name": "OTB*",
+      "module": "",
+      "mode": "rw-",
+      "description": "On-the-air bitmap"
+    },
+    {
+      "name": "OTF*",
+      "module": "",
+      "mode": "r--",
+      "description": "Open Type font (Freetype 2.13.3)"
+    },
+    {
+      "name": "PAL*",
+      "module": "",
+      "mode": "rw-",
+      "description": "16bit/pixel interleaved YUV"
+    },
+    {
+      "name": "PALM*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Palm pixmap"
+    },
+    {
+      "name": "PAM*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Common 2-dimensional bitmap format"
+    },
+    {
+      "name": "PANGO*",
+      "module": "",
+      "mode": "---",
+      "description": "Pango Markup Language"
+    },
+    {
+      "name": "PATTERN*",
+      "module": "",
+      "mode": "r--",
+      "description": "Predefined pattern"
+    },
+    {
+      "name": "PBM*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Portable bitmap format (black and white)"
+    },
+    {
+      "name": "PCD*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Photo CD"
+    },
+    {
+      "name": "PCDS*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Photo CD"
+    },
+    {
+      "name": "PCL",
+      "module": "",
+      "mode": "rw+",
+      "description": "Printer Control Language"
+    },
+    {
+      "name": "PCT*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Apple Macintosh QuickDraw/PICT"
+    },
+    {
+      "name": "PCX*",
+      "module": "",
+      "mode": "rw-",
+      "description": "ZSoft IBM PC Paintbrush"
+    },
+    {
+      "name": "PDB*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Palm Database ImageViewer Format"
+    },
+    {
+      "name": "PDF",
+      "module": "",
+      "mode": "rw+",
+      "description": "Portable Document Format"
+    },
+    {
+      "name": "PDFA",
+      "module": "",
+      "mode": "rw+",
+      "description": "Portable Document Archive Format"
+    },
+    {
+      "name": "PEF",
+      "module": "",
+      "mode": "r--",
+      "description": "Pentax Electronic Raw Format"
+    },
+    {
+      "name": "PES*",
+      "module": "",
+      "mode": "r--",
+      "description": "Brother PES Embroidery Format"
+    },
+    {
+      "name": "PFA*",
+      "module": "",
+      "mode": "r--",
+      "description": "Postscript Type 1 font (ASCII) (Freetype 2.13.3)"
+    },
+    {
+      "name": "PFB*",
+      "module": "",
+      "mode": "r--",
+      "description": "Postscript Type 1 font (binary) (Freetype 2.13.3)"
+    },
+    {
+      "name": "PFM*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Portable float format"
+    },
+    {
+      "name": "PGM*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Portable graymap format (gray scale)"
+    },
+    {
+      "name": "PGX*",
+      "module": "",
+      "mode": "rw-",
+      "description": "JPEG 2000 uncompressed format"
+    },
+    {
+      "name": "PHM*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Portable half float format"
+    },
+    {
+      "name": "PICON*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Personal Icon"
+    },
+    {
+      "name": "PICT*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Apple Macintosh QuickDraw/PICT"
+    },
+    {
+      "name": "PIX*",
+      "module": "",
+      "mode": "r--",
+      "description": "Alias/Wavefront RLE image format"
+    },
+    {
+      "name": "PJPEG*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Joint Photographic Experts Group JFIF format (libjpeg-turbo 3.1.0)"
+    },
+    {
+      "name": "PLASMA*",
+      "module": "",
+      "mode": "r--",
+      "description": "Plasma fractal image"
+    },
+    {
+      "name": "PNG*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Portable Network Graphics (libpng 1.6.47)"
+    },
+    {
+      "name": "PNG00*",
+      "module": "",
+      "mode": "rw-",
+      "description": "PNG inheriting bit-depth, color-type from original, if possible"
+    },
+    {
+      "name": "PNG24*",
+      "module": "",
+      "mode": "rw-",
+      "description": "opaque or binary transparent 24-bit RGB"
+    },
+    {
+      "name": "PNG32*",
+      "module": "",
+      "mode": "rw-",
+      "description": "opaque or transparent 32-bit RGBA"
+    },
+    {
+      "name": "PNG48*",
+      "module": "",
+      "mode": "rw-",
+      "description": "opaque or binary transparent 48-bit RGB"
+    },
+    {
+      "name": "PNG64*",
+      "module": "",
+      "mode": "rw-",
+      "description": "opaque or transparent 64-bit RGBA"
+    },
+    {
+      "name": "PNG8*",
+      "module": "",
+      "mode": "rw-",
+      "description": "8-bit indexed with optional binary transparency"
+    },
+    {
+      "name": "PNM*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Portable anymap"
+    },
+    {
+      "name": "POCKETMOD",
+      "module": "",
+      "mode": "rw+",
+      "description": "Pocketmod Personal Organizer"
+    },
+    {
+      "name": "PPM*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Portable pixmap format (color)"
+    },
+    {
+      "name": "PS",
+      "module": "",
+      "mode": "rw+",
+      "description": "PostScript"
+    },
+    {
+      "name": "PS2",
+      "module": "",
+      "mode": "-w+",
+      "description": "Level II PostScript"
+    },
+    {
+      "name": "PS3",
+      "module": "",
+      "mode": "-w+",
+      "description": "Level III PostScript"
+    },
+    {
+      "name": "PSB*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Adobe Large Document Format"
+    },
+    {
+      "name": "PSD*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Adobe Photoshop bitmap"
+    },
+    {
+      "name": "PTIF*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Pyramid encoded TIFF"
+    },
+    {
+      "name": "PWP*",
+      "module": "",
+      "mode": "r--",
+      "description": "Seattle Film Works"
+    },
+    {
+      "name": "QOI*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Quite OK image format"
+    },
+    {
+      "name": "R*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw red samples"
+    },
+    {
+      "name": "RADIAL-GRADIENT*",
+      "module": "",
+      "mode": "r--",
+      "description": "Gradual radial passing from one shade to another"
+    },
+    {
+      "name": "RAF",
+      "module": "",
+      "mode": "r--",
+      "description": "Fuji CCD-RAW Graphic Raw Format"
+    },
+    {
+      "name": "RAS*",
+      "module": "",
+      "mode": "rw+",
+      "description": "SUN Rasterfile"
+    },
+    {
+      "name": "RAW",
+      "module": "",
+      "mode": "r--",
+      "description": "Raw"
+    },
+    {
+      "name": "RGB*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw red, green, and blue samples"
+    },
+    {
+      "name": "RGB565*",
+      "module": "",
+      "mode": "r--",
+      "description": "Raw red, green, blue samples in 565 format"
+    },
+    {
+      "name": "RGBA*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw red, green, blue, and alpha samples"
+    },
+    {
+      "name": "RGBO*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw red, green, blue, and opacity samples"
+    },
+    {
+      "name": "RGF*",
+      "module": "",
+      "mode": "rw-",
+      "description": "LEGO Mindstorms EV3 Robot Graphic Format (black and white)"
+    },
+    {
+      "name": "RLA*",
+      "module": "",
+      "mode": "r--",
+      "description": "Alias/Wavefront image"
+    },
+    {
+      "name": "RLE*",
+      "module": "",
+      "mode": "r--",
+      "description": "Utah Run length encoded image"
+    },
+    {
+      "name": "RMF",
+      "module": "",
+      "mode": "r--",
+      "description": "Raw Media Format"
+    },
+    {
+      "name": "RW2",
+      "module": "",
+      "mode": "r--",
+      "description": "Panasonic Lumix Raw Format"
+    },
+    {
+      "name": "RWL",
+      "module": "",
+      "mode": "r--",
+      "description": "Leica Raw Format"
+    },
+    {
+      "name": "SCR*",
+      "module": "",
+      "mode": "r--",
+      "description": "ZX-Spectrum SCREEN$"
+    },
+    {
+      "name": "SCREENSHOT*",
+      "module": "",
+      "mode": "r--",
+      "description": "Screen shot"
+    },
+    {
+      "name": "SCT*",
+      "module": "",
+      "mode": "r--",
+      "description": "Scitex HandShake"
+    },
+    {
+      "name": "SF3*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Simple File Format Family Images"
+    },
+    {
+      "name": "SFW*",
+      "module": "",
+      "mode": "r--",
+      "description": "Seattle Film Works"
+    },
+    {
+      "name": "SGI*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Irix RGB image"
+    },
+    {
+      "name": "SHTML",
+      "module": "",
+      "mode": "-w-",
+      "description": "Hypertext Markup Language and a client-side image map"
+    },
+    {
+      "name": "SIX*",
+      "module": "",
+      "mode": "rw-",
+      "description": "DEC SIXEL Graphics Format"
+    },
+    {
+      "name": "SIXEL*",
+      "module": "",
+      "mode": "rw-",
+      "description": "DEC SIXEL Graphics Format"
+    },
+    {
+      "name": "SPARSE-COLOR*",
+      "module": "",
+      "mode": "-w+",
+      "description": "Sparse Color"
+    },
+    {
+      "name": "SR2",
+      "module": "",
+      "mode": "r--",
+      "description": "Sony Raw Format 2"
+    },
+    {
+      "name": "SRF",
+      "module": "",
+      "mode": "r--",
+      "description": "Sony Raw Format"
+    },
+    {
+      "name": "SRW",
+      "module": "",
+      "mode": "r--",
+      "description": "Samsung Raw Format"
+    },
+    {
+      "name": "STEGANO*",
+      "module": "",
+      "mode": "r--",
+      "description": "Steganographic image"
+    },
+    {
+      "name": "STI",
+      "module": "",
+      "mode": "r--",
+      "description": "Sinar CaptureShop Raw Format"
+    },
+    {
+      "name": "STRIMG*",
+      "module": "",
+      "mode": "rw-",
+      "description": "String to image and back"
+    },
+    {
+      "name": "SUN*",
+      "module": "",
+      "mode": "rw+",
+      "description": "SUN Rasterfile"
+    },
+    {
+      "name": "SVG",
+      "module": "",
+      "mode": "rw+",
+      "description": "Scalable Vector Graphics"
+    },
+    {
+      "name": "SVGZ*",
+      "module": "",
+      "mode": "-w+",
+      "description": "Compressed Scalable Vector Graphics"
+    },
+    {
+      "name": "TEXT*",
+      "module": "",
+      "mode": "r--",
+      "description": "Text"
+    },
+    {
+      "name": "TGA*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Truevision Targa image"
+    },
+    {
+      "name": "THUMBNAIL",
+      "module": "",
+      "mode": "-w+",
+      "description": "EXIF Profile Thumbnail"
+    },
+    {
+      "name": "TIFF*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Tagged Image File Format (LIBTIFF, Version 4.7.0)"
+    },
+    {
+      "name": "TIFF64*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Tagged Image File Format (64-bit) (LIBTIFF, Version 4.7.0)"
+    },
+    {
+      "name": "TILE*",
+      "module": "",
+      "mode": "r--",
+      "description": "Tile image with a texture"
+    },
+    {
+      "name": "TIM*",
+      "module": "",
+      "mode": "r--",
+      "description": "PSX TIM"
+    },
+    {
+      "name": "TM2*",
+      "module": "",
+      "mode": "r--",
+      "description": "PS2 TIM2"
+    },
+    {
+      "name": "TTC*",
+      "module": "",
+      "mode": "r--",
+      "description": "TrueType font collection (Freetype 2.13.3)"
+    },
+    {
+      "name": "TTF*",
+      "module": "",
+      "mode": "r--",
+      "description": "TrueType font (Freetype 2.13.3)"
+    },
+    {
+      "name": "TXT*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Text"
+    },
+    {
+      "name": "UBRL*",
+      "module": "",
+      "mode": "-w-",
+      "description": "Unicode Text format"
+    },
+    {
+      "name": "UBRL6*",
+      "module": "",
+      "mode": "-w-",
+      "description": "Unicode Text format 6dot"
+    },
+    {
+      "name": "UIL*",
+      "module": "",
+      "mode": "-w-",
+      "description": "X-Motif UIL table"
+    },
+    {
+      "name": "UYVY*",
+      "module": "",
+      "mode": "rw-",
+      "description": "16bit/pixel interleaved YUV"
+    },
+    {
+      "name": "VDA*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Truevision Targa image"
+    },
+    {
+      "name": "VICAR*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Video Image Communication And Retrieval"
+    },
+    {
+      "name": "VID",
+      "module": "",
+      "mode": "rw+",
+      "description": "Visual Image Directory"
+    },
+    {
+      "name": "VIFF*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Khoros Visualization image"
+    },
+    {
+      "name": "VIPS*",
+      "module": "",
+      "mode": "rw-",
+      "description": "VIPS image"
+    },
+    {
+      "name": "VST*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Truevision Targa image"
+    },
+    {
+      "name": "WBINFO*",
+      "module": "",
+      "mode": "r--",
+      "description": "Amiga Workbench Icon"
+    },
+    {
+      "name": "WBMP*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Wireless Bitmap (level 0) image"
+    },
+    {
+      "name": "WEBM",
+      "module": "",
+      "mode": "rw+",
+      "description": "Open Web Media"
+    },
+    {
+      "name": "WEBP*",
+      "module": "",
+      "mode": "rw-",
+      "description": "WebP Image Format (libwebp 1.5.0 [0210])"
+    },
+    {
+      "name": "WMV",
+      "module": "",
+      "mode": "rw+",
+      "description": "Windows Media Video"
+    },
+    {
+      "name": "WPG*",
+      "module": "",
+      "mode": "rw-",
+      "description": "Word Perfect Graphics"
+    },
+    {
+      "name": "X3F",
+      "module": "",
+      "mode": "r--",
+      "description": "Sigma Camera RAW Format"
+    },
+    {
+      "name": "XBM*",
+      "module": "",
+      "mode": "rw-",
+      "description": "X Windows system bitmap (black and white)"
+    },
+    {
+      "name": "XC*",
+      "module": "",
+      "mode": "r--",
+      "description": "Constant image uniform color"
+    },
+    {
+      "name": "XCF*",
+      "module": "",
+      "mode": "r--",
+      "description": "GIMP image"
+    },
+    {
+      "name": "XPM*",
+      "module": "",
+      "mode": "rw-",
+      "description": "X Windows system pixmap (color)"
+    },
+    {
+      "name": "XPS",
+      "module": "",
+      "mode": "r--",
+      "description": "Microsoft XML Paper Specification"
+    },
+    {
+      "name": "XV*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Khoros Visualization image"
+    },
+    {
+      "name": "Y*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw yellow samples"
+    },
+    {
+      "name": "YAML",
+      "module": "",
+      "mode": "-w+",
+      "description": "The image format and characteristics"
+    },
+    {
+      "name": "YCBCR*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw Y, Cb, and Cr samples"
+    },
+    {
+      "name": "YCBCRA*",
+      "module": "",
+      "mode": "rw+",
+      "description": "Raw Y, Cb, Cr, and alpha samples"
+    },
+    {
+      "name": "YUV*",
+      "module": "",
+      "mode": "rw-",
+      "description": "CCIR 601 4:1:1 or 4:2:2"
+    }
+  ]
+}

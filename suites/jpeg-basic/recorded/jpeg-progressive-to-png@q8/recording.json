@@ -1,0 +1,46 @@
+{
+  "case": {
+    "id": "jpeg-progressive-to-png@q8",
+    "suite": "jpeg-basic",
+    "config": "q8",
+    "inputs": [
+      "jpeg-progressive@q8"
+    ],
+    "operations": [],
+    "outputs": [
+      "out.png"
+    ],
+    "expected_exit": 0
+  },
+  "provenance": {
+    "reference_version": "7.1.2-38",
+    "commit_sha": "66f4398441a0cdc08324962a98b0c472f7df0cee",
+    "configs": [
+      "q8"
+    ],
+    "command": "mrs-harness record --suite jpeg-basic --config q8 --engine ref",
+    "reference_digest": "ghcr.io/hermespromox/magick-rs-ref@sha256:8d43e1eac9a92f2d868dcfb34168cb0bba32a2cfc101fc6f742b7b33f8946590"
+  },
+  "limits": {
+    "timeout": {
+      "secs": 30,
+      "nanos": 0
+    },
+    "memory_bytes": 2147483648,
+    "max_file_bytes": 67108864,
+    "max_total_bytes": 268435456
+  },
+  "stdout": [],
+  "stderr": [],
+  "exit_code": 0,
+  "files": [
+    {
+      "name": "out.png",
+      "sha256": "c5294d385862d5ccab7f4549234b754c054cc81361b98a7dfca9b9ff6241cdfc",
+      "bytes_path": "out.png",
+      "comparison": {
+        "type": "pixels_exact"
+      }
+    }
+  ]
+}

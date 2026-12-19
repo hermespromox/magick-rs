@@ -1,0 +1,211 @@
+{
+  "name": "png-basic",
+  "feature": "PNG*",
+  "variant": "decode",
+  "cases": [
+    {
+      "id": "png-rgba-to-ppm@q8",
+      "suite": "png-basic",
+      "config": "q8",
+      "inputs": [
+        "png-rgba@q8"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.ppm"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "png-rgba-resize50@q8",
+      "suite": "png-basic",
+      "config": "q8",
+      "inputs": [
+        "png-rgba@q8"
+      ],
+      "operations": [
+        "-resize",
+        "50%"
+      ],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "png-gray-to-png@q8",
+      "suite": "png-basic",
+      "config": "q8",
+      "inputs": [
+        "png-gray@q8"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "png-rgba-to-png@q8",
+      "suite": "png-basic",
+      "config": "q8",
+      "inputs": [
+        "png-rgba@q8"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "png-palette-to-png@q8",
+      "suite": "png-basic",
+      "config": "q8",
+      "inputs": [
+        "png-palette@q8"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "png-rgba-to-ppm@q16",
+      "suite": "png-basic",
+      "config": "q16",
+      "inputs": [
+        "png-rgba@q16"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.ppm"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "png-rgba-resize50@q16",
+      "suite": "png-basic",
+      "config": "q16",
+      "inputs": [
+        "png-rgba@q16"
+      ],
+      "operations": [
+        "-resize",
+        "50%"
+      ],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "png-gray-to-png@q16",
+      "suite": "png-basic",
+      "config": "q16",
+      "inputs": [
+        "png-gray@q16"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "png-rgba-to-png@q16",
+      "suite": "png-basic",
+      "config": "q16",
+      "inputs": [
+        "png-rgba@q16"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "png-palette-to-png@q16",
+      "suite": "png-basic",
+      "config": "q16",
+      "inputs": [
+        "png-palette@q16"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "png-rgba-to-ppm@q16-hdri",
+      "suite": "png-basic",
+      "config": "q16-hdri",
+      "inputs": [
+        "png-rgba@q16-hdri"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.ppm"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "png-rgba-resize50@q16-hdri",
+      "suite": "png-basic",
+      "config": "q16-hdri",
+      "inputs": [
+        "png-rgba@q16-hdri"
+      ],
+      "operations": [
+        "-resize",
+        "50%"
+      ],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "png-gray-to-png@q16-hdri",
+      "suite": "png-basic",
+      "config": "q16-hdri",
+      "inputs": [
+        "png-gray@q16-hdri"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "png-rgba-to-png@q16-hdri",
+      "suite": "png-basic",
+      "config": "q16-hdri",
+      "inputs": [
+        "png-rgba@q16-hdri"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    },
+    {
+      "id": "png-palette-to-png@q16-hdri",
+      "suite": "png-basic",
+      "config": "q16-hdri",
+      "inputs": [
+        "png-palette@q16-hdri"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 0
+    }
+  ]
+}

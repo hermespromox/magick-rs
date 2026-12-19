@@ -1,0 +1,46 @@
+[package]
+name = "magick-harness-fuzz"
+version = "0.0.1"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "=0.4.9"
+magick-harness = { path = "../harness" }
+
+[[bin]]
+name = "inventory_ast"
+path = "fuzz_targets/inventory_ast.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ppm_decode"
+path = "fuzz_targets/ppm_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "suite_json"
+path = "fuzz_targets/suite_json.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "compare_rasters"
+path = "fuzz_targets/compare_rasters.rs"
+test = false
+doc = false
+bench = false
+
+[profile.release]
+debug = 1
+
+[workspace]
+members = ["."]

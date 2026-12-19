@@ -1,0 +1,48 @@
+{
+  "case": {
+    "id": "jpeg-progressive-to-png@q16-hdri",
+    "suite": "jpeg-basic",
+    "config": "q16-hdri",
+    "inputs": [
+      "jpeg-progressive@q16-hdri"
+    ],
+    "operations": [],
+    "outputs": [
+      "out.png"
+    ],
+    "expected_exit": 0
+  },
+  "provenance": {
+    "reference_version": "7.1.2-38",
+    "commit_sha": "66f4398441a0cdc08324962a98b0c472f7df0cee",
+    "configs": [
+      "q16-hdri"
+    ],
+    "command": "mrs-harness record --suite jpeg-basic --config q16-hdri --engine ref",
+    "reference_digest": "ghcr.io/hermespromox/magick-rs-ref@sha256:300e9d9a95883d90ceb7456b9a0b419739bdfbd401cfc06fa42cb466751c50f1"
+  },
+  "limits": {
+    "timeout": {
+      "secs": 30,
+      "nanos": 0
+    },
+    "memory_bytes": 2147483648,
+    "max_file_bytes": 67108864,
+    "max_total_bytes": 268435456
+  },
+  "stdout": [],
+  "stderr": [],
+  "exit_code": 0,
+  "files": [
+    {
+      "name": "out.png",
+      "sha256": "381d2dc64197211c7ed64464e88380a8b35a96fa09b370e7ba8b372e4635e4c3",
+      "bytes_path": "out.png",
+      "comparison": {
+        "type": "pixels_tol",
+        "max_abs_diff": 0.0,
+        "allow_out_of_range": true
+      }
+    }
+  ]
+}

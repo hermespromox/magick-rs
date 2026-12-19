@@ -1,0 +1,13 @@
+# ImageMagick 7.1.2-38 configure lines, one per CONFIG build argument.
+# The Dockerfile maps CONFIG to QD/HDRI and runs the identical line below.
+# Shared libraries are kept (no --disable-shared); each image carries its own
+# Q8 / Q16 / Q16-HDRI build.
+
+q8:
+./configure --prefix=/usr/local --with-quantum-depth=8 --disable-hdri --with-freetype --with-lcms --with-png --with-jpeg --with-tiff --with-webp --without-x --without-perl --disable-openmp
+
+q16:
+./configure --prefix=/usr/local --with-quantum-depth=16 --disable-hdri --with-freetype --with-lcms --with-png --with-jpeg --with-tiff --with-webp --without-x --without-perl --disable-openmp
+
+q16-hdri:
+./configure --prefix=/usr/local --with-quantum-depth=16 --enable-hdri --with-freetype --with-lcms --with-png --with-jpeg --with-tiff --with-webp --without-x --without-perl --disable-openmp
