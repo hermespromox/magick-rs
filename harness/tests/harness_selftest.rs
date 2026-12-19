@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use magick_harness::case::*;
 use magick_harness::compare::Verdict;
@@ -27,6 +27,7 @@ impl Engine for ScriptedEngine {
             stderr: vec![],
             exit_code: 0,
             files: self.files.clone(),
+            temp_roots: vec![],
         })
     }
 }
@@ -183,6 +184,21 @@ fn harness_selftest_scenarios() {
         other => panic!("expected unexpected-output divergence, got {other:?}"),
     }
 
+    // (4b) extra output outside the declared glob -> Divergence, never Pass.
+    let extra_outside_glob = write_script(
+        d.path(),
+        "extra-outside.sh",
+        "#!/bin/sh\nprintf 'P2\\n1 1\\n255\\n7\\n' > out.ppm\nprintf 'extra' > extra.png\nexit 0\n",
+    );
+    let r = run_suite(&suite, Config::Q16, &extra_outside_glob, &limits, None);
+    match &r.cases[0].verdict {
+        Verdict::Divergence(detail) if detail.contains("unexpected output file: extra.png") => {}
+        other => panic!(
+            "expected unexpected-output divergence for extra.png outside glob, got {other:?}"
+        ),
+    }
+    assert_eq!(exit_code_for(&r), 1);
+
     // (5) crash exit 101 for expected_exit 0 -> Divergence on exit code.
     let crash = write_script(
         d.path(),
@@ -246,6 +262,29 @@ fn harness_selftest_scenarios() {
     match &r.cases[0].verdict {
         Verdict::ErrorHarness(detail) if detail.contains("fixture hash mismatch") => {}
         other => panic!("expected fixture-hash error-harness, got {other:?}"),
+    }
+}
+
+#[test]
+fn descendant_holding_pipes_after_direct_exit_does_not_block() {
+    let d = tempfile::tempdir().unwrap();
+    let suite = make_suite(d.path(), &[("out.ppm", PPM_OK)]);
+    let script = write_script(d.path(), "descendant.sh", "#!/bin/sh\nsleep 5 &\nexit 1\n");
+    let limits = Limits {
+        timeout: Duration::from_secs(1),
+        ..Limits::default()
+    };
+    let start = Instant::now();
+    let report = run_suite(&suite, Config::Q16, &script, &limits, None);
+    let elapsed = start.elapsed();
+    assert!(
+        elapsed < Duration::from_secs(3),
+        "run_suite blocked on descendant for {elapsed:?}"
+    );
+    match &report.cases[0].verdict {
+        Verdict::Divergence(detail) if detail.contains("exit code differs") => {}
+        Verdict::ErrorHarness(detail) if detail.contains("harness-limit: timeout") => {}
+        other => panic!("expected divergence or timeout error-harness, got {other:?}"),
     }
 }
 

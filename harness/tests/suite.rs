@@ -18,6 +18,7 @@ impl Engine for FakeEngine {
             stderr: vec![],
             exit_code: 0,
             files: BTreeMap::from([("out.png".to_string(), vec![1, 2, 3])]),
+            temp_roots: vec![],
         })
     }
 }
@@ -177,6 +178,7 @@ fn record_case_resolves_inputs_from_corpus_dir() {
                 stderr: vec![],
                 exit_code: 0,
                 files: BTreeMap::new(),
+                temp_roots: vec![],
             })
         }
     }
@@ -280,6 +282,35 @@ fn candidate_runs_in_unique_temp_dirs_and_collects_outputs() {
     assert_ne!(first.stdout, second.stdout, "temp dirs must be unique");
     assert_eq!(first.files, second.files);
     assert!(String::from_utf8(first.stdout).unwrap().contains("out"));
+}
+
+#[test]
+fn candidate_reports_temp_roots_and_stderr_paths_mask_as_work() {
+    let dir = tempfile::tempdir().unwrap();
+    let script = write_script(
+        dir.path(),
+        "err.sh",
+        "#!/bin/sh\nparent=$(dirname \"$(pwd)\")\nprintf 'magick: unable to open image ' >&2\nprintf '`%s/in/image.png' \"$parent\" >&2\nprintf \"'\" >&2\nprintf ': No such file or directory\\n' >&2\nexit 1\n",
+    );
+    let engine = CandidateEngine { binary: script };
+    let output = engine.run(&script_case(), &Limits::default()).unwrap();
+    assert_eq!(output.exit_code, 1);
+    assert!(!output.temp_roots.is_empty());
+    let root = output.temp_roots[0].to_string_lossy().to_string();
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        stderr.contains(&root),
+        "stderr {stderr:?} should contain {root:?}"
+    );
+    let expected = RecordedOutput {
+        stdout: vec![],
+        stderr: b"magick: unable to open image `/work/in/image.png': No such file or directory\n"
+            .to_vec(),
+        exit_code: 1,
+        files: vec![],
+    };
+    let diffs = magick_harness::compare::compare_process(&expected, &output);
+    assert!(diffs.is_empty(), "{diffs:?}");
 }
 
 #[test]
@@ -532,6 +563,7 @@ fn record_provenance_includes_reference_digest_when_engine_provides_one() {
                 stderr: vec![],
                 exit_code: 0,
                 files: BTreeMap::new(),
+                temp_roots: vec![],
             })
         }
         fn reference_digest(&self, _config: Config) -> Option<String> {

@@ -55,6 +55,10 @@ pub struct EngineOutput {
     pub stderr: Vec<u8>,
     pub exit_code: i32,
     pub files: BTreeMap<String, Vec<u8>>,
+    /// Host-specific temporary directory roots used by this engine run. Stream
+    /// comparison masks these prefixes to `<work>` so a candidate reporting its
+    /// own run directory compares equal to the reference's `/work` path.
+    pub temp_roots: Vec<PathBuf>,
 }
 
 /// An execution backend for differential cases.
@@ -260,6 +264,16 @@ where
     })
 }
 
+fn kill_process_group(pid: u32) {
+    // The candidate runs in its own process group so orphaned children
+    // (e.g. a shell that spawned `sleep`) do not keep pipes or the run alive.
+    let _ = Command::new("kill")
+        .args(["-KILL", "--", &format!("-{pid}")])
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status();
+}
+
 fn terminate(child: &mut Child, container_name: Option<&str>) {
     let pid = child.id();
     if let Some(name) = container_name {
@@ -269,13 +283,7 @@ fn terminate(child: &mut Child, container_name: Option<&str>) {
             .stderr(Stdio::null())
             .status();
     } else {
-        // The candidate runs in its own process group so orphaned children
-        // (e.g. a shell that spawned `sleep`) do not keep pipes or the run alive.
-        let _ = Command::new("kill")
-            .args(["-KILL", "--", &format!("-{pid}")])
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .status();
+        kill_process_group(pid);
     }
     let _ = child.kill();
     let _ = child.wait();
@@ -309,6 +317,28 @@ struct ExecOutcome {
     exit_code: i32,
 }
 
+/// Join both reader threads only while `deadline` has not passed. Returns `None`
+/// when a stream pipe is still held open at the deadline (e.g. by a detached
+/// descendant), leaving the reader threads detached instead of blocking.
+fn join_streams_before(
+    out_handle: thread::JoinHandle<Vec<u8>>,
+    err_handle: thread::JoinHandle<Vec<u8>>,
+    deadline: Instant,
+) -> Option<(Vec<u8>, Vec<u8>)> {
+    loop {
+        if out_handle.is_finished() && err_handle.is_finished() {
+            return Some((
+                out_handle.join().unwrap_or_default(),
+                err_handle.join().unwrap_or_default(),
+            ));
+        }
+        if Instant::now() >= deadline {
+            return None;
+        }
+        thread::sleep(Duration::from_millis(5));
+    }
+}
+
 fn run_process(
     cmd: &mut Command,
     limits: &Limits,
@@ -332,8 +362,11 @@ fn run_process(
     loop {
         if exceeded.load(Ordering::SeqCst) {
             terminate(&mut child, container_name);
-            let _ = out_handle.join();
-            let _ = err_handle.join();
+            let _ = join_streams_before(
+                out_handle,
+                err_handle,
+                Instant::now() + Duration::from_millis(500),
+            );
             return Err(limit_error(
                 LimitKind::OutputSize,
                 format!(
@@ -346,8 +379,23 @@ fn run_process(
             .try_wait()
             .with_context(|| format!("waiting for {label}"))?
         {
-            let stdout = out_handle.join().unwrap_or_default();
-            let stderr = err_handle.join().unwrap_or_default();
+            // The direct process is reaped, but a descendant it spawned may
+            // still hold the stdout/stderr pipes open (`sleep 5 & exit 1`).
+            // Kill the residual process group before joining the readers so
+            // the harness never blocks on orphaned children.
+            if container_name.is_none() {
+                kill_process_group(child.id());
+            }
+            let Some((stdout, stderr)) = join_streams_before(out_handle, err_handle, deadline)
+            else {
+                return Err(limit_error(
+                    LimitKind::Timeout,
+                    format!(
+                        "{label} exited but its stdout/stderr pipes stayed open until timeout of {}s",
+                        limits.timeout.as_secs_f64()
+                    ),
+                ));
+            };
             if stdout.len() > limits.max_file_bytes || stderr.len() > limits.max_file_bytes {
                 return Err(limit_error(
                     LimitKind::OutputSize,
@@ -367,8 +415,11 @@ fn run_process(
             if let Some(used) = read_vmhwm_bytes(child.id()) {
                 if used > limits.memory_bytes {
                     terminate(&mut child, container_name);
-                    let _ = out_handle.join();
-                    let _ = err_handle.join();
+                    let _ = join_streams_before(
+                        out_handle,
+                        err_handle,
+                        Instant::now() + Duration::from_millis(500),
+                    );
                     return Err(limit_error(
                         LimitKind::Memory,
                         format!(
@@ -381,8 +432,11 @@ fn run_process(
         }
         if Instant::now() >= deadline {
             terminate(&mut child, container_name);
-            let _ = out_handle.join();
-            let _ = err_handle.join();
+            let _ = join_streams_before(
+                out_handle,
+                err_handle,
+                Instant::now() + Duration::from_millis(500),
+            );
             return Err(limit_error(
                 LimitKind::Timeout,
                 format!(
@@ -432,20 +486,16 @@ fn collect_rel_files(root: &Path, dir: &Path, out: &mut Vec<String>) -> Result<(
     Ok(())
 }
 
-fn collect_outputs(
-    out_dir: &Path,
-    patterns: &[String],
-    limits: &Limits,
-) -> Result<BTreeMap<String, Vec<u8>>> {
+/// Collect every regular file produced in `out_dir`, regardless of the case's
+/// declared `outputs` globs: an unexpected extra file must reach comparison so
+/// `compare_file_sets` reports it as a divergence.
+fn collect_outputs(out_dir: &Path, limits: &Limits) -> Result<BTreeMap<String, Vec<u8>>> {
     let mut relative_files = Vec::new();
     collect_rel_files(out_dir, out_dir, &mut relative_files)?;
     relative_files.sort();
     let mut files = BTreeMap::new();
     let mut total = 0usize;
     for name in relative_files {
-        if !patterns.iter().any(|pattern| glob_match(pattern, &name)) {
-            continue;
-        }
         let bytes = read_capped_file(&out_dir.join(&name), limits.max_file_bytes)?;
         total = total
             .checked_add(bytes.len())
@@ -462,6 +512,18 @@ fn collect_outputs(
         files.insert(name, bytes);
     }
     Ok(files)
+}
+
+/// Host temp directory roots of a run, including the canonical path when it
+/// differs (e.g. symlinked `TMPDIR`), for path masking during comparison.
+fn run_temp_roots(tmp: &Path) -> Vec<PathBuf> {
+    let mut roots = vec![tmp.to_path_buf()];
+    if let Ok(canonical) = tmp.canonicalize() {
+        if canonical != tmp {
+            roots.push(canonical);
+        }
+    }
+    roots
 }
 
 static CONTAINER_COUNTER: AtomicU64 = AtomicU64::new(0);
@@ -537,12 +599,13 @@ impl Engine for RefContainerEngine {
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
         let outcome = run_process(&mut cmd, limits, Some(&name), false, "reference container")?;
-        let files = collect_outputs(&out_dir, &case.outputs, limits)?;
+        let files = collect_outputs(&out_dir, limits)?;
         Ok(EngineOutput {
             stdout: outcome.stdout,
             stderr: outcome.stderr,
             exit_code: outcome.exit_code,
             files,
+            temp_roots: run_temp_roots(tmp.path()),
         })
     }
 }
@@ -580,12 +643,13 @@ impl Engine for CandidateEngine {
             .stderr(Stdio::piped());
         let label = format!("candidate {}", self.binary.display());
         let outcome = run_process(&mut cmd, limits, None, true, &label)?;
-        let files = collect_outputs(&out_dir, &case.outputs, limits)?;
+        let files = collect_outputs(&out_dir, limits)?;
         Ok(EngineOutput {
             stdout: outcome.stdout,
             stderr: outcome.stderr,
             exit_code: outcome.exit_code,
             files,
+            temp_roots: run_temp_roots(tmp.path()),
         })
     }
 }

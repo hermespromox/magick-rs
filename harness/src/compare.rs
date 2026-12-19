@@ -4,7 +4,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -38,11 +38,12 @@ fn sha256_hex(bytes: &[u8]) -> String {
 /// stderr share this exact normalisation).
 ///
 /// Only these transformations are allowed:
-/// 1. absolute paths rooted at `/work/` or `/tmp/<dir>/` (with `<dir>` made of
-///    `[A-Za-z0-9._-]`) become `<work>/<basename>`, and only when the token is
-///    at the start of a line or preceded by an allowed separator (whitespace,
-///    `'`, `"`, `:`, `(`, `=`, `,`, `;`) — so `https://host/work/x` and
-///    `foo/tmp/abc/x` are never rewritten;
+/// 1. absolute paths rooted at `/work/`, `/tmp/<dir>/` (with `<dir>` made of
+///    `[A-Za-z0-9._-]`), or the candidate run's actual temporary directory
+///    roots become `<work>/<basename>`, and only when the token is at the
+///    start of a line or preceded by an allowed separator (whitespace, `` ` ``,
+///    `'`, `"`, `(`, `)`, `[`, `]`, `,`, `;`, `:`, `=`, `<`, `>`) — so
+///    `https://host/work/x` and `foo/tmp/abc/x` are never rewritten;
 /// 2. whole build-identity lines become stable markers: a line
 ///    `Version: ImageMagick .*` → `<version-line>`, `Copyright: .*` →
 ///    `<copyright-line>`, `License: https://imagemagick.org*` →
@@ -92,7 +93,69 @@ fn is_tmp_dir_byte(byte: u8) -> bool {
 }
 
 fn is_path_separator(byte: u8) -> bool {
-    byte.is_ascii_whitespace() || matches!(byte, b'\'' | b'"' | b':' | b'(' | b'=' | b',' | b';')
+    byte.is_ascii_whitespace()
+        || matches!(
+            byte,
+            b'`' | b'\''
+                | b'"'
+                | b'('
+                | b')'
+                | b'['
+                | b']'
+                | b','
+                | b';'
+                | b':'
+                | b'='
+                | b'<'
+                | b'>'
+        )
+}
+
+fn is_path_terminator(byte: u8) -> bool {
+    is_path_separator(byte)
+}
+
+fn mask_candidate_roots(bytes: &[u8], roots: &[PathBuf]) -> Vec<u8> {
+    let mut prefixes: Vec<Vec<u8>> = roots
+        .iter()
+        .map(|root| root.to_string_lossy().into_owned().into_bytes())
+        .filter(|prefix| !prefix.is_empty())
+        .collect();
+    // Replace longer roots first so a root that is a prefix of another is not
+    // partially rewritten.
+    prefixes.sort_by_key(|prefix| std::cmp::Reverse(prefix.len()));
+    prefixes.dedup();
+    let mut current = bytes.to_vec();
+    for prefix in prefixes {
+        current = replace_all_bytes(&current, &prefix, b"/work");
+    }
+    current
+}
+
+fn replace_all_bytes(haystack: &[u8], needle: &[u8], replacement: &[u8]) -> Vec<u8> {
+    if needle.is_empty() {
+        return haystack.to_vec();
+    }
+    let mut out = Vec::with_capacity(haystack.len());
+    let mut i = 0;
+    while i < haystack.len() {
+        if haystack[i..].starts_with(needle) {
+            out.extend_from_slice(replacement);
+            i += needle.len();
+        } else {
+            out.push(haystack[i]);
+            i += 1;
+        }
+    }
+    out
+}
+
+fn mask_process_stream_with_roots(bytes: &[u8], roots: &[PathBuf]) -> Vec<u8> {
+    if roots.is_empty() {
+        mask_process_stream(bytes)
+    } else {
+        mask_process_stream(&mask_candidate_roots(bytes, roots))
+    }
 }
 
 /// If a `/work/...` or `/tmp/<dir>/...` token starts at `i` at a token
@@ -125,10 +188,7 @@ fn mask_paths_bytes(line: &[u8]) -> Vec<u8> {
     while i < line.len() {
         if let Some(start) = work_path_capture_start(line, i) {
             let mut end = start;
-            while end < line.len()
-                && !line[end].is_ascii_whitespace()
-                && !matches!(line[end], b':' | b'\'' | b'"')
-            {
+            while end < line.len() && !is_path_terminator(line[end]) {
                 end += 1;
             }
             let basename_start = line[start..end]
@@ -180,7 +240,7 @@ fn mask_timings_bytes(line: &[u8]) -> Vec<u8> {
 pub fn compare_process(expected: &RecordedOutput, actual: &EngineOutput) -> Vec<String> {
     let mut diffs = Vec::new();
     let masked_stdout_expected = mask_process_stream(&expected.stdout);
-    let masked_stdout_actual = mask_process_stream(&actual.stdout);
+    let masked_stdout_actual = mask_process_stream_with_roots(&actual.stdout, &actual.temp_roots);
     if masked_stdout_expected != masked_stdout_actual {
         diffs.push(format!(
             "stdout differs after masking: expected {} bytes, actual {} bytes",
@@ -195,7 +255,7 @@ pub fn compare_process(expected: &RecordedOutput, actual: &EngineOutput) -> Vec<
         ));
     }
     let masked_expected = mask_process_stream(&expected.stderr);
-    let masked_actual = mask_process_stream(&actual.stderr);
+    let masked_actual = mask_process_stream_with_roots(&actual.stderr, &actual.temp_roots);
     if masked_expected != masked_actual {
         diffs.push(format!(
             "stderr differs after masking: expected {:?}, actual {:?}",

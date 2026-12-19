@@ -21,7 +21,7 @@ Each suite lives in `suites/<name>/` and contains:
       "suite": "png-basic",
       "config": "q16",
       "inputs": ["png-rgba@q16"],
-      "operations": ["-resize", "50%", "out.png"],
+      "operations": ["-resize", "50%"],
       "outputs": ["out.png"],
       "expected_exit": 0,
       "feature": "PNG*",

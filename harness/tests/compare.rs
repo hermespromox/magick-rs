@@ -30,6 +30,7 @@ fn process_compare_masks_only_whitelisted_noise() {
         stderr: vec![],
         exit_code: 0,
         files: BTreeMap::new(),
+        temp_roots: vec![],
     };
     assert!(compare_process(&exp, &act).is_empty());
     let mut bad = act.clone();
@@ -64,6 +65,7 @@ fn process_compare_masks_version_line_only() {
         stderr: b"Version: ImageMagick 7.2.0-1 Q8 arm64 2026-02-02".to_vec(),
         exit_code: 0,
         files: BTreeMap::new(),
+        temp_roots: vec![],
     };
     assert!(compare_process(&exp, &act).is_empty());
     let mut other = act;
@@ -83,6 +85,7 @@ fn stdout_uses_same_whitelisted_masking_as_stderr() {
         exit_code: 0,
         files: BTreeMap::new(),
         stderr: vec![],
+        temp_roots: vec![],
     };
 
     let expected_help =
@@ -397,6 +400,7 @@ fn empty_engine_output() -> EngineOutput {
         stderr: vec![],
         exit_code: 0,
         files: BTreeMap::new(),
+        temp_roots: vec![],
     }
 }
 
@@ -665,6 +669,7 @@ fn stderr_non_utf8_bytes_never_collapse() {
         stderr: vec![0xFE],
         exit_code: 0,
         files: BTreeMap::new(),
+        temp_roots: vec![],
     };
     assert!(!compare_process(&exp, &act).is_empty());
     let same = EngineOutput {
@@ -672,6 +677,7 @@ fn stderr_non_utf8_bytes_never_collapse() {
         stderr: vec![0xFF],
         exit_code: 0,
         files: BTreeMap::new(),
+        temp_roots: vec![],
     };
     assert!(compare_process(&exp, &same).is_empty());
     // Invalid bytes around masked noise still compare byte-exactly.
@@ -710,6 +716,7 @@ fn path_masking_requires_token_boundary() {
         stderr: stderr.to_vec(),
         exit_code: 0,
         files: BTreeMap::new(),
+        temp_roots: vec![],
     };
     // Positive: real run-dir paths at boundaries are masked.
     for (expected, actual) in [
@@ -722,6 +729,9 @@ fn path_masking_requires_token_boundary() {
         ("path=/work/x.png", "path=/tmp/a/x.png"),
         ("'/work/x.png'", "'/tmp/a/x.png'"),
         ("\"/work/x.png\"", "\"/tmp/a/x.png\""),
+        ("`/work/x.png`", "`/tmp/a/x.png`"),
+        ("[/work/x.png]", "[/tmp/a/x.png]"),
+        ("x=/work/x.png,y", "x=/tmp/a/x.png,y"),
     ] {
         assert!(
             compare_process(
@@ -747,6 +757,55 @@ fn path_masking_requires_token_boundary() {
             "expected no masking for {expected:?}"
         );
     }
+}
+
+#[test]
+fn path_masking_handles_backtick_delimiters_and_candidate_temp_roots() {
+    let expected = RecordedOutput {
+        stdout: vec![],
+        stderr: b"magick: unable to open image `/work/in/image.png': No such file or directory"
+            .to_vec(),
+        exit_code: 1,
+        files: vec![],
+    };
+    let actual_with = |stderr: &[u8], roots: Vec<std::path::PathBuf>| EngineOutput {
+        stdout: vec![],
+        stderr: stderr.to_vec(),
+        exit_code: 1,
+        files: BTreeMap::new(),
+        temp_roots: roots,
+    };
+
+    // Backtick is a token separator and /tmp/<dir>/ is masked.
+    let tmp_actual = actual_with(
+        b"magick: unable to open image `/tmp/abc/in/image.png': No such file or directory",
+        vec![],
+    );
+    assert!(
+        compare_process(&expected, &tmp_actual).is_empty(),
+        "{:?}",
+        compare_process(&expected, &tmp_actual)
+    );
+
+    // Candidate TempDir outside /tmp is masked via its reported temp root.
+    let custom_actual = actual_with(
+        b"magick: unable to open image `/some/tmp/xyz/in/image.png': No such file or directory",
+        vec![std::path::PathBuf::from("/some/tmp/xyz")],
+    );
+    assert!(
+        compare_process(&expected, &custom_actual).is_empty(),
+        "{:?}",
+        compare_process(&expected, &custom_actual)
+    );
+
+    // Real error-content differences still diverge.
+    let wrong = actual_with(
+        b"magick: unable to open image `/some/tmp/xyz/in/image.png': Permission denied",
+        vec![std::path::PathBuf::from("/some/tmp/xyz")],
+    );
+    let diffs = compare_process(&expected, &wrong);
+    assert_eq!(diffs.len(), 1);
+    assert!(diffs[0].contains("stderr differs"), "{diffs:?}");
 }
 
 #[test]
