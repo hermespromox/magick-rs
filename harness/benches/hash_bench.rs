@@ -12,6 +12,11 @@ fn write_64k_fixture() -> tempfile::NamedTempFile {
     file.write_all(&bytes)
         .expect("write hash benchmark fixture");
     file.flush().expect("flush hash benchmark fixture");
+    assert!(
+        file.path().is_file(),
+        "hash benchmark fixture path should exist: {}",
+        file.path().display()
+    );
     file
 }
 

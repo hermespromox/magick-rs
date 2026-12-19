@@ -20,6 +20,10 @@ fuzz_target!(|data: &[u8]| {
             allow_out_of_range: true,
         },
         ComparisonMode::PixelsTol {
+            max_abs_diff: f64::INFINITY,
+            allow_out_of_range: true,
+        },
+        ComparisonMode::PixelsTol {
             max_abs_diff: f64::NAN,
             allow_out_of_range: false,
         },

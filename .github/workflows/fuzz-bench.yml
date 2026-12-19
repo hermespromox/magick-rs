@@ -31,29 +31,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install nightly toolchain
+      - name: Install pinned nightly toolchain
+        # Pinned nightly date used to build and run the fuzz targets.
         run: |
-          rustup toolchain install nightly --profile minimal
+          rustup toolchain install nightly-2026-12-18 --profile minimal
           rustup show
+          rustc +nightly-2026-12-18 --version
+
+      - name: Install pinned stable toolchain for cargo-fuzz
+        # cargo-fuzz 0.13.1 pulls rustix 0.36.5, which fails to compile under
+        # recent nightly toolchains (`rustc_layout_scalar_valid_range_end`
+        # removed). Install cargo-fuzz with the pinned stable toolchain and run
+        # the targets with the pinned nightly below.
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup show
+          cargo +1.100.1 --version
 
       - name: Install cargo-fuzz 0.13.1
-        run: cargo +nightly install cargo-fuzz --version =0.13.1
+        run: cargo +1.100.1 install cargo-fuzz --version =0.13.1
 
       - name: Smoke-fuzz inventory_ast (60s, 5s input timeout)
         working-directory: fuzz
-        run: cargo +nightly fuzz run inventory_ast -- -max_total_time=60 -timeout=5
+        run: cargo +nightly-2026-12-18 fuzz run inventory_ast -- -max_total_time=60 -timeout=5
 
       - name: Smoke-fuzz ppm_decode (60s, 5s input timeout)
         working-directory: fuzz
-        run: cargo +nightly fuzz run ppm_decode -- -max_total_time=60 -timeout=5
+        run: cargo +nightly-2026-12-18 fuzz run ppm_decode -- -max_total_time=60 -timeout=5
 
       - name: Smoke-fuzz suite_json (60s, 5s input timeout)
         working-directory: fuzz
-        run: cargo +nightly fuzz run suite_json -- -max_total_time=60 -timeout=5
+        run: cargo +nightly-2026-12-18 fuzz run suite_json -- -max_total_time=60 -timeout=5
 
       - name: Smoke-fuzz compare_rasters (60s, 5s input timeout)
         working-directory: fuzz
-        run: cargo +nightly fuzz run compare_rasters -- -max_total_time=60 -timeout=5
+        run: cargo +nightly-2026-12-18 fuzz run compare_rasters -- -max_total_time=60 -timeout=5
 
   bench:
     runs-on: ubuntu-latest

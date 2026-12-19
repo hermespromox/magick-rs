@@ -55,15 +55,21 @@ Location: `fuzz/` (separate Cargo workspace, excluded from the root workspace).
 | `inventory_ast` | `inventory::parse_clang_ast` (+ `merge_layout`) | arbitrary bytes decoded lossily to `&str` |
 | `ppm_decode` | `raster::decode_to_raster` | selector byte picks one of the supported hints (plus unsupported/empty); half the inputs are also prefixed with `P7\n` to drive the local PAM parser |
 | `suite_json` | `suite::load_suite` (which runs `validate_suite`) | arbitrary bytes written to a unique temp file |
-| `compare_rasters` | `compare::compare_rasters` | two `Raster`s from `Raster::from_fuzz_bytes` over split input, exercising every `ComparisonMode` including valid, NaN and negative tolerances |
+| `compare_rasters` | `compare::compare_rasters` | two `Raster`s from `Raster::from_fuzz_bytes` over split input, exercising every `ComparisonMode` including valid, NaN, +/-Inf and negative tolerances |
 
 Setup and smoke run:
 
 ```sh
-rustup toolchain install nightly --profile minimal
-cargo +nightly install cargo-fuzz --version =0.13.1
+# Fuzz targets require nightly; CI pins the nightly by date.
+rustup toolchain install nightly-2026-12-18 --profile minimal
+# cargo-fuzz 0.13.1 pulls rustix 0.36.5, which fails to compile under recent
+# nightly toolchains (removed `rustc_layout_scalar_valid_range_end` attribute).
+# Install cargo-fuzz with the pinned stable toolchain, then run targets with
+# the pinned nightly.
+rustup toolchain install 1.100.1 --profile minimal
+cargo +1.100.1 install cargo-fuzz --version =0.13.1
 cd fuzz
-cargo +nightly fuzz run ppm_decode -- -max_total_time=20 -timeout=5
+cargo +nightly-2026-12-18 fuzz run ppm_decode -- -max_total_time=20 -timeout=5
 ```
 
 CI runs each target for 60 s with a 5 s per-input timeout. Generated corpora
