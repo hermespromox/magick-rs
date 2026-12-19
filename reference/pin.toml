@@ -16,14 +16,14 @@ default = "q16"
 [configurations.q8]
 quantum_depth = 8
 hdri = false
-oci_image = "magick-rs-ref:7.1.2-38-q8"   # digest resolved in docker/pin/digests.txt
+oci_image = "ghcr.io/hermespromox/magick-rs-ref@sha256:8d43e1eac9a92f2d868dcfb34168cb0bba32a2cfc101fc6f742b7b33f8946590"
 
 [configurations.q16]
 quantum_depth = 16
 hdri = false
-oci_image = "magick-rs-ref:7.1.2-38-q16"
+oci_image = "ghcr.io/hermespromox/magick-rs-ref@sha256:2f6dbd1446c3f0dc6f9df945cc94620a072521ef3621516e2ef013ec2f990102"
 
 [configurations.q16-hdri]
 quantum_depth = 16
 hdri = true
-oci_image = "magick-rs-ref:7.1.2-38-q16-hdri"
+oci_image = "ghcr.io/hermespromox/magick-rs-ref@sha256:300e9d9a95883d90ceb7456b9a0b419739bdfbd401cfc06fa42cb466751c50f1"

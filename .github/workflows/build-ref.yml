@@ -33,8 +33,11 @@ jobs:
           set -euo pipefail
           c="${{ matrix.config }}"
           image="ghcr.io/hermespromox/magick-rs-ref:7.1.2-38-${c}"
-          docker build --build-arg "CONFIG=${c}" -f docker/ref/Dockerfile -t "$image" docker/ref
-          docker push "$image"
+          docker buildx build --push --provenance=false --sbom=false \
+            --build-arg "CONFIG=${c}" \
+            -f docker/ref/Dockerfile \
+            -t "$image" \
+            docker/ref
           digest="$(docker buildx imagetools inspect "$image" --format '{{json .Manifest.Digest}}' | tr -d '"')"
           echo "digest=${digest}" >> "$GITHUB_OUTPUT"
           mkdir -p dist

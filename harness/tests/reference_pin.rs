@@ -53,16 +53,14 @@ fn pin_toml_matches_reference_spec() {
     }
 }
 
-#[test]
-fn digests_txt_pins_one_digest_per_config() {
+fn digests_entries() -> Vec<(String, String)> {
     let raw = read("docker/pin/digests.txt");
     assert!(
         !raw.contains("BUILD-PENDING"),
         "docker/pin/digests.txt still contains BUILD-PENDING"
     );
 
-    let entries: Vec<(String, String)> = raw
-        .lines()
+    raw.lines()
         .map(str::trim)
         .filter(|line| !line.is_empty() && !line.starts_with('#'))
         .map(|line| {
@@ -78,7 +76,56 @@ fn digests_txt_pins_one_digest_per_config() {
             );
             (label, reference)
         })
-        .collect();
+        .collect()
+}
+
+fn pinned_reference_for(config: &str) -> String {
+    let label = format!("{VERSION}-{config}");
+    let entries = digests_entries();
+    let matches: Vec<&(String, String)> = entries.iter().filter(|(l, _)| l == &label).collect();
+    assert_eq!(
+        matches.len(),
+        1,
+        "docker/pin/digests.txt must contain exactly one `{label}` line"
+    );
+    let reference = matches[0].1.clone();
+    assert!(
+        is_digest_reference(&reference),
+        "invalid digest reference for {label}: {reference}"
+    );
+    reference
+}
+
+fn pin_oci_images(pin: &str) -> Vec<(String, String)> {
+    let mut images = Vec::new();
+    let mut current_config: Option<String> = None;
+    for raw in pin.lines() {
+        let line = raw.trim();
+        if line.starts_with('[') && line.ends_with(']') {
+            current_config = line[1..line.len() - 1]
+                .strip_prefix("configurations.")
+                .map(str::to_string);
+        } else if let Some(config) = &current_config {
+            if let Some(rest) = line.strip_prefix("oci_image") {
+                let rest = rest
+                    .trim_start()
+                    .strip_prefix('=')
+                    .unwrap_or_else(|| panic!("malformed oci_image line: {line}"))
+                    .trim();
+                let value = rest
+                    .strip_prefix('"')
+                    .and_then(|inner| inner.strip_suffix('"'))
+                    .unwrap_or_else(|| panic!("unquoted oci_image value: {line}"));
+                images.push((config.clone(), value.to_string()));
+            }
+        }
+    }
+    images
+}
+
+#[test]
+fn digests_txt_pins_one_digest_per_config() {
+    let entries = digests_entries();
 
     assert_eq!(
         entries.len(),
@@ -107,6 +154,70 @@ fn digests_txt_pins_one_digest_per_config() {
                 .iter()
                 .any(|config| label == &format!("{VERSION}-{config}")),
             "unexpected digests.txt label: {label}"
+        );
+    }
+}
+
+#[test]
+fn pin_toml_oci_images_match_pinned_digests_and_provenance() {
+    let pin = read("reference/pin.toml");
+    let images = pin_oci_images(&pin);
+    assert_eq!(
+        images.len(),
+        CONFIGS.len(),
+        "reference/pin.toml must declare exactly one oci_image per config, got {images:?}"
+    );
+
+    for config in CONFIGS {
+        let matches: Vec<&(String, String)> = images.iter().filter(|(c, _)| c == config).collect();
+        assert_eq!(
+            matches.len(),
+            1,
+            "reference/pin.toml must contain exactly one oci_image for {config}"
+        );
+        let image = &matches[0].1;
+        assert!(
+            is_digest_reference(image),
+            "oci_image for {config} must be an @sha256 digest reference, got: {image}"
+        );
+        let pinned = pinned_reference_for(config);
+        assert_eq!(
+            image, &pinned,
+            "oci_image for {config} must match docker/pin/digests.txt"
+        );
+
+        let provenance = read(&format!("reference/version-{config}.provenance"));
+        let fields: Vec<(&str, &str)> = provenance
+            .lines()
+            .map(str::trim)
+            .filter(|line| !line.is_empty() && !line.starts_with('#'))
+            .map(|line| {
+                line.split_once('=')
+                    .unwrap_or_else(|| panic!("malformed provenance line: {line}"))
+            })
+            .collect();
+        let field = |key: &str| -> &str {
+            fields
+                .iter()
+                .find(|(k, _)| *k == key)
+                .unwrap_or_else(|| {
+                    panic!("missing `{key}` in reference/version-{config}.provenance")
+                })
+                .1
+        };
+        assert_eq!(field("version"), VERSION);
+        assert_eq!(field("commit"), COMMIT_SHA);
+        assert_eq!(field("config"), config);
+        assert_eq!(field("image"), image.as_str());
+        assert_eq!(
+            field("command"),
+            format!("docker run --rm {image} -version").as_str()
+        );
+
+        let version_output = read(&format!("reference/version-{config}.txt"));
+        assert!(
+            version_output.contains(&format!("Version: ImageMagick {VERSION} ")),
+            "reference/version-{config}.txt must record the pinned ImageMagick version"
         );
     }
 }

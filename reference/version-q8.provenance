@@ -1,0 +1,5 @@
+version=7.1.2-38
+commit=66f4398441a0cdc08324962a98b0c472f7df0cee
+config=q8
+image=ghcr.io/hermespromox/magick-rs-ref@sha256:8d43e1eac9a92f2d868dcfb34168cb0bba32a2cfc101fc6f742b7b33f8946590
+command=docker run --rm ghcr.io/hermespromox/magick-rs-ref@sha256:8d43e1eac9a92f2d868dcfb34168cb0bba32a2cfc101fc6f742b7b33f8946590 -version
