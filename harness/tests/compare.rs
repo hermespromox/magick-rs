@@ -434,7 +434,7 @@ fn evaluate_missing_and_extra_files_diverge() {
     };
     assert!(matches!(
         evaluate(&recording, dir.path(), &extra),
-        Verdict::Divergence(detail) if detail.contains("unexpected extra output file: extra.png")
+        Verdict::Divergence(detail) if detail.contains("unexpected output file: extra.png")
     ));
 }
 

@@ -368,6 +368,19 @@ fn exit_code_classification_covers_zero_one_two() {
         )),
         2
     );
+    assert_eq!(
+        exit_code_for(&report(
+            vec![
+                case(Verdict::Pass),
+                case(Verdict::Unsupported("not recorded".into()))
+            ],
+            1,
+            0,
+            1,
+            0
+        )),
+        2
+    );
     assert_eq!(exit_code_for(&report(vec![], 0, 0, 0, 0)), 0);
 }
 
@@ -469,4 +482,180 @@ fn cli_compare_exit_codes_report_and_not_recorded() {
         String::from_utf8_lossy(&output.stderr)
     );
     assert!(String::from_utf8_lossy(&output.stdout).contains("not recorded"));
+}
+
+fn record_case_files(dir: &Path, case: &Case, outputs: &[(&str, &[u8])]) {
+    let engine = ScriptedEngine {
+        files: outputs
+            .iter()
+            .map(|(name, bytes)| (name.to_string(), bytes.to_vec()))
+            .collect(),
+    };
+    record_case(
+        &engine,
+        case,
+        &Limits::default(),
+        dir,
+        &dir.join("suite").join("recorded").join(&case.id),
+    )
+    .unwrap();
+}
+
+fn write_initial_coverage(path: &Path, feature: &str, variant: &str) {
+    use magick_harness::coverage::{
+        write_coverage, ConfigCoverage, CoverageEntry, CoverageFile, FeatureKind, Status,
+        ALL_CONFIGS,
+    };
+    use magick_harness::inventory::Provenance;
+    let file = CoverageFile {
+        provenance: Provenance {
+            reference_version: REFERENCE_VERSION.to_string(),
+            commit_sha: COMMIT_SHA.to_string(),
+            configs: ALL_CONFIGS
+                .iter()
+                .map(|config| config.as_str().to_string())
+                .collect(),
+            command: "harness-selftest".to_string(),
+        },
+        entries: vec![CoverageEntry {
+            feature: feature.to_string(),
+            kind: FeatureKind::Format,
+            variants: vec![variant.to_string()],
+            status: Status::NotImplemented,
+            configs: ALL_CONFIGS
+                .iter()
+                .map(|&config| (config, ConfigCoverage::default()))
+                .collect(),
+        }],
+    };
+    write_coverage(path, &file).unwrap();
+}
+
+fn run_compare_update(
+    suite: &Path,
+    candidate: &Path,
+    coverage: &Path,
+    report: &Path,
+) -> std::process::Output {
+    Command::new(env!("CARGO_BIN_EXE_mrs-harness"))
+        .args([
+            "compare",
+            "--suite",
+            suite.to_str().unwrap(),
+            "--config",
+            "q16",
+            "--candidate",
+            candidate.to_str().unwrap(),
+            "--report",
+            report.to_str().unwrap(),
+            "--update-coverage",
+            "--coverage",
+            coverage.to_str().unwrap(),
+        ])
+        .output()
+        .unwrap()
+}
+
+#[test]
+fn cli_compare_update_coverage_requires_verified_recordings() {
+    use magick_harness::coverage::{read_coverage, Status};
+
+    let bin_ok_body = "#!/bin/sh\nprintf 'P2\\n1 1\\n255\\n7\\n' > out.ppm\nexit 0\n";
+
+    // (a) Healthy suite: sha256 verified -> fixture id recorded, Partial.
+    let d = tempfile::tempdir().unwrap();
+    let healthy_suite = make_suite(d.path(), &[("out.ppm", PPM_OK)]);
+    let ok = write_script(d.path(), "ok.sh", bin_ok_body);
+    let coverage = d.path().join("coverage.json");
+    let report = d.path().join("report.json");
+    write_initial_coverage(&coverage, "PNM*", "decode");
+    let output = run_compare_update(&healthy_suite, &ok, &coverage, &report);
+    assert_eq!(
+        output.status.code(),
+        Some(0),
+        "stdout: {} stderr: {}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let file = read_coverage(&coverage).unwrap();
+    assert_eq!(file.entries[0].status, Status::Partial);
+    assert_eq!(
+        file.entries[0]
+            .configs
+            .get(&Config::Q16)
+            .unwrap()
+            .fixture_ids,
+        vec!["case@q16".to_string()]
+    );
+
+    // (b) Healthy case + tampered fixture: recordings_sha_ok must be false, so
+    // the healthy Pass is not recorded and nothing is promoted.
+    let d2 = tempfile::tempdir().unwrap();
+    let suite_dir = d2.path().join("suite");
+    let healthy = make_case("selftest", "healthy@q16", Some("PNM*"), Some("decode"));
+    let tampered = make_case("selftest", "tampered@q16", Some("PNM*"), Some("decode"));
+    let suite = Suite {
+        name: "selftest".to_string(),
+        feature: None,
+        variant: None,
+        cases: vec![healthy.clone(), tampered.clone()],
+    };
+    write_suite_json(&suite_dir, &suite);
+    record_case_files(d2.path(), &healthy, &[("out.ppm", PPM_OK)]);
+    record_case_files(d2.path(), &tampered, &[("out.ppm", PPM_OK)]);
+    fs::write(
+        suite_dir
+            .join("recorded")
+            .join("tampered@q16")
+            .join("out.ppm"),
+        b"P2\n1 1\n255\n8\n",
+    )
+    .unwrap();
+    let ok2 = write_script(d2.path(), "ok.sh", bin_ok_body);
+    let coverage2 = d2.path().join("coverage.json");
+    let report2 = d2.path().join("report.json");
+    write_initial_coverage(&coverage2, "PNM*", "decode");
+    let output = run_compare_update(&suite_dir, &ok2, &coverage2, &report2);
+    assert_eq!(output.status.code(), Some(1));
+    let json: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(&report2).unwrap()).unwrap();
+    assert_eq!(json["passed"], 1);
+    assert_eq!(json["errors"], 1);
+    let file = read_coverage(&coverage2).unwrap();
+    assert_eq!(file.entries[0].status, Status::NotImplemented);
+    assert!(file.entries[0]
+        .configs
+        .get(&Config::Q16)
+        .unwrap()
+        .fixture_ids
+        .is_empty());
+
+    // (c) Healthy case + missing recording: the unreadable recording must make
+    // recordings_sha_ok false instead of being skipped, so no promotion.
+    let d3 = tempfile::tempdir().unwrap();
+    let suite_dir3 = d3.path().join("suite");
+    let healthy3 = make_case("selftest", "healthy@q16", Some("PNM*"), Some("decode"));
+    let missing = make_case("selftest", "missing@q16", Some("PNM*"), Some("decode"));
+    let suite3 = Suite {
+        name: "selftest".to_string(),
+        feature: None,
+        variant: None,
+        cases: vec![healthy3.clone(), missing],
+    };
+    write_suite_json(&suite_dir3, &suite3);
+    record_case_files(d3.path(), &healthy3, &[("out.ppm", PPM_OK)]);
+    let ok3 = write_script(d3.path(), "ok.sh", bin_ok_body);
+    let coverage3 = d3.path().join("coverage.json");
+    let report3 = d3.path().join("report.json");
+    write_initial_coverage(&coverage3, "PNM*", "decode");
+    let output = run_compare_update(&suite_dir3, &ok3, &coverage3, &report3);
+    assert_eq!(output.status.code(), Some(2));
+    let file = read_coverage(&coverage3).unwrap();
+    assert_eq!(file.entries[0].status, Status::NotImplemented);
+    assert!(file.entries[0]
+        .configs
+        .get(&Config::Q16)
+        .unwrap()
+        .fixture_ids
+        .is_empty());
 }

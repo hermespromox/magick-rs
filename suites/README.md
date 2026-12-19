@@ -78,8 +78,10 @@ mrs-harness compare --suite <name-or-path> --candidate <binary> \
 - writes a `SuiteReport` JSON with `--report`:
   `{ "suite", "config", "cases": [{ "id", "verdict", "details" }], "passed",
   "divergences", "unsupported", "errors" }`;
-- exit codes: **0** all `Pass` (or no failure and some passes), **1** at least
-  one `Divergence` or `ErrorHarness`, **2** only `Unsupported` verdicts.
+- exit codes: **0** all `Pass`, **1** at least one `Divergence` or
+  `ErrorHarness`, **2** at least one `Unsupported` and no real failure
+  (including a mixed `Pass` + `Unsupported` run, so unverified cases never pass
+  CI silently).
 
 `--update-coverage` applies `record_fixture_ids` + `update_from_results` to
 `inventory/coverage.json`, validates (`validate_coverage`), and writes only when

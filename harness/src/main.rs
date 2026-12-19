@@ -171,7 +171,7 @@ fn recordings_sha_ok(suite_dir: &Path, report: &SuiteReport) -> bool {
         let dir = suite_dir.join("recorded").join(&case.id);
         let text = match fs::read_to_string(dir.join("recording.json")) {
             Ok(text) => text,
-            Err(_) => continue,
+            Err(_) => return false,
         };
         let recording: Recording = match serde_json::from_str(&text) {
             Ok(recording) => recording,

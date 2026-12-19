@@ -383,12 +383,13 @@ pub fn results_for_coverage(report: &SuiteReport, recordings_sha_ok: bool) -> Ve
 
 /// Exit-code classification for a suite run:
 /// - `1` when at least one `Divergence` or `ErrorHarness` occurred;
-/// - `2` when the run produced only `Unsupported` verdicts (no real failure);
-/// - `0` when every case passed (or there were no failures and no unsupported).
+/// - `2` when at least one case was `Unsupported` (even alongside passes) and
+///   there was no real failure, so unverified cases cannot pass CI silently;
+/// - `0` when every case passed (or there were no cases/unsupported).
 pub fn exit_code_for(report: &SuiteReport) -> i32 {
     if report.divergences > 0 || report.errors > 0 {
         1
-    } else if report.passed == 0 && report.unsupported > 0 {
+    } else if report.unsupported > 0 {
         2
     } else {
         0
