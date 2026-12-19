@@ -98,9 +98,17 @@ fn product_crates_licence_and_forbidden_dependencies() {
             manifest.contains("license.workspace = true"),
             "{name} must inherit workspace licence"
         );
+        // `harness = false` on a `[[bench]]` table is a Cargo attribute, not a
+        // dependency on the `harness` crate; ignore those lines when checking
+        // for forbidden references.
+        let dependency_text = manifest
+            .lines()
+            .filter(|line| !line.trim_start().starts_with("harness"))
+            .collect::<Vec<_>>()
+            .join("\n");
         for forbidden in ["image", "zune-jpeg", "zune-image", "zune-png", "harness"] {
             assert!(
-                !manifest.contains(forbidden),
+                !dependency_text.contains(forbidden),
                 "{name} must not depend on forbidden `{forbidden}`"
             );
         }
