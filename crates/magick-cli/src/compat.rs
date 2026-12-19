@@ -77,3 +77,41 @@ pub fn invalid_option_value(opt: &str, detail: &str) -> String {
 pub fn unable_write_image(out: &str) -> String {
     format!("{PREFIX}unable to write image '{out}' @ error/constitute.c/WriteImage/1355.")
 }
+
+/// Provisional: generic input I/O failure (other than `NotFound`).
+pub fn io_failure(path: &str, detail: &str) -> String {
+    format!("{PREFIX}unable to open image '{path}': {detail} @ error/blob.c/OpenBlob/3759.")
+}
+
+/// Provisional: decode failure without a recorded verbatim counterpart.
+pub fn decode_failure(path: &str, detail: &str) -> String {
+    format!("{PREFIX}unable to decode image '{path}': {detail}")
+}
+
+/// Provisional: operation (`-resize`, `-colorspace`, `-depth`, `-quality`)
+/// failed on the decoded image.
+pub fn operation_failure(detail: &str) -> String {
+    format!("{PREFIX}{detail}")
+}
+
+/// Provisional: encoder failure after the output extension was recognised.
+pub fn encode_failure(out: &str, detail: &str) -> String {
+    format!("{PREFIX}unable to encode image '{out}': {detail}")
+}
+
+/// Provisional: output write failure.
+pub fn write_failure(out: &str, detail: &str) -> String {
+    format!("{PREFIX}unable to write image '{out}': {detail}")
+}
+
+/// Provisional: multi-frame sequence passed to a single-output Phase 2 CLI.
+pub fn unsupported_sequence() -> String {
+    format!("{PREFIX}multi-frame images are not supported @ error/magick-cli.c/MagickImageCommand/1420.")
+}
+
+/// Provisional: unknown `%[...]` token in an `identify -format` string.
+pub fn unknown_format_specifier(spec: &str) -> String {
+    format!(
+        "{PREFIX}unknown image format specifier '%[{spec}]' @ error/magick-cli.c/MagickImageCommand/1420."
+    )
+}
