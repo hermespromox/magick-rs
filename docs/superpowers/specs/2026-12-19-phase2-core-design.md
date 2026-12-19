@@ -1009,7 +1009,9 @@ préfixe.
 - PPM : `P6\n{17} {13}\n255\n` + RGB 8 bits = 676 octets.
 - Les sorties PNM/PNG sont pixel-identiques entre configs, sauf
   `jpeg-420-resize64` (q8 vs q16 : 1 933 octets à ±1 ; q16 vs q16-hdri : 11
-  octets à ±1) → gate q16 uniquement pour `jpeg-basic`.
+  octets à ±1) → gate q16 uniquement pour `jpeg-basic` — et
+  `png-rgba-resize50@q8` (41 canaux à ±1 face à un candidat Q16 : voir §8.2 et
+  ruling A, seuls les 4 autres cas PNG q8 entrent dans le gate étendu).
 
 ### 8.2 Gate et tests négatifs
 
