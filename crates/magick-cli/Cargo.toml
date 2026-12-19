@@ -8,6 +8,3 @@ repository.workspace = true
 [[bin]]
 name = "magick"
 path = "src/main.rs"
-
-[lints]
-workspace = true

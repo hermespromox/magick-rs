@@ -8,6 +8,3 @@ repository.workspace = true
 [lib]
 name = "magick_core"
 path = "src/lib.rs"
-
-[lints]
-workspace = true

@@ -9,5 +9,6 @@ pub enum Verdict {
     Pass,
     Divergence(String),
     Unsupported(String),
+    #[serde(rename = "error-harness")]
     ErrorHarness(String),
 }

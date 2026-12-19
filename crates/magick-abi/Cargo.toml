@@ -9,6 +9,3 @@ repository.workspace = true
 name = "magick_abi"
 crate-type = ["cdylib"]
 path = "src/lib.rs"
-
-[lints]
-workspace = true

@@ -22,8 +22,7 @@ anyhow.workspace = true
 tempfile.workspace = true
 image.workspace = true
 
-[dev-dependencies]
-tempfile.workspace = true
-
-[lints]
-workspace = true
+# These dependencies are declared for tasks 5-7 of the Phase 1 plan and are not
+# all used yet; this allow is removed in task 6.
+[lints.cargo]
+unused_dependencies = "allow"
