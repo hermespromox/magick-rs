@@ -251,3 +251,58 @@ fn from_fuzz_bytes_selects_storage_without_panicking() {
     let _ = Raster::from_fuzz_bytes(&[1, 2, 3]);
     let _ = Raster::from_fuzz_bytes(&[2, 4, 1, 2]);
 }
+
+/// Regression for the CI `ppm_decode` fuzz timeout: this 24-byte input (1 selector byte + 23-byte PNM header)
+/// made the `image` crate allocate ~22M x 22 pixels and decode for >5 s
+/// (libFuzzer `-timeout=5` failure, artifact `timeout-5f9618f9...`). Decode
+/// limits must reject it immediately with an error.
+#[test]
+fn decode_rejects_oversized_pnm_header_found_by_fuzzer() {
+    let trigger: [u8; 24] = [
+        1, 80, 50, 50, 50, 50, 50, 50, 49, 50, 50, 13, 50, 50, 13, 50, 50, 13, 49, 13, 9, 13, 13,
+        13,
+    ];
+    // Byte 0 is the fuzz-target selector; the decoder itself receives bytes 1.. .
+    let payload = &trigger[1..];
+    let started = std::time::Instant::now();
+    match decode_to_raster(payload, "jpeg") {
+        Ok(raster) => panic!(
+            "oversized PNM header must be rejected, got {}x{}",
+            raster.width, raster.height
+        ),
+        Err(message) => assert!(
+            message.contains("decode error"),
+            "unexpected error message: {message}"
+        ),
+    }
+    assert!(
+        started.elapsed() < std::time::Duration::from_secs(2),
+        "rejection must be immediate, took {:?}",
+        started.elapsed()
+    );
+    // Second fuzz artifact (17 bytes, selector 203 -> "tiff" + local PAM):
+    // ASCII PNM `P2` declaring 9111x2911 with only a few bytes of data.
+    let ascii_trigger: [u8; 17] = [
+        203, 80, 50, 57, 49, 49, 49, 11, 50, 57, 49, 49, 11, 51, 49, 49, 50,
+    ];
+    let started = std::time::Instant::now();
+    match decode_to_raster(&ascii_trigger[1..], "tiff") {
+        Ok(raster) => panic!(
+            "oversized ASCII PNM must be rejected, got {}x{}",
+            raster.width, raster.height
+        ),
+        Err(message) => assert!(message.contains("decode error"), "unexpected: {message}"),
+    }
+    assert!(
+        started.elapsed() < std::time::Duration::from_secs(2),
+        "rejection must be immediate, took {:?}",
+        started.elapsed()
+    );
+    // The unbounded decode returned 22222122 x 22: verify the bound is part of
+    // the public contract and that a valid small image still decodes.
+    assert!(decode_to_raster(&corpus_file("synthetic/png-rgb@q16/image.png"), "png").is_ok());
+    // A valid small ASCII PNM must still decode through the validator.
+    let valid_p2 = b"P2\n2 1\n255\n0 128\n";
+    let raster = decode_to_raster(valid_p2, "pnm").expect("valid P2 must decode");
+    assert_eq!((raster.width, raster.height), (2, 1));
+}

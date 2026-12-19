@@ -185,6 +185,9 @@ fn parse_pam(bytes: &[u8]) -> Result<Raster, String> {
     if width == 0 || height == 0 {
         return Err("decode error: PAM dimensions must be non-zero".to_string());
     }
+    if width > MAX_DECODE_DIMENSION || height > MAX_DECODE_DIMENSION {
+        return Err("decode error: PAM dimensions exceed decode limits".to_string());
+    }
     if maxval == 0 || maxval > 65535 {
         return Err("decode error: PAM MAXVAL out of range".to_string());
     }
@@ -327,6 +330,87 @@ fn parse_pam(bytes: &[u8]) -> Result<Raster, String> {
     })
 }
 
+/// Maximum width/height accepted when decoding untrusted image bytes.
+///
+/// The corpus and suites are far below this bound; it exists so a tiny
+/// malformed header cannot make the decoder allocate tens of millions of
+/// pixels (see the fuzz regression test in `tests/raster.rs`).
+pub const MAX_DECODE_DIMENSION: u32 = 16_384;
+/// Maximum decoder allocation in bytes for a single decode.
+pub const MAX_DECODE_ALLOC_BYTES: u64 = 256 * 1024 * 1024;
+
+/// Pre-flight validation of PNM (P1–P6) headers against the decode limits.
+///
+/// `image`'s PNM decoder reads width/height before checking anything else, so
+/// a 17-byte ASCII header (`P29111\v2911\v3112`) declares ~26M pixels and
+/// spends more than the fuzz timeout looping over missing tokens. Reject
+/// impossible headers (non-numeric, zero, overridingly large dimensions,
+/// declared ASCII samples larger than the remaining input) before decoding.
+fn validate_pnm_header(bytes: &[u8]) -> Result<(), String> {
+    if bytes.len() < 2 || bytes[0] != b'P' || !(b'1'..=b'6').contains(&bytes[1]) {
+        return Ok(());
+    }
+    let kind = bytes[1];
+    let needed = if matches!(kind, b'1' | b'4') { 2 } else { 3 };
+    let mut tokens = Vec::with_capacity(needed);
+    let mut pos = 2usize;
+    while tokens.len() < needed {
+        while pos < bytes.len() && (bytes[pos].is_ascii_whitespace() || bytes[pos] == b'#') {
+            if bytes[pos] == b'#' {
+                while pos < bytes.len() && bytes[pos] != b'\n' {
+                    pos += 1;
+                }
+            } else {
+                pos += 1;
+            }
+        }
+        let start = pos;
+        while pos < bytes.len() && !bytes[pos].is_ascii_whitespace() && bytes[pos] != b'#' {
+            pos += 1;
+        }
+        if start == pos {
+            return Err("decode error: truncated PNM header".to_string());
+        }
+        let token = std::str::from_utf8(&bytes[start..pos])
+            .map_err(|_| "decode error: non-UTF-8 PNM header token".to_string())?;
+        tokens.push(
+            token
+                .parse::<u32>()
+                .map_err(|_| "decode error: invalid PNM header token".to_string())?,
+        );
+    }
+    let (width, height) = (tokens[0], tokens[1]);
+    if width == 0 || height == 0 {
+        return Err("decode error: PNM dimensions must be non-zero".to_string());
+    }
+    if width > MAX_DECODE_DIMENSION || height > MAX_DECODE_DIMENSION {
+        return Err("decode error: PNM dimensions exceed decode limits".to_string());
+    }
+    if needed == 3 {
+        let maxval = tokens[2];
+        if maxval == 0 || maxval > 65535 {
+            return Err("decode error: PNM MAXVAL out of range".to_string());
+        }
+    }
+    let channels: u64 = if matches!(kind, b'3' | b'6') { 3 } else { 1 };
+    let pixels = u64::from(width) * u64::from(height);
+    let samples = pixels * channels;
+    if samples > MAX_DECODE_ALLOC_BYTES {
+        return Err("decode error: PNM declared samples exceed decode limits".to_string());
+    }
+    // ASCII PNM needs at least one byte per sample token; if the input is
+    // shorter than that, the declared raster cannot possibly be encoded.
+    if matches!(kind, b'1' | b'2' | b'3') {
+        let remaining = (bytes.len() - pos) as u64;
+        if remaining < samples {
+            return Err(
+                "decode error: PNM ASCII data truncated for declared dimensions".to_string(),
+            );
+        }
+    }
+    Ok(())
+}
+
 /// Decode encoded image bytes to a canonical raster.
 ///
 /// `format_hint` only gates which formats the harness accepts; the actual
@@ -343,7 +427,21 @@ pub fn decode_to_raster(bytes: &[u8], format_hint: &str) -> Result<Raster, Strin
     if bytes.starts_with(b"P7") {
         return parse_pam(bytes);
     }
-    let image = image::load_from_memory(bytes).map_err(|e| format!("decode error: {e}"))?;
+    validate_pnm_header(bytes)?;
+    // Decoding untrusted bytes must be bounded: a 23-byte PNM header such as
+    // `P2PPPPP12P...` makes the `image` crate allocate ~22M x 22 pixels and
+    // spend seconds filling them (found by the `ppm_decode` fuzz target:
+    // libFuzzer -timeout=5). Enforce explicit, documented decode limits before
+    // any allocation instead of relying on the crate's 512 MiB default.
+    let mut limits = image::Limits::default();
+    limits.max_image_width = Some(MAX_DECODE_DIMENSION);
+    limits.max_image_height = Some(MAX_DECODE_DIMENSION);
+    limits.max_alloc = Some(MAX_DECODE_ALLOC_BYTES);
+    let mut reader = image::ImageReader::new(std::io::Cursor::new(bytes))
+        .with_guessed_format()
+        .map_err(|e| format!("decode error: {e}"))?;
+    reader.limits(limits);
+    let image = reader.decode().map_err(|e| format!("decode error: {e}"))?;
     let (width, height) = (image.width(), image.height());
     let decoded = match image {
         image::DynamicImage::ImageLuma8(img) => {
