@@ -417,19 +417,107 @@ fn read_inventory<T: serde::de::DeserializeOwned>(name: &str) -> T {
 }
 
 #[test]
-fn committed_coverage_matches_inventory_and_is_all_not_implemented() {
+fn committed_coverage_matches_inventory_and_phase2_ruling() {
     let formats: magick_harness::inventory::FormatsFile = read_inventory("formats.json");
     let commands: magick_harness::inventory::CommandsFile = read_inventory("commands.json");
     let expected = build_coverage(&formats.formats, &commands.commands);
     let file: CoverageFile = read_inventory("coverage.json");
 
+    // Same feature/variant universe and entry count as the inventory; only the
+    // statuses and recorded fixture ids reflect the Phase 2 ruling E promotion.
     assert_eq!(file.entries.len(), expected.len());
-    assert_eq!(file.entries, expected);
     assert_eq!(file.entries.len(), 266 + 263);
-    assert!(file
-        .entries
-        .iter()
-        .all(|e| e.status == Status::NotImplemented));
+    assert_eq!(file.entries.len(), 529);
+    for (actual, reference) in file.entries.iter().zip(&expected) {
+        assert_eq!(actual.feature, reference.feature);
+        assert_eq!(actual.kind, reference.kind);
+        assert_eq!(actual.variants, reference.variants);
+        assert_eq!(actual.configs.len(), 3);
+        for config in [Config::Q8, Config::Q16, Config::Q16Hdri] {
+            assert!(actual.configs.contains_key(&config));
+        }
+    }
+
+    let by_feature = |name: &str| {
+        file.entries
+            .iter()
+            .find(|e| e.feature == name)
+            .unwrap_or_else(|| panic!("missing coverage entry {name}"))
+    };
+
+    let identify = by_feature("-identify");
+    assert_eq!(identify.kind, FeatureKind::Command);
+    assert_eq!(identify.status, Status::DiffValidated);
+    assert_eq!(
+        identify.configs[&Config::Q8].fixture_ids,
+        vec!["identify-png-rgb@q8"]
+    );
+    assert_eq!(
+        identify.configs[&Config::Q16].fixture_ids,
+        vec!["identify-png-rgb@q16"]
+    );
+    assert_eq!(
+        identify.configs[&Config::Q16Hdri].fixture_ids,
+        vec!["identify-png-rgb@q16-hdri"]
+    );
+
+    let png = by_feature("PNG*");
+    assert_eq!(png.kind, FeatureKind::Format);
+    assert_eq!(png.status, Status::Partial);
+    assert_eq!(
+        png.configs[&Config::Q16].fixture_ids,
+        vec![
+            "png-gray-to-png@q16",
+            "png-palette-to-png@q16",
+            "png-rgba-resize50@q16",
+            "png-rgba-to-png@q16",
+            "png-rgba-to-ppm@q16",
+        ]
+    );
+    assert!(png.configs[&Config::Q8].fixture_ids.is_empty());
+    assert!(png.configs[&Config::Q16Hdri].fixture_ids.is_empty());
+
+    let jpeg = by_feature("JPEG*");
+    assert_eq!(jpeg.kind, FeatureKind::Format);
+    assert_eq!(jpeg.status, Status::Partial);
+    assert_eq!(
+        jpeg.configs[&Config::Q16].fixture_ids,
+        vec![
+            "jpeg-420-resize64@q16",
+            "jpeg-progressive-to-png@q16",
+            "jpeg-q95-to-ppm@q16",
+        ]
+    );
+    assert!(jpeg.configs[&Config::Q8].fixture_ids.is_empty());
+    assert!(jpeg.configs[&Config::Q16Hdri].fixture_ids.is_empty());
+
+    // Every other entry stays not_implemented with no recorded fixtures.
+    for entry in &file.entries {
+        if matches!(entry.feature.as_str(), "-identify" | "PNG*" | "JPEG*") {
+            continue;
+        }
+        assert_eq!(
+            entry.status,
+            Status::NotImplemented,
+            "unexpected status for {}",
+            entry.feature
+        );
+        assert!(entry
+            .configs
+            .values()
+            .all(|config| config.fixture_ids.is_empty()));
+    }
+
+    let mut counts = (0usize, 0usize, 0usize);
+    for entry in &file.entries {
+        match entry.status {
+            Status::NotImplemented => counts.0 += 1,
+            Status::Partial => counts.1 += 1,
+            Status::DiffValidated => counts.2 += 1,
+        }
+    }
+    assert_eq!(counts, (526, 2, 1));
+
     assert_eq!(file.provenance.reference_version, "7.1.2-38");
     assert_eq!(
         file.provenance.commit_sha,
@@ -452,6 +540,8 @@ fn committed_coverage_matches_inventory_and_is_all_not_implemented() {
     // Raw JSON uses snake_case field names and status tokens.
     let text = fs::read_to_string(repo_root().join("inventory/coverage.json")).unwrap();
     assert!(text.contains("\"not_implemented\""));
+    assert!(text.contains("\"partial\""));
+    assert!(text.contains("\"diff_validated\""));
     assert!(text.contains("\"fixture_ids\""));
 }
 

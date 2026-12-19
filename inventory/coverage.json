@@ -2075,13 +2075,17 @@
         "decode",
         "encode"
       ],
-      "status": "not_implemented",
+      "status": "partial",
       "configs": {
         "q8": {
           "fixture_ids": []
         },
         "q16": {
-          "fixture_ids": []
+          "fixture_ids": [
+            "jpeg-420-resize64@q16",
+            "jpeg-progressive-to-png@q16",
+            "jpeg-q95-to-ppm@q16"
+          ]
         },
         "q16-hdri": {
           "fixture_ids": []
@@ -3442,13 +3446,19 @@
         "decode",
         "encode"
       ],
-      "status": "not_implemented",
+      "status": "partial",
       "configs": {
         "q8": {
           "fixture_ids": []
         },
         "q16": {
-          "fixture_ids": []
+          "fixture_ids": [
+            "png-gray-to-png@q16",
+            "png-palette-to-png@q16",
+            "png-rgba-resize50@q16",
+            "png-rgba-to-png@q16",
+            "png-rgba-to-ppm@q16"
+          ]
         },
         "q16-hdri": {
           "fixture_ids": []
@@ -7976,16 +7986,22 @@
       "variants": [
         "invoke"
       ],
-      "status": "not_implemented",
+      "status": "diff_validated",
       "configs": {
         "q8": {
-          "fixture_ids": []
+          "fixture_ids": [
+            "identify-png-rgb@q8"
+          ]
         },
         "q16": {
-          "fixture_ids": []
+          "fixture_ids": [
+            "identify-png-rgb@q16"
+          ]
         },
         "q16-hdri": {
-          "fixture_ids": []
+          "fixture_ids": [
+            "identify-png-rgb@q16-hdri"
+          ]
         }
       }
     },
