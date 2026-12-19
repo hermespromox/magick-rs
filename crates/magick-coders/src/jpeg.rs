@@ -25,6 +25,7 @@ use magick_core::{
 };
 use turbojpeg::{raw, Decompressor, PixelFormat};
 
+use crate::sample_convert::{f32_sample, u16_sample, u8_sample};
 use crate::{CoderError, DecodeOptions, EncodeOptions};
 
 /// Output layout chosen from the JPEG header.
@@ -369,51 +370,6 @@ fn invalid_jpeg(detail: impl Into<String>) -> CoderError {
     CoderError::InvalidData {
         format: "JPEG",
         detail: detail.into(),
-    }
-}
-
-/// Disassociates a normalised colour sample from a normalised alpha sample.
-/// Same rule as the PPM encoder (`ppm.rs`).
-fn disassociate(value: f64, alpha: f64) -> f64 {
-    if alpha > 0.0 {
-        value / alpha
-    } else {
-        0.0
-    }
-}
-
-fn u8_sample(value: u8, alpha: Option<u8>, premultiplied: bool) -> u8 {
-    match alpha {
-        Some(alpha) if premultiplied => {
-            let color = f64::from(value) / 255.0;
-            let alpha = f64::from(alpha) / 255.0;
-            quantize::normalized_to_u8(disassociate(color, alpha))
-        }
-        _ => value,
-    }
-}
-
-fn u16_sample(value: u16, alpha: Option<u16>, premultiplied: bool) -> u8 {
-    match alpha {
-        Some(alpha) if premultiplied => {
-            let color = f64::from(value) / 65_535.0;
-            let alpha = f64::from(alpha) / 65_535.0;
-            let requantised = quantize::normalized_to_u16(disassociate(color, alpha));
-            quantize::u16_to_u8(requantised)
-        }
-        _ => quantize::u16_to_u8(value),
-    }
-}
-
-fn f32_sample(value: f32, alpha: Option<f32>, premultiplied: bool) -> u8 {
-    match alpha {
-        Some(alpha) if premultiplied => {
-            let color = f64::from(value);
-            let alpha = f64::from(alpha);
-            let requantised = disassociate(color, alpha) as f32;
-            quantize::normalized_to_u8(f64::from(requantised))
-        }
-        _ => quantize::normalized_to_u8(f64::from(value)),
     }
 }
 

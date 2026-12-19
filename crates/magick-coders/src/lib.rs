@@ -9,6 +9,7 @@ mod error;
 mod jpeg;
 mod png;
 mod ppm;
+mod sample_convert;
 
 pub use error::CoderError;
 pub use jpeg::{cmyk_tj_to_srgb, encode_jpeg};
