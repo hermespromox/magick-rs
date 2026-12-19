@@ -10,6 +10,44 @@ fn read(rel: &str) -> String {
     std::fs::read_to_string(root().join(rel)).unwrap_or_else(|e| panic!("read {rel}: {e}"))
 }
 
+/// Collects every TOML section name under which `needle` is declared as a
+/// dependency key (or as a `[*.needle]` sub-table), scanning the manifest
+/// line by line with an explicit `[header]` state machine.
+///
+/// Sections are tracked verbatim (`dependencies`, `dev-dependencies`,
+/// `build-dependencies`, `target.'cfg(unix)'.dependencies`, ...), so callers
+/// can require that `needle` only ever appears under exactly
+/// `dev-dependencies`.
+fn dependency_sections(manifest: &str, needle: &str) -> Vec<String> {
+    let mut section = String::new();
+    let mut found = Vec::new();
+    for raw in manifest.lines() {
+        let line = raw.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        if let Some(inner) = line.strip_prefix('[').and_then(|l| l.strip_suffix(']')) {
+            section = inner.trim().to_string();
+            // A dependency declared as its own table, e.g.
+            // `[dependencies.magick-coders]` or `[dev-dependencies.magick-coders]`.
+            if section
+                .split('.')
+                .any(|segment| segment.trim_matches(|c| c == '"' || c == '\'') == needle)
+            {
+                found.push(section.clone());
+            }
+            continue;
+        }
+        let is_key = line.strip_prefix(needle).is_some_and(|rest| {
+            rest.starts_with(|c: char| c.is_whitespace() || c == '=' || c == '.')
+        });
+        if is_key {
+            found.push(section.clone());
+        }
+    }
+    found
+}
+
 #[test]
 fn workspace_dependencies_are_exact_pinned() {
     let ws = read("Cargo.toml");
@@ -63,11 +101,15 @@ fn product_crates_licence_and_forbidden_dependencies() {
     // Task 9 parity vectors decode recorded PNG/JPEG through
     // `magick_coders::decode`; `magick-coders` is allowed as a
     // dev-dependency only, never as a product dependency.
-    let (ops_deps, ops_dev_deps) = ops
-        .split_once("[dev-dependencies]")
-        .expect("magick-ops must declare [dev-dependencies]");
-    assert!(!ops_deps.contains("magick-coders"));
-    assert!(ops_dev_deps.contains("magick-coders"));
+    let ops_coder_sections = dependency_sections(&ops, "magick-coders");
+    assert!(
+        !ops_coder_sections.is_empty(),
+        "magick-ops must declare magick-coders as a dev-dependency"
+    );
+    assert!(
+        ops_coder_sections.iter().all(|s| s == "dev-dependencies"),
+        "magick-coders is only allowed under [dev-dependencies], found in: {ops_coder_sections:?}"
+    );
     assert!(ops.contains("magick-core"));
 
     let coders = read("crates/magick-coders/Cargo.toml");
@@ -80,6 +122,42 @@ fn product_crates_licence_and_forbidden_dependencies() {
     let canonical = read("crates/magick-canonical/Cargo.toml");
     assert!(canonical.contains("serde.workspace = true"));
     assert!(!canonical.contains("turbojpeg"));
+}
+
+#[test]
+fn dependency_section_scanner_rejects_non_dev_sections() {
+    let ok = "[dependencies]\nmagick-core = { path = \"../magick-core\" }\n\n\
+              [dev-dependencies]\nmagick-coders = { path = \"../magick-coders\" }\n";
+    assert_eq!(
+        dependency_sections(ok, "magick-coders"),
+        vec!["dev-dependencies".to_string()]
+    );
+
+    for (bad, expected_section) in [
+        (
+            "[dependencies]\nmagick-coders = { path = \"../magick-coders\" }\n",
+            "dependencies",
+        ),
+        (
+            "[build-dependencies]\nmagick-coders = { path = \"../magick-coders\" }\n",
+            "build-dependencies",
+        ),
+        (
+            "[target.'cfg(unix)'.dependencies]\nmagick-coders = { path = \"../magick-coders\" }\n",
+            "target.'cfg(unix)'.dependencies",
+        ),
+        (
+            "[dependencies.magick-coders]\npath = \"../magick-coders\"\n",
+            "dependencies.magick-coders",
+        ),
+    ] {
+        let sections = dependency_sections(bad, "magick-coders");
+        assert_eq!(sections, vec![expected_section.to_string()], "{bad}");
+        assert!(
+            sections.iter().any(|s| s != "dev-dependencies"),
+            "non-dev section must be rejected: {sections:?}"
+        );
+    }
 }
 
 #[test]

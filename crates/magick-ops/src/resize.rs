@@ -14,6 +14,15 @@
 //! so only `ImageClass::Pseudo` images (not produced by Phase 2 decoders)
 //! trigger that branch here. No gate fixture is affected (see spec §4.10,
 //! §11); the gap is handled in the P2 sub-lot (`ImageClass::Pseudo`).
+//!
+//! Known limitation (`Premultiplied` alpha): the colour pass implements the
+//! straight-alpha formula `Σ(w·a·v)/Σ(w·a)` and would return a wrongly
+//! labelled `Premultiplied` image. Phase 2 therefore rejects
+//! `AlphaTrait::Premultiplied` inputs with
+//! [`Error::UnsupportedOperation`] before reading/filtering any pixel
+//! (identity resize still returns a faithful clone); premultiplied filtering
+//! is handled in a later lot. `AlphaTrait::Straight` and `AlphaTrait::None`
+//! are supported unchanged.
 
 use magick_core::{
     quantize, AlphaTrait, Error, Geometry, Image, ImageClass, PixelChannel, ResizeGeometry, RowMut,
@@ -409,7 +418,10 @@ fn make_output_image(image: &Image, cols: u32, rows: u32) -> Result<Image, Error
 /// is widened (`v * 257`), filtered in Q16 and narrowed with
 /// `ScaleQuantumToChar`; F32 HDRI returns
 /// [`Error::UnsupportedOperation`] (IM HDRI formulas are out of the Q16
-/// spike's scope and handled in a later lot).
+/// spike's scope and handled in a later lot). `AlphaTrait::Premultiplied`
+/// inputs are rejected with [`Error::UnsupportedOperation`] as well: the
+/// filter implements the straight-alpha formula, so premultiplied pixels
+/// cannot be labelled faithfully yet (`Straight`/`None` are unaffected).
 pub fn resize(image: &Image, geometry: ResizeGeometry) -> Result<Image, Error> {
     let width = image.width();
     let height = image.height();
@@ -421,6 +433,9 @@ pub fn resize(image: &Image, geometry: ResizeGeometry) -> Result<Image, Error> {
 
     if image.format() == SampleFormat::F32 {
         return Err(Error::UnsupportedOperation("resize F32 HDRI"));
+    }
+    if image.alpha_trait() == AlphaTrait::Premultiplied {
+        return Err(Error::UnsupportedOperation("resize Premultiplied alpha"));
     }
     if !matches!(image.colorspace(), c if c.is_supported_phase2()) {
         return Err(Error::UnsupportedColorspace(image.colorspace()));

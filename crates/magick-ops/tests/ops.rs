@@ -611,6 +611,37 @@ fn ops_public_signatures_receive_typed_values() {
     let _: fn(&Image, u8) -> Result<Image, Error> = magick_ops::set_quality;
 }
 
+/// Collects every TOML section name under which `needle` is declared as a
+/// dependency key (or as a `[*.needle]` sub-table), tracking `[header]`
+/// sections line by line so only exactly `dev-dependencies` is tolerated.
+fn dependency_sections(manifest: &str, needle: &str) -> Vec<String> {
+    let mut section = String::new();
+    let mut found = Vec::new();
+    for raw in manifest.lines() {
+        let line = raw.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        if let Some(inner) = line.strip_prefix('[').and_then(|l| l.strip_suffix(']')) {
+            section = inner.trim().to_string();
+            if section
+                .split('.')
+                .any(|segment| segment.trim_matches(|c| c == '"' || c == '\'') == needle)
+            {
+                found.push(section.clone());
+            }
+            continue;
+        }
+        let is_key = line.strip_prefix(needle).is_some_and(|rest| {
+            rest.starts_with(|c: char| c.is_whitespace() || c == '=' || c == '.')
+        });
+        if is_key {
+            found.push(section.clone());
+        }
+    }
+    found
+}
+
 #[test]
 fn ops_crate_has_no_codec_or_harness_dependency() {
     let manifest = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml"))
@@ -621,12 +652,14 @@ fn ops_crate_has_no_codec_or_harness_dependency() {
     // `magick_coders::decode`; `magick-coders` is therefore allowed as a
     // *dev-dependency only*. The product dependency graph is unchanged
     // (`magick-core` + `thiserror`).
-    let (dependencies, dev_dependencies) = manifest
-        .split_once("[dev-dependencies]")
-        .expect("magick-ops Cargo.toml must have a [dev-dependencies] section");
+    let sections = dependency_sections(&manifest, "magick-coders");
     assert!(
-        !dependencies.contains("magick-coders"),
-        "magick-ops must not depend on `magick-coders` outside dev-dependencies"
+        !sections.is_empty(),
+        "magick-coders dev-dependency is required by the Task 9 parity vectors"
+    );
+    assert!(
+        sections.iter().all(|s| s == "dev-dependencies"),
+        "magick-ops must not depend on `magick-coders` outside [dev-dependencies], found in: {sections:?}"
     );
     for forbidden in [
         "magick-cli",
@@ -644,8 +677,27 @@ fn ops_crate_has_no_codec_or_harness_dependency() {
             "magick-ops Cargo.toml must not reference `{forbidden}`"
         );
     }
-    assert!(
-        dev_dependencies.contains("magick-coders"),
-        "magick-coders dev-dependency is required by the Task 9 parity vectors"
+}
+
+#[test]
+fn dependency_section_scanner_rejects_non_dev_sections() {
+    let ok = "[dependencies]\nmagick-core = { path = \"../magick-core\" }\n\n\
+              [dev-dependencies]\nmagick-coders = { path = \"../magick-coders\" }\n";
+    assert_eq!(
+        dependency_sections(ok, "magick-coders"),
+        vec!["dev-dependencies".to_string()]
     );
+    for bad in [
+        "[dependencies]\nmagick-coders = { path = \"../magick-coders\" }\n",
+        "[build-dependencies]\nmagick-coders = { path = \"../magick-coders\" }\n",
+        "[target.'cfg(unix)'.dependencies]\nmagick-coders = { path = \"../magick-coders\" }\n",
+        "[dependencies.magick-coders]\npath = \"../magick-coders\"\n",
+    ] {
+        let sections = dependency_sections(bad, "magick-coders");
+        assert!(!sections.is_empty(), "not detected: {bad}");
+        assert!(
+            sections.iter().any(|s| s != "dev-dependencies"),
+            "non-dev section must be rejected: {sections:?} for {bad}"
+        );
+    }
 }

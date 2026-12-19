@@ -342,6 +342,50 @@ fn f32_hdri_returns_explicit_unsupported_operation() {
 }
 
 #[test]
+fn premultiplied_alpha_returns_explicit_unsupported_operation() {
+    let mut image = make_image(
+        4,
+        2,
+        Colorspace::SRGB,
+        AlphaTrait::Premultiplied,
+        SampleFormat::U16,
+        Depth::BITS_8,
+    );
+    let row = [
+        1000u16, 2000, 3000, 32_768, 4000, 5000, 6000, 16_384, 1000, 2000, 3000, 32_768, 4000,
+        5000, 6000, 16_384,
+    ];
+    for y in 0..2 {
+        image.write_row(y, RowRef::U16(&row)).unwrap();
+    }
+    let err = magick_ops::resize(&image, ResizeGeometry::Percent(50.0)).unwrap_err();
+    assert!(
+        matches!(
+            err,
+            Error::UnsupportedOperation("resize Premultiplied alpha")
+        ),
+        "{err:?}"
+    );
+    // Identity still returns a faithful clone (no resize performed).
+    let same = magick_ops::resize(&image, ResizeGeometry::Percent(100.0)).unwrap();
+    assert_eq!(same.alpha_trait(), AlphaTrait::Premultiplied);
+    assert_eq!(read_all_u16(&same), read_all_u16(&image));
+
+    // Straight and None remain supported and preserve their trait.
+    let straight = solid_rgba(4, 2, [10_000, 20_000, 30_000, 65_535]);
+    let out = magick_ops::resize(&straight, ResizeGeometry::Percent(50.0)).unwrap();
+    assert_eq!(out.alpha_trait(), AlphaTrait::Straight);
+    assert_eq!((out.width(), out.height()), (2, 1));
+    out.validate().unwrap();
+
+    let none = solid_rgb(4, 2, [10_000, 20_000, 30_000]);
+    let out = magick_ops::resize(&none, ResizeGeometry::Percent(50.0)).unwrap();
+    assert_eq!(out.alpha_trait(), AlphaTrait::None);
+    assert_eq!((out.width(), out.height()), (2, 1));
+    out.validate().unwrap();
+}
+
+#[test]
 fn u8_storage_is_widened_and_narrowed_via_scale_quantum_to_char() {
     let mut image = make_image(
         4,
