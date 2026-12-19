@@ -615,31 +615,53 @@ fn ops_public_signatures_receive_typed_values() {
 /// dependency key (or as a `[*.needle]` sub-table), tracking `[header]`
 /// sections line by line so only exactly `dev-dependencies` is tolerated.
 fn dependency_sections(manifest: &str, needle: &str) -> Vec<String> {
-    let mut section = String::new();
-    let mut found = Vec::new();
-    for raw in manifest.lines() {
-        let line = raw.trim();
-        if line.is_empty() || line.starts_with('#') {
-            continue;
-        }
-        if let Some(inner) = line.strip_prefix('[').and_then(|l| l.strip_suffix(']')) {
-            section = inner.trim().to_string();
-            if section
-                .split('.')
-                .any(|segment| segment.trim_matches(|c| c == '"' || c == '\'') == needle)
-            {
-                found.push(section.clone());
-            }
-            continue;
-        }
-        let is_key = line.strip_prefix(needle).is_some_and(|rest| {
-            rest.starts_with(|c: char| c.is_whitespace() || c == '=' || c == '.')
-        });
-        if is_key {
-            found.push(section.clone());
-        }
-    }
-    found
+    // Parse the manifest with Python's `tomllib` instead of scanning text:
+    // quoted keys, inline comments on headers, dotted keys and inline tables
+    // must not be able to hide a `magick-coders` product dependency.
+    const SCRIPT: &str = r#"
+import sys, tomllib
+needle, path = sys.argv[1], sys.argv[2]
+with open(path, "rb") as fh:
+    doc = tomllib.load(fh)
+out = []
+def add(label, table):
+    if isinstance(table, dict) and needle in table:
+        out.append(label)
+add("dependencies", doc.get("dependencies", {}))
+add("dev-dependencies", doc.get("dev-dependencies", {}))
+add("build-dependencies", doc.get("build-dependencies", {}))
+for target, table in (doc.get("target") or {}).items():
+    if isinstance(table, dict):
+        for kind in ("dependencies", "dev-dependencies", "build-dependencies"):
+            add(f"target.{target}.{kind}", table.get(kind, {}))
+sys.stdout.write("\n".join(out))
+"#;
+    let mut hasher = std::collections::hash_map::DefaultHasher::new();
+    std::hash::Hash::hash(&(manifest, needle), &mut hasher);
+    let path = std::env::temp_dir().join(format!(
+        "magick-rs-ops-manifest-{}-{:x}.toml",
+        std::process::id(),
+        std::hash::Hasher::finish(&hasher)
+    ));
+    std::fs::write(&path, manifest).expect("write temp manifest");
+    let output = std::process::Command::new("python3")
+        .arg("-c")
+        .arg(SCRIPT)
+        .arg(needle)
+        .arg(&path)
+        .output()
+        .expect("python3 with tomllib is required for the dependency guard");
+    let _ = std::fs::remove_file(&path);
+    assert!(
+        output.status.success(),
+        "tomllib failed: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    String::from_utf8(output.stdout)
+        .expect("UTF-8 sections")
+        .lines()
+        .map(str::to_string)
+        .collect()
 }
 
 #[test]
@@ -692,6 +714,9 @@ fn dependency_section_scanner_rejects_non_dev_sections() {
         "[build-dependencies]\nmagick-coders = { path = \"../magick-coders\" }\n",
         "[target.'cfg(unix)'.dependencies]\nmagick-coders = { path = \"../magick-coders\" }\n",
         "[dependencies.magick-coders]\npath = \"../magick-coders\"\n",
+        "[dependencies]\n\"magick-coders\" = { path = \"../magick-coders\" }\n",
+        "[dev-dependencies]\nx = \"1\"\n[dependencies] # product\nmagick-coders = { path = \"../magick-coders\" }\n",
+        "dependencies.magick-coders = { path = \"../magick-coders\" }\n",
     ] {
         let sections = dependency_sections(bad, "magick-coders");
         assert!(!sections.is_empty(), "not detected: {bad}");
