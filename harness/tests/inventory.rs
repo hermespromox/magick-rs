@@ -225,6 +225,72 @@ fn parses_help_commands_and_options() {
 }
 
 #[test]
+fn merge_layout_ignores_nested_subrecord_field_name_collisions() {
+    let ast = r#"{"kind":"TranslationUnitDecl","inner":[{"kind":"RecordDecl","name":"_Parent","tagUsed":"struct","completeDefinition":true,"inner":[
+      {"kind":"FieldDecl","name":"child","type":{"qualType":"struct _Child"}},
+      {"kind":"FieldDecl","name":"alpha_trait","type":{"qualType":"unsigned int"}},
+      {"kind":"FieldDecl","name":"signature","type":{"qualType":"char *"}}]}]}"#;
+    let layout = "*** Dumping AST Record Layout\n         0 | struct _Parent\n         0 |   struct _Child child\n         0 |     unsigned int alpha_trait\n         4 |     char * signature\n        16 |   unsigned int alpha_trait\n        24 |   char * signature\n           | [sizeof=32, align=8]\n";
+    let mut decls = parse_clang_ast(ast).unwrap();
+    merge_layout(&mut decls, layout).unwrap();
+    match &decls[0] {
+        AstDecl::Record {
+            fields,
+            size,
+            align,
+            ..
+        } => {
+            assert_eq!(fields[0].name, "child");
+            assert_eq!(fields[0].offset, Some(0));
+            assert_eq!(fields[1].name, "alpha_trait");
+            assert_eq!(fields[1].offset, Some(16));
+            assert_eq!(fields[2].name, "signature");
+            assert_eq!(fields[2].offset, Some(24));
+            assert_eq!(*size, Some(32));
+            assert_eq!(*align, Some(8));
+        }
+        _ => panic!("expected record"),
+    }
+}
+
+#[test]
+fn build_inventory_errors_when_record_has_no_layout() {
+    let dir = tempfile::tempdir().unwrap();
+    let raw = dir.path().join("raw");
+    let out = dir.path().join("out");
+    fs::create_dir_all(&raw).unwrap();
+    fs::write(
+        raw.join("meta.json"),
+        r#"{"reference_version":"7.1.2-38","commit_sha":"66f4398441a0cdc08324962a98b0c472f7df0cee","configs":["q16"],"command":"test"}"#,
+    )
+    .unwrap();
+    fs::write(raw.join("help.txt"), "").unwrap();
+    fs::write(raw.join("formats.txt"), "").unwrap();
+    fs::write(raw.join("nm.txt"), "").unwrap();
+    fs::write(
+        raw.join("ast.json"),
+        r#"{"kind":"TranslationUnitDecl","inner":[
+          {"kind":"RecordDecl","name":"_WithLayout","tagUsed":"struct","completeDefinition":true,"inner":[
+            {"kind":"FieldDecl","name":"a","type":{"qualType":"int"}}]},
+          {"kind":"RecordDecl","name":"_MissingLayout","tagUsed":"struct","completeDefinition":true,"inner":[
+            {"kind":"FieldDecl","name":"b","type":{"qualType":"int"}}]}]}"#,
+    )
+    .unwrap();
+    fs::write(
+        raw.join("layout.txt"),
+        "*** Dumping AST Record Layout\n         0 | struct _WithLayout\n         0 |   int a\n           | [sizeof=4, align=4]\n",
+    )
+    .unwrap();
+
+    let error = build_inventory(&raw, &out).expect_err("missing layout must be an error");
+    let message = format!("{error:#}");
+    assert!(
+        message.contains("_MissingLayout"),
+        "error should name the record without layout, got: {message}"
+    );
+}
+
+#[test]
 fn committed_inventory_has_provenance_and_expected_counts() {
     let commands: CommandsFile = read_inventory("commands.json");
     let options: OptionsFile = read_inventory("options.json");
@@ -300,7 +366,40 @@ fn committed_inventory_has_provenance_and_expected_counts() {
         .find(|entry| entry.name == "_Image")
         .expect("_Image struct present");
     assert!(image.size > 1000);
-    assert!(image.fields.iter().any(|field| field.name == "columns"));
+    assert_eq!(image.fields.len(), 86);
+    let field_offset = |record: &StructEntry, field_name: &str| -> u64 {
+        record
+            .fields
+            .iter()
+            .find(|field| field.name == field_name)
+            .unwrap_or_else(|| panic!("{}.{field_name} present", record.name))
+            .offset
+    };
+    assert_eq!(field_offset(image, "columns"), 32);
+    assert_eq!(field_offset(image, "alpha_trait"), 828);
+    assert_eq!(field_offset(image, "fuzz"), 664);
+    assert_eq!(field_offset(image, "signature"), 13392);
+    let image_info = structs
+        .structs
+        .iter()
+        .find(|entry| entry.name == "_ImageInfo")
+        .expect("_ImageInfo struct present");
+    assert_eq!(field_offset(image_info, "colorspace"), 520);
+    let draw_info = structs
+        .structs
+        .iter()
+        .find(|entry| entry.name == "_DrawInfo")
+        .expect("_DrawInfo struct present");
+    assert_eq!(field_offset(draw_info, "alpha"), 820);
+    assert_eq!(field_offset(draw_info, "debug"), 1052);
+    assert_eq!(field_offset(draw_info, "signature"), 1056);
+    assert_eq!(field_offset(draw_info, "id"), 1112);
+    let element_reference = structs
+        .structs
+        .iter()
+        .find(|entry| entry.name == "_ElementReference")
+        .expect("_ElementReference struct present");
+    assert_eq!(field_offset(element_reference, "signature"), 184);
     assert!(structs
         .structs
         .iter()

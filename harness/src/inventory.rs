@@ -652,10 +652,16 @@ pub fn merge_layout(decls: &mut [AstDecl], layout_txt: &str) -> Result<(), Strin
         if offset_trim.is_empty() || !offset_trim.bytes().all(|b| b.is_ascii_digit()) {
             continue;
         }
-        if !rest.starts_with("  ") {
+        // Direct fields of the current record are indented by exactly three
+        // spaces after the bar (`|   field`); nested sub-record fields use four
+        // or more spaces (`|     field`) and must not be matched against the
+        // parent's field names.
+        let after_delimiter = rest;
+        let leading_spaces = after_delimiter.len() - after_delimiter.trim_start_matches(' ').len();
+        if leading_spaces != 2 {
             continue;
         }
-        let Some(field_name) = layout_field_name(rest) else {
+        let Some(field_name) = layout_field_name(after_delimiter) else {
             continue;
         };
         let Ok(offset) = offset_trim.parse::<u64>() else {
