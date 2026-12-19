@@ -26,6 +26,17 @@ path = "src/bin/coverage_gen.rs"
 name = "corpus-gen"
 path = "src/bin/corpus_gen.rs"
 
+[dev-dependencies]
+criterion = "=0.5.1"
+
+[[bench]]
+name = "compare_bench"
+harness = false
+
+[[bench]]
+name = "hash_bench"
+harness = false
+
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
