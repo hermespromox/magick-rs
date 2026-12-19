@@ -617,8 +617,18 @@ fn ops_crate_has_no_codec_or_harness_dependency() {
         .expect("read magick-ops Cargo.toml");
     assert!(manifest.contains("magick-core"));
     assert!(manifest.contains("thiserror"));
+    // Task 9 fixture parity tests decode recorded PNG/JPEG through
+    // `magick_coders::decode`; `magick-coders` is therefore allowed as a
+    // *dev-dependency only*. The product dependency graph is unchanged
+    // (`magick-core` + `thiserror`).
+    let (dependencies, dev_dependencies) = manifest
+        .split_once("[dev-dependencies]")
+        .expect("magick-ops Cargo.toml must have a [dev-dependencies] section");
+    assert!(
+        !dependencies.contains("magick-coders"),
+        "magick-ops must not depend on `magick-coders` outside dev-dependencies"
+    );
     for forbidden in [
-        "magick-coders",
         "magick-cli",
         "harness",
         "image",
@@ -634,4 +644,8 @@ fn ops_crate_has_no_codec_or_harness_dependency() {
             "magick-ops Cargo.toml must not reference `{forbidden}`"
         );
     }
+    assert!(
+        dev_dependencies.contains("magick-coders"),
+        "magick-coders dev-dependency is required by the Task 9 parity vectors"
+    );
 }

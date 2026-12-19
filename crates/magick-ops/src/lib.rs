@@ -12,10 +12,12 @@
 
 pub mod colorspace;
 pub mod depth;
+pub mod resize;
 pub mod strip;
 
 pub use colorspace::colorspace;
 pub use depth::depth;
+pub use resize::resize;
 pub use strip::strip;
 
 use magick_core::{Error, Image};
