@@ -1,16 +1,14 @@
 //! `magick-cli`: ordered ImageMagick-compatible parser, verbatim compatibility
-//! messages, help block, and (Task 12) the conversion pipeline.
+//! messages, help block and the end-to-end conversion/identify pipeline.
 
 pub mod args;
 pub mod compat;
 pub mod help;
+pub mod identify;
+pub mod run;
 
 pub use args::{parse_args, CliError, Command, ConvertInvocation, IdentifyInvocation, Operation};
 pub use compat::PREFIX;
 pub use help::{help_text, version_text};
-
-/// Entry point shared by the `magick` and `magick-rs` binaries.
-/// The full pipeline is wired in Task 12.
-pub fn run() -> i32 {
-    110
-}
+pub use identify::{expand_format, identify_fields, IdentifyFields};
+pub use run::{run, run_with_args};
