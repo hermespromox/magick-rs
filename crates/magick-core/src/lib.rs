@@ -5,7 +5,10 @@
 //! the shared CLI option parsers. Task 3 adds the image model: `Image` /
 //! `ImageHeader`, `Metadata`, `Sequence`, the row/region `PixelCache` trait,
 //! `MemoryCache`, COW `Cache`/`Storage`, `Limits`/`CachePolicy`, invariants
-//! `validate()` and minimal colour/alpha conversions.
+//! `validate()` and minimal colour/alpha conversions. Task 4 adds the
+//! canonical projection: [`Image::to_canonical`], [`Image::from_canonical`]
+//! and `Sequence::to_canonical` map the model to/from the frozen
+//! `magick-canonical` DTO used by the differential harness.
 
 pub mod cache;
 pub mod canonical;
