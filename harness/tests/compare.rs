@@ -295,6 +295,8 @@ fn default_mode_depends_on_config() {
         operations: vec![],
         outputs: vec!["out.png".into()],
         expected_exit: 0,
+        feature: None,
+        variant: None,
     };
     assert_eq!(
         default_mode_for(&case(Config::Q8), "out.png"),

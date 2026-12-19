@@ -7,4 +7,5 @@ pub mod coverage;
 pub mod engine;
 pub mod inventory;
 pub mod raster;
+pub mod report;
 pub mod suite;

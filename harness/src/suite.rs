@@ -14,6 +14,14 @@ use crate::engine::glob_match;
 #[derive(Serialize, Deserialize, PartialEq, Eq, Clone, Debug)]
 pub struct Suite {
     pub name: String,
+    /// Optional default coverage feature applied to cases that do not declare
+    /// their own `feature` (e.g. `PNG*`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub feature: Option<String>,
+    /// Optional default coverage variant applied to cases that do not declare
+    /// their own `variant`; defaults to `invoke` in coverage results.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub variant: Option<String>,
     pub cases: Vec<Case>,
 }
 
@@ -82,7 +90,8 @@ pub fn validate_suite(suite: &Suite) -> Result<()> {
                 suite.name
             );
         }
-        if !has_resolvable_output(case) {
+        let error_case_without_outputs = case.expected_exit != 0 && case.outputs.is_empty();
+        if !has_resolvable_output(case) && !error_case_without_outputs {
             bail!(
                 "case {} has no resolvable output argument: declare a literal outputs entry or list the output template (e.g. out-%d.png) in operations for glob outputs",
                 case.id

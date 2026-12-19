@@ -46,6 +46,14 @@ pub struct Case {
     pub outputs: Vec<String>,
     #[serde(default)]
     pub expected_exit: i32,
+    /// Optional coverage feature mapping for this case (e.g. `PNG*`).
+    /// Overrides the suite-level `feature` when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub feature: Option<String>,
+    /// Optional coverage variant mapping for this case (e.g. `decode`).
+    /// Overrides the suite-level `variant` when present; defaults to `invoke`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub variant: Option<String>,
 }
 
 /// Resource and output caps applied to every engine run.

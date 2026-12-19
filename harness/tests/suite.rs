@@ -56,6 +56,8 @@ fn record_writes_files_verifies_hash_and_uses_unique_dirs() {
         operations: vec!["-resize".into(), "50%".into()],
         outputs: vec!["out.png".into()],
         expected_exit: 0,
+        feature: None,
+        variant: None,
     };
     let o1 = tempfile::tempdir().unwrap();
     let o2 = tempfile::tempdir().unwrap();
@@ -96,6 +98,8 @@ fn record_case_writes_streams_and_recording_metadata() {
         operations: vec!["-resize".into(), "50%".into()],
         outputs: vec!["out.ppm".into()],
         expected_exit: 0,
+        feature: None,
+        variant: None,
     };
     let out = tempfile::tempdir().unwrap();
     let recorded = record_case(
@@ -133,6 +137,8 @@ fn record_case_uses_hdri_tolerance_mode_for_rasters() {
         operations: vec![],
         outputs: vec!["out.png".into()],
         expected_exit: 0,
+        feature: None,
+        variant: None,
     };
     let out = tempfile::tempdir().unwrap();
     let recorded = record_case(
@@ -180,6 +186,8 @@ fn record_case_resolves_inputs_from_corpus_dir() {
         operations: vec![],
         outputs: vec!["out.*".into()],
         expected_exit: 0,
+        feature: None,
+        variant: None,
     };
     let out = tempfile::tempdir().unwrap();
     record_case(
@@ -241,6 +249,8 @@ fn script_case() -> Case {
         operations: vec![],
         outputs: vec!["out.ppm".into()],
         expected_exit: 0,
+        feature: None,
+        variant: None,
     }
 }
 

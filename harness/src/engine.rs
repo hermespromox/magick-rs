@@ -770,6 +770,8 @@ mod tests {
             operations: operations.iter().map(|s| s.to_string()).collect(),
             outputs: outputs.iter().map(|s| s.to_string()).collect(),
             expected_exit: 0,
+            feature: None,
+            variant: None,
         }
     }
 

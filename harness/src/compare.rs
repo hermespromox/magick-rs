@@ -199,7 +199,9 @@ pub fn compare_file_sets(
     }
     for name in actual.keys() {
         if !expected_names.contains(name.as_str()) {
-            diffs.push(format!("unexpected extra output file: {name}"));
+            diffs.push(format!(
+                "unexpected output: unexpected extra output file: {name}"
+            ));
         }
     }
     diffs
