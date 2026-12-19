@@ -36,6 +36,11 @@ pub enum CoderError {
     },
     /// Colorspace cannot be represented by the requested output format.
     UnsupportedColorspace(Colorspace),
+    /// JPEG quality is outside the valid `1..=100` range.
+    InvalidQuality {
+        /// Rejected quality value (as provided by the caller).
+        quality: u8,
+    },
     /// A structural limit (dimensions or memory budget) was exceeded.
     Limit(magick_core::Error),
     /// Any other error coming from `magick-core`.
@@ -58,6 +63,9 @@ impl fmt::Display for CoderError {
             }
             Self::UnsupportedColorspace(colorspace) => {
                 write!(f, "unsupported colorspace: {colorspace}")
+            }
+            Self::InvalidQuality { quality } => {
+                write!(f, "invalid JPEG quality: {quality} (expected 1..=100)")
             }
             Self::Limit(error) => write!(f, "image limit exceeded: {error}"),
             Self::Core(error) => write!(f, "{error}"),

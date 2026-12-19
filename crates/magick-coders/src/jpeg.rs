@@ -16,13 +16,16 @@
 //! `exit 0` + warnings while the product is strict (any truncated JPEG is an
 //! error, exit 1, no partial output).
 
-use magick_core::{
-    quantize, AlphaTrait, Colorspace, Depth, Error as CoreError, Geometry, Image, RowRef,
-    SampleFormat,
-};
-use turbojpeg::{Decompressor, PixelFormat};
+use core::ffi::CStr;
+use core::ptr;
 
-use crate::{CoderError, DecodeOptions};
+use magick_core::{
+    quantize, AlphaTrait, Colorspace, Depth, Error as CoreError, Geometry, Image, PixelChannel,
+    RowRef, SampleFormat,
+};
+use turbojpeg::{raw, Decompressor, PixelFormat};
+
+use crate::{CoderError, DecodeOptions, EncodeOptions};
 
 /// Output layout chosen from the JPEG header.
 struct Layout {
@@ -299,9 +302,371 @@ pub(crate) fn decode_jpeg(bytes: &[u8], opts: &DecodeOptions) -> Result<Image, C
     Ok(image)
 }
 
+/// ImageMagick 7.1.2-38 `coders/jpeg.c` encoder parameters for a quality.
+///
+/// Returns `(subsampling, fastdct, optimize)` in TurboJPEG raw terms:
+/// - `TJSAMP_444` (4:4:4) when `quality >= 90`, else `TJSAMP_420` (4:2:0);
+/// - `FASTDCT = 1` (`JDCT_IFAST`) when `quality <= 90`, else `0` (`JDCT_ISLOW`);
+/// - `optimize = 1` always (IM `optimize_coding = TRUE`).
+pub(crate) fn jpeg_params(quality: u8) -> (i32, i32, i32) {
+    let subsamp = if quality >= 90 {
+        raw::TJSAMP_TJSAMP_444
+    } else {
+        raw::TJSAMP_TJSAMP_420
+    };
+    let fastdct = if quality <= 90 { 1 } else { 0 };
+    (subsamp, fastdct, 1)
+}
+
+/// RAII guard around a raw TurboJPEG handle; `tj3Destroy` runs on every path.
+struct TurboHandle(raw::tjhandle);
+
+impl Drop for TurboHandle {
+    fn drop(&mut self) {
+        if !self.0.is_null() {
+            // SAFETY: the handle was returned by `tj3Init` and is destroyed once.
+            unsafe { raw::tj3Destroy(self.0) };
+        }
+    }
+}
+
+/// RAII guard around a `tj3Compress8` output buffer; `tj3Free` runs on every
+/// path.
+struct JpegBuffer(*mut u8);
+
+impl Drop for JpegBuffer {
+    fn drop(&mut self) {
+        if !self.0.is_null() {
+            // SAFETY: the buffer was allocated by TurboJPEG and freed once.
+            unsafe { raw::tj3Free(self.0 as *mut core::ffi::c_void) };
+        }
+    }
+}
+
+/// Builds an `InvalidData` JPEG error from the handle's last TurboJPEG error.
+fn raw_jpeg_error(handle: raw::tjhandle, fallback: &str) -> CoderError {
+    let detail = if handle.is_null() {
+        fallback.to_string()
+    } else {
+        // SAFETY: `handle` is a live TurboJPEG handle.
+        let message = unsafe { raw::tj3GetErrorStr(handle) };
+        if message.is_null() {
+            fallback.to_string()
+        } else {
+            // SAFETY: TurboJPEG returns a NUL-terminated string.
+            unsafe { CStr::from_ptr(message) }
+                .to_string_lossy()
+                .into_owned()
+        }
+    };
+    CoderError::InvalidData {
+        format: "JPEG",
+        detail,
+    }
+}
+
+fn invalid_jpeg(detail: impl Into<String>) -> CoderError {
+    CoderError::InvalidData {
+        format: "JPEG",
+        detail: detail.into(),
+    }
+}
+
+/// Disassociates a normalised colour sample from a normalised alpha sample.
+/// Same rule as the PPM encoder (`ppm.rs`).
+fn disassociate(value: f64, alpha: f64) -> f64 {
+    if alpha > 0.0 {
+        value / alpha
+    } else {
+        0.0
+    }
+}
+
+fn u8_sample(value: u8, alpha: Option<u8>, premultiplied: bool) -> u8 {
+    match alpha {
+        Some(alpha) if premultiplied => {
+            let color = f64::from(value) / 255.0;
+            let alpha = f64::from(alpha) / 255.0;
+            quantize::normalized_to_u8(disassociate(color, alpha))
+        }
+        _ => value,
+    }
+}
+
+fn u16_sample(value: u16, alpha: Option<u16>, premultiplied: bool) -> u8 {
+    match alpha {
+        Some(alpha) if premultiplied => {
+            let color = f64::from(value) / 65_535.0;
+            let alpha = f64::from(alpha) / 65_535.0;
+            let requantised = quantize::normalized_to_u16(disassociate(color, alpha));
+            quantize::u16_to_u8(requantised)
+        }
+        _ => quantize::u16_to_u8(value),
+    }
+}
+
+fn f32_sample(value: f32, alpha: Option<f32>, premultiplied: bool) -> u8 {
+    match alpha {
+        Some(alpha) if premultiplied => {
+            let color = f64::from(value);
+            let alpha = f64::from(alpha);
+            let requantised = disassociate(color, alpha) as f32;
+            quantize::normalized_to_u8(f64::from(requantised))
+        }
+        _ => quantize::normalized_to_u8(f64::from(value)),
+    }
+}
+
+/// Accumulates one row of interleaved RGB8 (`TJPF_RGB`) or Gray8
+/// (`TJPF_GRAY`) samples, dropping alpha (disassociating when premultiplied).
+fn encode_row_into(
+    row: RowRef<'_>,
+    colorspace: Colorspace,
+    alpha_trait: AlphaTrait,
+    alpha_offset: Option<usize>,
+    width: usize,
+    out: &mut Vec<u8>,
+) -> Result<(), CoderError> {
+    let channels = match alpha_trait {
+        AlphaTrait::None => colorspace.color_channels() as usize,
+        _ => colorspace.color_channels() as usize + 1,
+    };
+    if row.len() != width * channels {
+        return Err(invalid_jpeg(format!(
+            "row length {} does not match {width}x{channels}",
+            row.len()
+        )));
+    }
+    let premultiplied = alpha_trait == AlphaTrait::Premultiplied;
+    match row {
+        RowRef::U8(samples) => {
+            for x in 0..width {
+                let base = x * channels;
+                let alpha = alpha_offset.map(|offset| samples[base + offset]);
+                match colorspace {
+                    Colorspace::Gray | Colorspace::LinearGray => {
+                        out.push(u8_sample(samples[base], alpha, premultiplied));
+                    }
+                    Colorspace::SRGB | Colorspace::RGB => {
+                        out.push(u8_sample(samples[base], alpha, premultiplied));
+                        out.push(u8_sample(samples[base + 1], alpha, premultiplied));
+                        out.push(u8_sample(samples[base + 2], alpha, premultiplied));
+                    }
+                    other => return Err(CoderError::UnsupportedColorspace(other)),
+                }
+            }
+        }
+        RowRef::U16(samples) => {
+            for x in 0..width {
+                let base = x * channels;
+                let alpha = alpha_offset.map(|offset| samples[base + offset]);
+                match colorspace {
+                    Colorspace::Gray | Colorspace::LinearGray => {
+                        out.push(u16_sample(samples[base], alpha, premultiplied));
+                    }
+                    Colorspace::SRGB | Colorspace::RGB => {
+                        out.push(u16_sample(samples[base], alpha, premultiplied));
+                        out.push(u16_sample(samples[base + 1], alpha, premultiplied));
+                        out.push(u16_sample(samples[base + 2], alpha, premultiplied));
+                    }
+                    other => return Err(CoderError::UnsupportedColorspace(other)),
+                }
+            }
+        }
+        RowRef::F32(samples) => {
+            for x in 0..width {
+                let base = x * channels;
+                let alpha = alpha_offset.map(|offset| samples[base + offset]);
+                match colorspace {
+                    Colorspace::Gray | Colorspace::LinearGray => {
+                        out.push(f32_sample(samples[base], alpha, premultiplied));
+                    }
+                    Colorspace::SRGB | Colorspace::RGB => {
+                        out.push(f32_sample(samples[base], alpha, premultiplied));
+                        out.push(f32_sample(samples[base + 1], alpha, premultiplied));
+                        out.push(f32_sample(samples[base + 2], alpha, premultiplied));
+                    }
+                    other => return Err(CoderError::UnsupportedColorspace(other)),
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Encodes `image` as JPEG through the raw TurboJPEG 3 API (`tj3*`),
+/// reproducing ImageMagick 7.1.2-38 `coders/jpeg.c` defaults byte-for-byte:
+/// quality defaults to 92, 4:4:4 sampling for `quality >= 90` else 4:2:0,
+/// `FASTDCT = 1` for `quality <= 90` else `0`, and `optimize = 1` always.
+///
+/// Inputs: `SRGB`/`RGB` (alpha dropped, premultiplied disassociated) encode as
+/// RGB8 (`TJPF_RGB`); `Gray`/`LinearGray` as Gray8 (`TJPF_GRAY`); `CMYK` and
+/// other spaces return [`CoderError::UnsupportedColorspace`]. U16 samples go
+/// through `quantize::scale_quantum_to_char`, F32 through
+/// `quantize::normalized_to_u8`. Quality outside `1..=100` returns
+/// [`CoderError::InvalidQuality`]. Dimensions and the RGB8 buffer are checked
+/// against the image's limits before allocation.
+pub fn encode_jpeg(image: &Image, opts: &EncodeOptions) -> Result<Vec<u8>, CoderError> {
+    let quality = opts.quality.unwrap_or(92);
+    if !(1..=100).contains(&quality) {
+        return Err(CoderError::InvalidQuality { quality });
+    }
+    let colorspace = image.colorspace();
+    let (pixel_format, out_channels) = match colorspace {
+        Colorspace::Gray | Colorspace::LinearGray => (raw::TJPF_TJPF_GRAY, 1usize),
+        Colorspace::SRGB | Colorspace::RGB => (raw::TJPF_TJPF_RGB, 3usize),
+        other => return Err(CoderError::UnsupportedColorspace(other)),
+    };
+    let width = image.width() as usize;
+    let height = image.height() as usize;
+    let width_i32 = i32::try_from(width)
+        .map_err(|_| invalid_jpeg(format!("width {width} exceeds the TurboJPEG range")))?;
+    let height_i32 = i32::try_from(height)
+        .map_err(|_| invalid_jpeg(format!("height {height} exceeds the TurboJPEG range")))?;
+    let row_stride = width
+        .checked_mul(out_channels)
+        .and_then(|value| i32::try_from(value).ok())
+        .ok_or_else(|| invalid_jpeg(format!("pitch overflow for {width}x{out_channels}")))?;
+
+    let limits = image.limits();
+    let overflow = || {
+        CoderError::Limit(CoreError::AllocationLimitExceeded {
+            required_bytes: u64::MAX,
+            limit_bytes: limits.max_memory_bytes,
+        })
+    };
+    let required_bytes = (width as u64)
+        .checked_mul(height as u64)
+        .and_then(|pixels| pixels.checked_mul(out_channels as u64))
+        .ok_or_else(overflow)?;
+    if required_bytes > limits.max_memory_bytes {
+        return Err(CoderError::Limit(CoreError::AllocationLimitExceeded {
+            required_bytes,
+            limit_bytes: limits.max_memory_bytes,
+        }));
+    }
+    let capacity = usize::try_from(required_bytes).map_err(|_| overflow())?;
+
+    let mut data: Vec<u8> = Vec::with_capacity(capacity);
+    let alpha_offset = image
+        .channel_map()
+        .offset(PixelChannel::Alpha)
+        .map(usize::from);
+    let mut row_error: Option<CoderError> = None;
+    let walk = image.pixels().for_each_row(&mut |_y, row| {
+        if row_error.is_some() {
+            return Ok(());
+        }
+        match encode_row_into(
+            row,
+            colorspace,
+            image.alpha_trait(),
+            alpha_offset,
+            width,
+            &mut data,
+        ) {
+            Ok(()) => Ok(()),
+            Err(error) => {
+                row_error = Some(error);
+                Err(CoreError::UnsupportedOperation("JPEG encode row"))
+            }
+        }
+    });
+    if let Some(error) = row_error {
+        return Err(error);
+    }
+    walk.map_err(CoderError::Core)?;
+    if data.len() != capacity {
+        return Err(invalid_jpeg(format!(
+            "encoded input buffer is {} bytes, expected {capacity}",
+            data.len()
+        )));
+    }
+
+    // SAFETY: `tj3Init(TJINIT_COMPRESS)` returns a new handle or NULL.
+    let handle = TurboHandle(unsafe { raw::tj3Init(raw::TJINIT_TJINIT_COMPRESS as i32) });
+    if handle.0.is_null() {
+        return Err(CoderError::InvalidData {
+            format: "JPEG",
+            detail: "tj3Init(TJINIT_COMPRESS) failed".to_string(),
+        });
+    }
+    let (mut subsamp, fastdct, optimize) = jpeg_params(quality);
+    if pixel_format == raw::TJPF_TJPF_GRAY {
+        // Grayscale JPEGs require TJSAMP_GRAY (chroma sampling is irrelevant).
+        subsamp = raw::TJSAMP_TJSAMP_GRAY;
+    }
+    let params: [(u32, i32); 5] = [
+        (raw::TJPARAM_TJPARAM_QUALITY, i32::from(quality)),
+        (raw::TJPARAM_TJPARAM_SUBSAMP, subsamp),
+        (raw::TJPARAM_TJPARAM_OPTIMIZE, optimize),
+        (raw::TJPARAM_TJPARAM_FASTDCT, fastdct),
+        (
+            raw::TJPARAM_TJPARAM_PROGRESSIVE,
+            i32::from(opts.progressive),
+        ),
+    ];
+    for (param, value) in params {
+        // SAFETY: `handle` is a live compressor handle; `TJPARAM_*` are u32 in
+        // the bindings while `tj3Set` takes `i32`.
+        let rc = unsafe { raw::tj3Set(handle.0, param as i32, value) };
+        if rc != 0 {
+            return Err(raw_jpeg_error(
+                handle.0,
+                &format!("tj3Set(TJPARAM {param}) failed"),
+            ));
+        }
+    }
+
+    let mut jpeg_buf: *mut u8 = ptr::null_mut();
+    let mut jpeg_len: raw::size_t = 0;
+    // SAFETY: `data` is an interleaved width*pitch/width... RGB8/Gray8 buffer of
+    // `width * height * out_channels` bytes; `pitch = width * out_channels`.
+    let rc = unsafe {
+        raw::tj3Compress8(
+            handle.0,
+            data.as_ptr(),
+            width_i32,
+            row_stride,
+            height_i32,
+            pixel_format,
+            &mut jpeg_buf,
+            &mut jpeg_len,
+        )
+    };
+    let jpeg_buffer = JpegBuffer(jpeg_buf);
+    if rc != 0 {
+        return Err(raw_jpeg_error(handle.0, "tj3Compress8 failed"));
+    }
+    if jpeg_buf.is_null() {
+        return Err(invalid_jpeg("tj3Compress8 returned a null buffer"));
+    }
+    // SAFETY: on success TurboJPEG allocated `jpeg_len` bytes at `jpeg_buf`;
+    // the guard frees it after the copy.
+    let encoded = unsafe { core::slice::from_raw_parts(jpeg_buffer.0, jpeg_len as usize) };
+    let result = encoded.to_vec();
+    drop(jpeg_buffer);
+    drop(handle);
+    Ok(result)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn jpeg_params_follow_im_coders_jpeg_defaults() {
+        // quality >= 90: 4:4:4, ISLOW (fastdct=0), optimize=1.
+        assert_eq!(jpeg_params(92), (raw::TJSAMP_TJSAMP_444, 0, 1), "q92");
+        assert_eq!(jpeg_params(91), (raw::TJSAMP_TJSAMP_444, 0, 1), "q91");
+        assert_eq!(jpeg_params(100), (raw::TJSAMP_TJSAMP_444, 0, 1), "q100");
+        // quality == 90: 4:4:4 but FASTDCT=1 (IM `quality <= 90` rule).
+        assert_eq!(jpeg_params(90), (raw::TJSAMP_TJSAMP_444, 1, 1), "q90");
+        // quality <= 89: 4:2:0, FASTDCT=1, optimize=1.
+        for q in [89u8, 75, 50, 1] {
+            assert_eq!(jpeg_params(q), (raw::TJSAMP_TJSAMP_420, 1, 1), "q{q}");
+        }
+    }
 
     #[test]
     fn cmyk_tj_to_srgb_vectors_and_rounding() {

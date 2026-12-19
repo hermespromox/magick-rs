@@ -11,7 +11,7 @@ mod png;
 mod ppm;
 
 pub use error::CoderError;
-pub use jpeg::cmyk_tj_to_srgb;
+pub use jpeg::{cmyk_tj_to_srgb, encode_jpeg};
 
 use magick_core::{CachePolicy, Error, Image, Limits, Sequence};
 
@@ -105,7 +105,8 @@ pub fn decode(
     }
 }
 
-/// Encodes `image` to `format` (case-insensitive: `"png"`, `"ppm"`/`"pnm"`).
+/// Encodes `image` to `format` (case-insensitive: `"png"`, `"ppm"`/`"pnm"`,
+/// `"jpeg"`/`"jpg"`).
 ///
 /// Any other format name returns
 /// `CoderError::UnsupportedFormat { format }` carrying the caller's string.
@@ -113,6 +114,7 @@ pub fn encode(image: &Image, format: &str, opts: &EncodeOptions) -> Result<Vec<u
     match format.to_ascii_lowercase().as_str() {
         "png" => png::encode_png(image, opts),
         "ppm" | "pnm" => ppm::encode_ppm(image, opts),
+        "jpeg" | "jpg" => jpeg::encode_jpeg(image, opts),
         _ => Err(CoderError::UnsupportedFormat {
             format: format.to_string(),
         }),
@@ -141,7 +143,7 @@ pub fn encode_sequence(
     opts: &EncodeOptions,
 ) -> Result<Vec<u8>, CoderError> {
     match format.to_ascii_lowercase().as_str() {
-        "png" | "ppm" | "pnm" => {}
+        "png" | "ppm" | "pnm" | "jpeg" | "jpg" => {}
         _ => {
             return Err(CoderError::UnsupportedFormat {
                 format: format.to_string(),
