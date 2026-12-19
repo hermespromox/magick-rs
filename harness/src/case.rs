@@ -38,6 +38,11 @@ pub struct Case {
     pub id: String,
     pub suite: String,
     pub config: Config,
+    /// Optional ImageMagick subcommand (e.g. `identify`) placed before
+    /// operations and inputs. Without it, staged inputs come first (default
+    /// `magick <inputs> <operations> <outputs>` argument order).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub command: Option<String>,
     #[serde(default)]
     pub inputs: Vec<String>,
     #[serde(default)]

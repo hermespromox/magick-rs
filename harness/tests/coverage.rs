@@ -467,6 +467,7 @@ fn coverage_gen_cli_init_and_apply() {
         commit_sha: "66f4398441a0cdc08324962a98b0c472f7df0cee".into(),
         configs: vec!["q16".into()],
         command: "test".into(),
+        reference_digest: None,
     };
     let formats_path = dir.path().join("formats.json");
     let commands_path = dir.path().join("commands.json");
@@ -597,6 +598,7 @@ fn coverage_gen_cli_non_pass_and_unchecked_results_record_nothing() {
         commit_sha: "66f4398441a0cdc08324962a98b0c472f7df0cee".into(),
         configs: vec!["q16".into()],
         command: "test".into(),
+        reference_digest: None,
     };
     let formats_path = dir.path().join("formats.json");
     let commands_path = dir.path().join("commands.json");

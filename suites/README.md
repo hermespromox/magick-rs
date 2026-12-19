@@ -53,6 +53,24 @@ from coverage results and reported by `compare` as
 A case with `"expected_exit": 1` (non-zero) and `"outputs": []` is valid: error
 cases emit no output files, only streams/exit code.
 
+### Subcommand cases (`command`)
+
+An optional `"command"` field (e.g. `"identify"`) selects an ImageMagick
+subcommand; argument order becomes `magick <command> <operations> <inputs>
+<outputs>` instead of the default `magick <inputs> <operations> <outputs>`.
+A command case may declare `"outputs": []` (stdout/exit-code fixture, like
+`identify`); cases without a command still require a resolvable output unless
+`expected_exit` is non-zero.
+
+### Comparison modes
+
+`record` stores each output file's `ComparisonMode` in `recording.json`: raster
+outputs use `pixels_exact` for q8/q16 and `pixels_tol` with
+`max_abs_diff: 0.0, allow_out_of_range: true` for q16-hdri; `.json` outputs use
+`structured`; other extensions use `binary`. Suite entries do not carry a
+per-case override field in Phase 1; the config-dependent default stored at
+record time is the comparison contract.
+
 ### Configurations
 
 Root `compare` defaults to `--config q16`. Cases whose `config` differs from the

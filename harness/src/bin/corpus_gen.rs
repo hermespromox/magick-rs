@@ -359,6 +359,7 @@ fn index(dir: &Path) -> Result<()> {
             .map(|c| c.to_string())
             .collect(),
         command: "bash harness/scripts/gen_corpus.sh".to_string(),
+        reference_digest: None,
     };
     if let Err(errors) = check_caps(&entries, dir) {
         for error in &errors {

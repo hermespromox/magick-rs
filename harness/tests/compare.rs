@@ -291,6 +291,7 @@ fn default_mode_depends_on_config() {
         id: "c".into(),
         suite: "s".into(),
         config,
+        command: None,
         inputs: vec![],
         operations: vec![],
         outputs: vec!["out.png".into()],

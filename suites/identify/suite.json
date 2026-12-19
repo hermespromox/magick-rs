@@ -1,0 +1,52 @@
+{
+  "name": "identify",
+  "feature": "-identify",
+  "variant": "invoke",
+  "cases": [
+    {
+      "id": "identify-png-rgb@q8",
+      "suite": "identify",
+      "config": "q8",
+      "command": "identify",
+      "inputs": [
+        "png-rgb@q8"
+      ],
+      "operations": [
+        "-format",
+        "%m %wx%h %[colorspace] %z"
+      ],
+      "outputs": [],
+      "expected_exit": 0
+    },
+    {
+      "id": "identify-png-rgb@q16",
+      "suite": "identify",
+      "config": "q16",
+      "command": "identify",
+      "inputs": [
+        "png-rgb@q16"
+      ],
+      "operations": [
+        "-format",
+        "%m %wx%h %[colorspace] %z"
+      ],
+      "outputs": [],
+      "expected_exit": 0
+    },
+    {
+      "id": "identify-png-rgb@q16-hdri",
+      "suite": "identify",
+      "config": "q16-hdri",
+      "command": "identify",
+      "inputs": [
+        "png-rgb@q16-hdri"
+      ],
+      "operations": [
+        "-format",
+        "%m %wx%h %[colorspace] %z"
+      ],
+      "outputs": [],
+      "expected_exit": 0
+    }
+  ]
+}

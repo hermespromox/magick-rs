@@ -52,6 +52,7 @@ fn record_writes_files_verifies_hash_and_uses_unique_dirs() {
         id: "demo@q16".into(),
         suite: "demo".into(),
         config: Config::Q16,
+        command: None,
         inputs: vec![],
         operations: vec!["-resize".into(), "50%".into()],
         outputs: vec!["out.png".into()],
@@ -94,6 +95,7 @@ fn record_case_writes_streams_and_recording_metadata() {
         id: "meta@q16".into(),
         suite: "demo".into(),
         config: Config::Q16,
+        command: None,
         inputs: vec!["in.ppm".into()],
         operations: vec!["-resize".into(), "50%".into()],
         outputs: vec!["out.ppm".into()],
@@ -133,6 +135,7 @@ fn record_case_uses_hdri_tolerance_mode_for_rasters() {
         id: "hdri@q16-hdri".into(),
         suite: "demo".into(),
         config: Config::Q16Hdri,
+        command: None,
         inputs: vec![],
         operations: vec![],
         outputs: vec!["out.png".into()],
@@ -182,6 +185,7 @@ fn record_case_resolves_inputs_from_corpus_dir() {
         id: "cap@q16".into(),
         suite: "demo".into(),
         config: Config::Q16,
+        command: None,
         inputs: vec!["pic.ppm".into()],
         operations: vec![],
         outputs: vec!["out.*".into()],
@@ -245,6 +249,7 @@ fn script_case() -> Case {
         id: "script@q16".into(),
         suite: "demo".into(),
         config: Config::Q16,
+        command: None,
         inputs: vec![],
         operations: vec![],
         outputs: vec!["out.ppm".into()],
@@ -462,6 +467,106 @@ fn suite_validates_resolvable_output_arguments() {
     }"#;
     fs::write(dir.path().join("suite.json"), literal_with_percent_op).unwrap();
     load_suite(dir.path()).unwrap();
+}
+
+#[test]
+fn suite_accepts_command_case_without_outputs_and_rejects_invalid_command() {
+    let dir = tempfile::tempdir().unwrap();
+    let identify = r#"{
+        "name": "identify",
+        "cases": [{
+            "id": "identify-png@q16",
+            "suite": "identify",
+            "config": "q16",
+            "command": "identify",
+            "inputs": ["png-rgb@q16"],
+            "operations": ["-format", "%m %wx%h"],
+            "outputs": [],
+            "expected_exit": 0
+        }]
+    }"#;
+    fs::write(dir.path().join("suite.json"), identify).unwrap();
+    let suite = load_suite(dir.path()).unwrap();
+    assert_eq!(suite.cases[0].command.as_deref(), Some("identify"));
+    assert!(suite.cases[0].outputs.is_empty());
+
+    let bad = r#"{
+        "name": "identify",
+        "cases": [{
+            "id": "bad@q16",
+            "suite": "identify",
+            "config": "q16",
+            "command": "../identify",
+            "outputs": []
+        }]
+    }"#;
+    fs::write(dir.path().join("suite.json"), bad).unwrap();
+    let err = load_suite(dir.path()).unwrap_err();
+    assert!(format!("{err:#}").contains("invalid command"));
+
+    // Without a command or non-zero exit, empty outputs remain invalid.
+    let no_outputs = r#"{
+        "name": "demo",
+        "cases": [{
+            "id": "c@q16",
+            "suite": "demo",
+            "config": "q16",
+            "outputs": []
+        }]
+    }"#;
+    fs::write(dir.path().join("suite.json"), no_outputs).unwrap();
+    let err = load_suite(dir.path()).unwrap_err();
+    assert!(format!("{err:#}").contains("no resolvable output argument"));
+}
+
+#[test]
+fn record_provenance_includes_reference_digest_when_engine_provides_one() {
+    struct DigestEngine;
+    impl Engine for DigestEngine {
+        fn name(&self) -> &str {
+            "ref"
+        }
+        fn run(&self, _case: &Case, _limits: &Limits) -> anyhow::Result<EngineOutput> {
+            Ok(EngineOutput {
+                stdout: vec![],
+                stderr: vec![],
+                exit_code: 0,
+                files: BTreeMap::new(),
+            })
+        }
+        fn reference_digest(&self, _config: Config) -> Option<String> {
+            Some("repo@sha256:deadbeef".to_string())
+        }
+    }
+    let corpus = tempfile::tempdir().unwrap();
+    let case = Case {
+        id: "id@q16".into(),
+        suite: "identify".into(),
+        config: Config::Q16,
+        command: Some("identify".into()),
+        inputs: vec![],
+        operations: vec![],
+        outputs: vec![],
+        expected_exit: 0,
+        feature: None,
+        variant: None,
+    };
+    let out = tempfile::tempdir().unwrap();
+    record_case(
+        &DigestEngine,
+        &case,
+        &Limits::default(),
+        corpus.path(),
+        out.path(),
+    )
+    .unwrap();
+    let rec: Recording =
+        serde_json::from_str(&fs::read_to_string(out.path().join("recording.json")).unwrap())
+            .unwrap();
+    assert_eq!(
+        rec.provenance.reference_digest.as_deref(),
+        Some("repo@sha256:deadbeef")
+    );
 }
 
 #[test]

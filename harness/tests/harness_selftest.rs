@@ -46,6 +46,7 @@ fn make_case(suite: &str, id: &str, feature: Option<&str>, variant: Option<&str>
         id: id.to_string(),
         suite: suite.to_string(),
         config: Config::Q16,
+        command: None,
         inputs: vec![],
         operations: vec!["out.ppm".to_string()],
         outputs: vec!["out.*".to_string()],
@@ -516,6 +517,7 @@ fn write_initial_coverage(path: &Path, feature: &str, variant: &str) {
                 .map(|config| config.as_str().to_string())
                 .collect(),
             command: "harness-selftest".to_string(),
+            reference_digest: None,
         },
         entries: vec![CoverageEntry {
             feature: feature.to_string(),

@@ -61,6 +61,11 @@ pub struct EngineOutput {
 pub trait Engine {
     fn name(&self) -> &str;
     fn run(&self, case: &Case, limits: &Limits) -> anyhow::Result<EngineOutput>;
+    /// Pinned reference image reference used by this engine for `config`, when
+    /// the engine runs a container image.
+    fn reference_digest(&self, _config: Config) -> Option<String> {
+        None
+    }
 }
 
 /// Read `docker/pin/digests.txt` into a config → digest reference map.
@@ -202,11 +207,20 @@ fn is_literal_output(output: &str) -> bool {
 /// patterns only; the output template (e.g. `out-%d.png`) must be listed in
 /// `case.operations`, which suite validation enforces.
 fn build_arguments(case: &Case, staged_names: &[String], input_prefix: &str) -> Vec<String> {
-    let mut args: Vec<String> = staged_names
+    let inputs: Vec<String> = staged_names
         .iter()
         .map(|name| format!("{input_prefix}/{name}"))
         .collect();
-    args.extend(case.operations.iter().cloned());
+    let mut args: Vec<String> = Vec::new();
+    if let Some(command) = &case.command {
+        // Subcommand form: `magick identify <operations> <inputs> <outputs>`.
+        args.push(command.clone());
+        args.extend(case.operations.iter().cloned());
+        args.extend(inputs);
+    } else {
+        args.extend(inputs);
+        args.extend(case.operations.iter().cloned());
+    }
     for output in &case.outputs {
         if is_literal_output(output) {
             args.push(output.clone());
@@ -468,6 +482,10 @@ impl Engine for RefContainerEngine {
         "ref"
     }
 
+    fn reference_digest(&self, config: Config) -> Option<String> {
+        self.digests.get(&config).cloned()
+    }
+
     fn run(&self, case: &Case, limits: &Limits) -> anyhow::Result<EngineOutput> {
         let digest = self
             .digests
@@ -644,16 +662,17 @@ fn default_comparison(case: &Case, name: &str) -> ComparisonMode {
     }
 }
 
-fn provenance_for(case: &Case) -> Provenance {
+fn provenance_for(case: &Case, reference_digest: Option<String>) -> Provenance {
     Provenance {
         reference_version: REFERENCE_VERSION.to_string(),
         commit_sha: COMMIT_SHA.to_string(),
         configs: vec![case.config.as_str().to_string()],
         command: format!(
-            "mrs-harness record --suite {} --config {}",
+            "mrs-harness record --suite {} --config {} --engine ref",
             case.suite,
             case.config.as_str()
         ),
+        reference_digest,
     }
 }
 
@@ -702,7 +721,7 @@ pub fn record_case(
         .with_context(|| format!("writing {}", out_dir.join("stderr").display()))?;
     let recording = Recording {
         case: case.clone(),
-        provenance: provenance_for(case),
+        provenance: provenance_for(case, engine.reference_digest(case.config)),
         limits: limits.clone(),
         stdout: output.stdout.clone(),
         stderr: output.stderr.clone(),
@@ -766,6 +785,7 @@ mod tests {
             id: "c@q16".into(),
             suite: "s".into(),
             config: Config::Q16,
+            command: None,
             inputs: vec![],
             operations: operations.iter().map(|s| s.to_string()).collect(),
             outputs: outputs.iter().map(|s| s.to_string()).collect(),
@@ -807,5 +827,35 @@ mod tests {
                 "b.png"
             ]
         );
+    }
+
+    #[test]
+    fn build_arguments_places_subcommand_before_operations_and_inputs() {
+        let mut case = case_with(&["-format", "%m %wx%h", "out.png"], &[]);
+        case.command = Some("identify".into());
+        assert_eq!(
+            build_arguments(&case, &["image.png".into()], "/work/in"),
+            vec![
+                "identify",
+                "-format",
+                "%m %wx%h",
+                "out.png",
+                "/work/in/image.png"
+            ]
+        );
+    }
+
+    #[test]
+    fn reference_digest_is_reported_by_ref_engine() {
+        let digests = BTreeMap::from([(Config::Q16, "repo@sha256:abc".to_string())]);
+        let engine = RefContainerEngine {
+            digests,
+            corpus_dir: PathBuf::from("corpus"),
+        };
+        assert_eq!(
+            engine.reference_digest(Config::Q16),
+            Some("repo@sha256:abc".to_string())
+        );
+        assert_eq!(engine.reference_digest(Config::Q8), None);
     }
 }

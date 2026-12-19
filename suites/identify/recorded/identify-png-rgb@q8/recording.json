@@ -1,0 +1,56 @@
+{
+  "case": {
+    "id": "identify-png-rgb@q8",
+    "suite": "identify",
+    "config": "q8",
+    "command": "identify",
+    "inputs": [
+      "png-rgb@q8"
+    ],
+    "operations": [
+      "-format",
+      "%m %wx%h %[colorspace] %z"
+    ],
+    "outputs": [],
+    "expected_exit": 0
+  },
+  "provenance": {
+    "reference_version": "7.1.2-38",
+    "commit_sha": "66f4398441a0cdc08324962a98b0c472f7df0cee",
+    "configs": [
+      "q8"
+    ],
+    "command": "mrs-harness record --suite identify --config q8 --engine ref",
+    "reference_digest": "ghcr.io/hermespromox/magick-rs-ref@sha256:8d43e1eac9a92f2d868dcfb34168cb0bba32a2cfc101fc6f742b7b33f8946590"
+  },
+  "limits": {
+    "timeout": {
+      "secs": 30,
+      "nanos": 0
+    },
+    "memory_bytes": 2147483648,
+    "max_file_bytes": 67108864,
+    "max_total_bytes": 268435456
+  },
+  "stdout": [
+    80,
+    78,
+    71,
+    32,
+    49,
+    55,
+    120,
+    49,
+    51,
+    32,
+    115,
+    82,
+    71,
+    66,
+    32,
+    56
+  ],
+  "stderr": [],
+  "exit_code": 0,
+  "files": []
+}

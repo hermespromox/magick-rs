@@ -90,8 +90,19 @@ pub fn validate_suite(suite: &Suite) -> Result<()> {
                 suite.name
             );
         }
-        let error_case_without_outputs = case.expected_exit != 0 && case.outputs.is_empty();
-        if !has_resolvable_output(case) && !error_case_without_outputs {
+        if let Some(command) = &case.command {
+            if command.is_empty()
+                || command.starts_with('-')
+                || command
+                    .chars()
+                    .any(|ch| ch.is_whitespace() || ch == '/' || ch == '\\' || ch == '\0')
+            {
+                bail!("case {} has invalid command {:?}", case.id, command);
+            }
+        }
+        let allows_no_output =
+            case.outputs.is_empty() && (case.expected_exit != 0 || case.command.is_some());
+        if !has_resolvable_output(case) && !allows_no_output {
             bail!(
                 "case {} has no resolvable output argument: declare a literal outputs entry or list the output template (e.g. out-%d.png) in operations for glob outputs",
                 case.id

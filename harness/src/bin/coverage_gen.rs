@@ -80,6 +80,7 @@ fn main() -> Result<()> {
                 commit_sha: formats_file.provenance.commit_sha,
                 configs,
                 command: "bash harness/scripts/gen_coverage.sh".to_string(),
+                reference_digest: None,
             };
             let formats_count = entries
                 .iter()

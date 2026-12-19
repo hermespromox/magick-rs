@@ -1,0 +1,152 @@
+{
+  "name": "errors",
+  "cases": [
+    {
+      "id": "missing-input@q8",
+      "suite": "errors",
+      "config": "q8",
+      "inputs": [],
+      "operations": [
+        "missing.png",
+        "out.png"
+      ],
+      "outputs": [],
+      "expected_exit": 1
+    },
+    {
+      "id": "unknown-option@q8",
+      "suite": "errors",
+      "config": "q8",
+      "inputs": [],
+      "operations": [
+        "-bogus"
+      ],
+      "outputs": [],
+      "expected_exit": 1
+    },
+    {
+      "id": "truncated-png@q8",
+      "suite": "errors",
+      "config": "q8",
+      "inputs": [
+        "errors/truncated@q16"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 1
+    },
+    {
+      "id": "not-an-image@q8",
+      "suite": "errors",
+      "config": "q8",
+      "inputs": [
+        "errors/not-an-image@q16"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 1
+    },
+    {
+      "id": "missing-input@q16",
+      "suite": "errors",
+      "config": "q16",
+      "inputs": [],
+      "operations": [
+        "missing.png",
+        "out.png"
+      ],
+      "outputs": [],
+      "expected_exit": 1
+    },
+    {
+      "id": "unknown-option@q16",
+      "suite": "errors",
+      "config": "q16",
+      "inputs": [],
+      "operations": [
+        "-bogus"
+      ],
+      "outputs": [],
+      "expected_exit": 1
+    },
+    {
+      "id": "truncated-png@q16",
+      "suite": "errors",
+      "config": "q16",
+      "inputs": [
+        "errors/truncated@q16"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 1
+    },
+    {
+      "id": "not-an-image@q16",
+      "suite": "errors",
+      "config": "q16",
+      "inputs": [
+        "errors/not-an-image@q16"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 1
+    },
+    {
+      "id": "missing-input@q16-hdri",
+      "suite": "errors",
+      "config": "q16-hdri",
+      "inputs": [],
+      "operations": [
+        "missing.png",
+        "out.png"
+      ],
+      "outputs": [],
+      "expected_exit": 1
+    },
+    {
+      "id": "unknown-option@q16-hdri",
+      "suite": "errors",
+      "config": "q16-hdri",
+      "inputs": [],
+      "operations": [
+        "-bogus"
+      ],
+      "outputs": [],
+      "expected_exit": 1
+    },
+    {
+      "id": "truncated-png@q16-hdri",
+      "suite": "errors",
+      "config": "q16-hdri",
+      "inputs": [
+        "errors/truncated@q16"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 1
+    },
+    {
+      "id": "not-an-image@q16-hdri",
+      "suite": "errors",
+      "config": "q16-hdri",
+      "inputs": [
+        "errors/not-an-image@q16"
+      ],
+      "operations": [],
+      "outputs": [
+        "out.png"
+      ],
+      "expected_exit": 1
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+name: Record differential suites
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: read
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned toolchain (rust-toolchain.toml)
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+          rustup show
+          cargo --version
+
+      - name: Log in to GHCR
+        run: |
+          set -euo pipefail
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Record all suites under q8, q16 and q16-hdri
+        run: |
+          set -euo pipefail
+          for s in png-basic jpeg-basic gif-basic identify errors; do
+            for c in q8 q16 q16-hdri; do
+              cargo run --locked -p magick-harness -- record \
+                --suite "suites/$s" --config "$c" --engine ref
+            done
+          done
+
+      - name: Validate suites
+        run: cargo run --locked -p magick-harness -- validate --suites suites
+
+      - name: Upload recorded artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: recorded-suites
+          path: suites/*/recorded/
+
+      - name: Commit recorded fixtures
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add suites
+          if git diff --cached --quiet; then
+            echo "no recorded fixture changes"
+          else
+            git commit -m "test: recorded differential suites for png/jpeg/gif/identify/errors in q8, q16 and q16-hdri"
+            git push
+          fi

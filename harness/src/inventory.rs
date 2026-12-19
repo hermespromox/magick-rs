@@ -16,6 +16,10 @@ pub struct Provenance {
     pub commit_sha: String,
     pub configs: Vec<String>,
     pub command: String,
+    /// Pinned OCI image reference (`repo@sha256:...`) used to produce the
+    /// output, when the generator ran the reference container.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reference_digest: Option<String>,
 }
 
 /// One entry of `magick -list format`.
