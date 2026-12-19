@@ -446,7 +446,10 @@ fn parse_webp_frame(path: &Path) -> Result<ParsedWebpFrame> {
                 height = ((bits >> 14) & 0x3fff) + 1;
                 chunks.push((fourcc, payload.to_vec()));
             }
-            b"ALPH" => chunks.push((fourcc, payload.to_vec())),
+            b"ALPH" => bail!(
+                "{}: alpha WebP frames (ALPH chunk) are not supported",
+                path.display()
+            ),
             _ => {}
         }
         pos = end + (size & 1);

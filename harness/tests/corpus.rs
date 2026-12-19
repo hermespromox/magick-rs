@@ -322,9 +322,22 @@ fn committed_corpus_covers_base_and_all_derived_categories() {
             "id {} missing format variant",
             entry.id
         );
-        assert_eq!(entry.source, "derived-by-reference 7.1.2-38");
+        let expected_source = if entry.id.starts_with("webp-anim@") {
+            "derived-by-reference 7.1.2-38 (frames); container muxed by corpus-gen"
+        } else {
+            "derived-by-reference 7.1.2-38"
+        };
+        assert_eq!(entry.source, expected_source);
         let derivation = entry.derivation.as_deref().expect("derived starts magick");
         assert!(derivation.starts_with("magick "), "{derivation}");
+        if entry.id.starts_with("webp-anim@") {
+            let expected_mux = " && corpus-gen mux-webp --out synthetic/";
+            assert!(
+                derivation.contains(expected_mux),
+                "webp-anim derivation must record the exact mux command: {derivation}"
+            );
+            assert!(derivation.contains("--delay-ms 20"), "{derivation}");
+        }
         assert!(entry.license.starts_with("CC0-1.0"), "{}", entry.license);
         assert!(entry.sha256.len() == 64, "{}", entry.sha256);
         assert!(
@@ -506,6 +519,39 @@ fn mux_webp_builds_animated_container_and_committed_webp_anim_has_three_frames()
         .unwrap();
     assert!(first.status.success());
     assert_eq!(bytes, fs::read(dir.path().join("again.webp")).unwrap());
+}
+
+#[test]
+fn mux_webp_rejects_alpha_frames() {
+    let dir = tempfile::tempdir().unwrap();
+    let frame = dir.path().join("alpha.webp");
+    let mut body = Vec::new();
+    // VP8X with canvas 1x1 (flags alpha + animation), then an ALPH chunk.
+    body.extend_from_slice(b"VP8X");
+    body.extend_from_slice(&10u32.to_le_bytes());
+    body.extend_from_slice(&[0x12, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    body.extend_from_slice(b"ALPH");
+    body.extend_from_slice(&2u32.to_le_bytes());
+    body.extend_from_slice(&[0x00, 0x00]);
+    let mut bytes = Vec::new();
+    bytes.extend_from_slice(b"RIFF");
+    bytes.extend_from_slice(&((body.len() + 4) as u32).to_le_bytes());
+    bytes.extend_from_slice(b"WEBP");
+    bytes.extend_from_slice(&body);
+    fs::write(&frame, bytes).unwrap();
+
+    let out = dir.path().join("out.webp");
+    let bin = env!("CARGO_BIN_EXE_corpus-gen");
+    let result = Command::new(bin)
+        .args(["mux-webp", "--out"])
+        .arg(&out)
+        .arg(&frame)
+        .output()
+        .unwrap();
+    assert!(!result.status.success(), "alpha frames must be rejected");
+    let stderr = String::from_utf8_lossy(&result.stderr);
+    assert!(stderr.contains("alpha WebP"), "unexpected stderr: {stderr}");
+    assert!(!out.exists());
 }
 
 #[test]

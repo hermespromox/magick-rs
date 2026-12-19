@@ -139,6 +139,20 @@ Objectif : corpus **reproductible** et **légalement committable**.
 - Chaque entrée du corpus a un identifiant stable (`<nom>@<hash-input>`), des
   attributs (dimensions, format, espace, profondeur, config IM).
 
+### Limitation de la référence : WebP animé
+
+La référence épinglée ImageMagick 7.1.2-38 ne dispose pas de writer WebP animé :
+une sortie multi-images WebP est écrite en fichiers séparés, et son reader
+rejette un fichier WebP animé (`data encoding scheme is not supported`). Pour
+les entrées `webp-anim@*`, les frames sont donc réellement encodées par la
+référence épinglée (une frame par fichier, pour chacune des configurations
+q8/q16/q16-hdri), puis le conteneur RIFF animé (`VP8X`/`ANIM`/`ANMF`) est muxé
+par `corpus-gen mux-webp`. La provenance de ces entrées est qualifiée en
+conséquence (`source` : `derived-by-reference 7.1.2-38 (frames); container
+muxed by corpus-gen`). La Phase 2 n'aura pas d'oracle de référence pour décoder
+`webp-anim` et devra documenter une source alternative (outil ou bibliothèque
+externe épinglée) pour la comparaison différentielle de ce format.
+
 ## 5. Harnais de tests différentiels
 
 ### 5.1 Modèle
