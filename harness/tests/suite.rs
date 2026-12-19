@@ -363,7 +363,7 @@ fn suite_loads_validates_and_filters_configs() {
         "name": "demo",
         "cases": [
             {"id": "a@q16", "suite": "demo", "config": "q16", "operations": ["-resize", "50%"], "outputs": ["out.png"]},
-            {"id": "a@q8", "suite": "demo", "config": "q8"}
+            {"id": "a@q8", "suite": "demo", "config": "q8", "operations": ["out.png"]}
         ]
     }"#;
     fs::write(suite_dir.join("suite.json"), json).unwrap();
@@ -386,8 +386,8 @@ fn suite_rejects_duplicate_ids_and_mismatched_suite_names() {
     let dup = r#"{
         "name": "demo",
         "cases": [
-            {"id": "dup@q16", "suite": "demo", "config": "q16"},
-            {"id": "dup@q16", "suite": "demo", "config": "q8"}
+            {"id": "dup@q16", "suite": "demo", "config": "q16", "operations": ["out.png"]},
+            {"id": "dup@q16", "suite": "demo", "config": "q8", "operations": ["out.png"]}
         ]
     }"#;
     fs::write(dir.path().join("suite.json"), dup).unwrap();
@@ -407,6 +407,51 @@ fn suite_rejects_duplicate_ids_and_mismatched_suite_names() {
     }"#;
     fs::write(dir.path().join("suite.json"), unsafe_id).unwrap();
     assert!(load_suite(dir.path()).is_err());
+}
+
+#[test]
+fn suite_validates_resolvable_output_arguments() {
+    let dir = tempfile::tempdir().unwrap();
+    let glob_with_template = r#"{
+        "name": "demo",
+        "cases": [{
+            "id": "gif@q16",
+            "suite": "demo",
+            "config": "q16",
+            "operations": ["-resize", "50%", "out-%d.png"],
+            "outputs": ["out-*.png"]
+        }]
+    }"#;
+    fs::write(dir.path().join("suite.json"), glob_with_template).unwrap();
+    let suite = load_suite(dir.path()).unwrap();
+    assert_eq!(suite.cases[0].outputs, vec!["out-*.png".to_string()]);
+
+    let glob_without_template = r#"{
+        "name": "demo",
+        "cases": [{
+            "id": "gif@q16",
+            "suite": "demo",
+            "config": "q16",
+            "operations": ["-resize", "50%"],
+            "outputs": ["out-*.png"]
+        }]
+    }"#;
+    fs::write(dir.path().join("suite.json"), glob_without_template).unwrap();
+    let err = load_suite(dir.path()).unwrap_err();
+    assert!(format!("{err:#}").contains("no resolvable output argument"));
+
+    let literal_with_percent_op = r#"{
+        "name": "demo",
+        "cases": [{
+            "id": "resize@q16",
+            "suite": "demo",
+            "config": "q16",
+            "operations": ["-resize", "50%"],
+            "outputs": ["out.png"]
+        }]
+    }"#;
+    fs::write(dir.path().join("suite.json"), literal_with_percent_op).unwrap();
+    load_suite(dir.path()).unwrap();
 }
 
 #[test]

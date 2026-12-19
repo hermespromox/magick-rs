@@ -145,66 +145,15 @@ fn supported_format(hint: &str) -> bool {
     )
 }
 
-fn parse_ascii_ppm(bytes: &[u8]) -> Result<Raster, String> {
-    let text = std::str::from_utf8(bytes).map_err(|e| format!("decode error: {e}"))?;
-    let mut tokens = text
-        .lines()
-        .map(|line| line.split('#').next().unwrap_or(""))
-        .flat_map(|line| line.split_whitespace())
-        .collect::<Vec<_>>()
-        .into_iter();
-    let magic = tokens.next().ok_or("decode error: empty PNM")?;
-    if magic != "P2" && magic != "P3" {
-        return Err("decode error: not an ASCII PPM".to_string());
-    }
-    let width: u32 = tokens
-        .next()
-        .and_then(|t| t.parse().ok())
-        .ok_or("decode error: bad PPM width")?;
-    let height: u32 = tokens
-        .next()
-        .and_then(|t| t.parse().ok())
-        .ok_or("decode error: bad PPM height")?;
-    let maxval: u32 = tokens
-        .next()
-        .and_then(|t| t.parse().ok())
-        .ok_or("decode error: bad PPM maxval")?;
-    if maxval == 0 {
-        return Err("decode error: PPM maxval must be non-zero".to_string());
-    }
-    let count = (width as usize)
-        .checked_mul(height as usize)
-        .and_then(|n| n.checked_mul(3))
-        .ok_or("decode error: PPM dimensions overflow")?;
-    let values: Vec<u32> = tokens
-        .take(count)
-        .map(|t| t.parse::<u32>())
-        .collect::<Result<Vec<_>, _>>()
-        .map_err(|e| format!("decode error: bad PPM sample: {e}"))?;
-    if values.len() != count {
-        return Err("decode error: truncated ASCII PPM".to_string());
-    }
-    let storage = if maxval <= 255 {
-        let scaled = values
-            .into_iter()
-            .map(|v| ((u64::from(v) * 255 + u64::from(maxval) / 2) / u64::from(maxval)) as u8)
-            .collect();
-        SampleStorage::U8(scaled)
-    } else {
-        let scaled = values
-            .into_iter()
-            .map(|v| ((u64::from(v) * 65535 + u64::from(maxval) / 2) / u64::from(maxval)) as u16)
-            .collect();
-        SampleStorage::U16(scaled)
-    };
-    Ok(Raster {
-        width,
-        height,
-        colorspace: Colorspace::RGB,
-        storage,
-    })
-}
-
+/// PAM (P7) fallback decoder.
+///
+/// The `image` crate's PNM decoder rejects alpha and CMYK PAM tuples, so P7
+/// is parsed here. Header fields are validated for consistency: non-zero
+/// dimensions, `MAXVAL` in `1..=65535`, and `DEPTH` matching `TUPLTYPE`.
+/// CMYK and CMYKA samples are converted to RGB/RGBA so Phase 1 records them as
+/// `RGB`/`RGBA`, using the standard normalized formula
+/// `R = (1 - C) * (1 - K)`, `G = (1 - M) * (1 - K)`, `B = (1 - Y) * (1 - K)`
+/// (alpha is copied unchanged).
 fn parse_pam(bytes: &[u8]) -> Result<Raster, String> {
     let end = bytes
         .windows(b"ENDHDR".len())
@@ -233,33 +182,82 @@ fn parse_pam(bytes: &[u8]) -> Result<Raster, String> {
         depth.ok_or("decode error: PAM missing DEPTH")?,
         maxval.ok_or("decode error: PAM missing MAXVAL")?,
     );
-    if maxval == 0 || maxval > 65535 {
-        return Err("decode error: unsupported PAM maxval".to_string());
+    if width == 0 || height == 0 {
+        return Err("decode error: PAM dimensions must be non-zero".to_string());
     }
-    let colorspace = match tupltype.as_deref() {
-        Some("BLACKANDWHITE") | Some("GRAYSCALE") => Colorspace::Gray,
-        Some("GRAYSCALE_ALPHA") => Colorspace::GrayAlpha,
-        Some("RGB") => Colorspace::RGB,
-        Some("RGB_ALPHA") => Colorspace::RGBA,
-        Some("CMYK") => Colorspace::CMYK,
-        Some("CMYK_ALPHA") => Colorspace::CMYKA,
-        _ => match depth {
-            1 => Colorspace::Gray,
-            2 => Colorspace::GrayAlpha,
-            3 => Colorspace::RGB,
-            4 => Colorspace::RGBA,
-            _ => Colorspace::Unknown,
+    if maxval == 0 || maxval > 65535 {
+        return Err("decode error: PAM MAXVAL out of range".to_string());
+    }
+
+    #[derive(Clone, Copy)]
+    enum Tuple {
+        Gray,
+        GrayAlpha,
+        Rgb,
+        Rgba,
+        Cmyk,
+        CmykAlpha,
+    }
+    impl Tuple {
+        fn source_depth(self) -> u32 {
+            match self {
+                Tuple::Gray => 1,
+                Tuple::GrayAlpha => 2,
+                Tuple::Rgb => 3,
+                Tuple::Rgba => 4,
+                Tuple::Cmyk => 4,
+                Tuple::CmykAlpha => 5,
+            }
+        }
+        fn output_colorspace(self) -> Colorspace {
+            match self {
+                Tuple::Gray => Colorspace::Gray,
+                Tuple::GrayAlpha => Colorspace::GrayAlpha,
+                Tuple::Rgb | Tuple::Cmyk => Colorspace::RGB,
+                Tuple::Rgba | Tuple::CmykAlpha => Colorspace::RGBA,
+            }
+        }
+    }
+    let tuple = match tupltype.as_deref() {
+        Some("BLACKANDWHITE") | Some("GRAYSCALE") => Tuple::Gray,
+        Some("GRAYSCALE_ALPHA") => Tuple::GrayAlpha,
+        Some("RGB") => Tuple::Rgb,
+        Some("RGB_ALPHA") => Tuple::Rgba,
+        Some("CMYK") => Tuple::Cmyk,
+        Some("CMYK_ALPHA") => Tuple::CmykAlpha,
+        None => match depth {
+            1 => Tuple::Gray,
+            2 => Tuple::GrayAlpha,
+            3 => Tuple::Rgb,
+            4 => Tuple::Rgba,
+            other => return Err(format!("decode error: unsupported PAM depth {other}")),
         },
+        Some(other) => return Err(format!("decode error: unsupported PAM TUPLTYPE {other}")),
     };
+    if depth != tuple.source_depth() {
+        return Err(format!(
+            "decode error: PAM DEPTH {depth} inconsistent with TUPLTYPE (expected {})",
+            tuple.source_depth()
+        ));
+    }
+    let colorspace = tuple.output_colorspace();
+    let output_channels = colorspace.channels() as usize;
+
     let mut data_start = end + b"ENDHDR".len();
-    while data_start < bytes.len() && (bytes[data_start] == b'\n' || bytes[data_start] == b'\r') {
+    // Consume exactly one line terminator; the first sample byte may be 0x0a/0x0d.
+    if data_start < bytes.len() && bytes[data_start] == b'\r' {
+        data_start += 1;
+    }
+    if data_start < bytes.len() && bytes[data_start] == b'\n' {
         data_start += 1;
     }
     let data = &bytes[data_start..];
     let sample_bytes = if maxval <= 255 { 1 } else { 2 };
-    let samples = (width as usize)
+    let pixel_count = (width as usize)
         .checked_mul(height as usize)
-        .and_then(|n| n.checked_mul(depth as usize))
+        .ok_or("decode error: PAM dimensions overflow")?;
+    let samples = pixel_count
+        .checked_mul(depth as usize)
         .ok_or("decode error: PAM dimensions overflow")?;
     let needed = samples
         .checked_mul(sample_bytes)
@@ -267,32 +265,59 @@ fn parse_pam(bytes: &[u8]) -> Result<Raster, String> {
     if data.len() < needed {
         return Err("decode error: truncated PAM data".to_string());
     }
-    let storage = if sample_bytes == 1 {
-        let scale = if maxval == 255 {
-            1.0
-        } else {
-            255.0 / f64::from(maxval)
-        };
-        SampleStorage::U8(
-            data[..needed]
-                .iter()
-                .map(|&b| (f64::from(b) * scale).round() as u8)
-                .collect(),
-        )
+
+    let raw: Vec<u32> = if sample_bytes == 1 {
+        data[..needed].iter().map(|&b| u32::from(b)).collect()
     } else {
-        let scale = if maxval == 65535 {
-            1.0
-        } else {
-            65535.0 / f64::from(maxval)
-        };
-        SampleStorage::U16(
-            data[..needed]
-                .as_chunks::<2>()
-                .0
-                .iter()
-                .map(|c| (f64::from(u16::from_be_bytes(*c)) * scale).round() as u16)
-                .collect(),
-        )
+        data[..needed]
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|c| u32::from(u16::from_be_bytes(*c)))
+            .collect()
+    };
+    if let Some(&bad) = raw.iter().find(|&&value| value > maxval) {
+        return Err(format!(
+            "decode error: PAM sample {bad} exceeds MAXVAL {maxval}"
+        ));
+    }
+    let out_max = if sample_bytes == 1 { 255.0 } else { 65535.0 };
+    let scale = out_max / f64::from(maxval);
+    let output: Vec<u32> = match tuple {
+        Tuple::Cmyk | Tuple::CmykAlpha => {
+            let step = tuple.source_depth() as usize;
+            let with_alpha = matches!(tuple, Tuple::CmykAlpha);
+            let max = f64::from(maxval);
+            let to_out = |value: f64| (value * out_max).round().clamp(0.0, out_max) as u32;
+            raw.chunks_exact(step)
+                .flat_map(|pixel| {
+                    let c = f64::from(pixel[0]) / max;
+                    let m = f64::from(pixel[1]) / max;
+                    let y = f64::from(pixel[2]) / max;
+                    let k = f64::from(pixel[3]) / max;
+                    // Normalized CMYK → RGB: R=(1-C)(1-K), G=(1-M)(1-K), B=(1-Y)(1-K).
+                    let mut out = vec![
+                        to_out((1.0 - c) * (1.0 - k)),
+                        to_out((1.0 - m) * (1.0 - k)),
+                        to_out((1.0 - y) * (1.0 - k)),
+                    ];
+                    if with_alpha {
+                        out.push(to_out(f64::from(pixel[4]) / max));
+                    }
+                    out
+                })
+                .collect()
+        }
+        _ => raw
+            .iter()
+            .map(|&value| (f64::from(value) * scale).round() as u32)
+            .collect(),
+    };
+    debug_assert_eq!(output.len(), pixel_count * output_channels);
+    let storage = if sample_bytes == 1 {
+        SampleStorage::U8(output.iter().map(|&v| v as u8).collect())
+    } else {
+        SampleStorage::U16(output.iter().map(|&v| v as u16).collect())
     };
     Ok(Raster {
         width,
@@ -307,9 +332,9 @@ fn parse_pam(bytes: &[u8]) -> Result<Raster, String> {
 /// `format_hint` only gates which formats the harness accepts; the actual
 /// decoding uses the `image` crate's format detection. Animated images yield
 /// their first frame. CMYK sources are converted to RGB by `image` and thus
-/// recorded as `RGB` in Phase 1. Two PNM cases that `image` cannot express are
-/// parsed here: PAM headers (the `image` PNM decoder rejects RGBA/alpha and
-/// CMYK tuples) and ASCII PPM bodies declared with the `ppm` hint.
+/// recorded as `RGB` in Phase 1. PAM (`P7`) is parsed locally only because the
+/// `image` PNM decoder rejects alpha and CMYK tuples; CMYK PAM is converted to
+/// RGB with the formula documented on `parse_pam`.
 pub fn decode_to_raster(bytes: &[u8], format_hint: &str) -> Result<Raster, String> {
     let hint = format_hint.trim().to_ascii_lowercase();
     if !supported_format(&hint) {
@@ -317,9 +342,6 @@ pub fn decode_to_raster(bytes: &[u8], format_hint: &str) -> Result<Raster, Strin
     }
     if bytes.starts_with(b"P7") {
         return parse_pam(bytes);
-    }
-    if hint == "ppm" && (bytes.starts_with(b"P2") || bytes.starts_with(b"P3")) {
-        return parse_ascii_ppm(bytes);
     }
     let image = image::load_from_memory(bytes).map_err(|e| format!("decode error: {e}"))?;
     let (width, height) = (image.width(), image.height());

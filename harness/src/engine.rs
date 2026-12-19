@@ -104,7 +104,7 @@ fn is_safe_relative(path: &str) -> bool {
         .all(|component| matches!(component, Component::Normal(_)))
 }
 
-fn glob_match(pattern: &str, text: &str) -> bool {
+pub(crate) fn glob_match(pattern: &str, text: &str) -> bool {
     let p: Vec<char> = pattern.chars().collect();
     let t: Vec<char> = text.chars().collect();
     let (mut pi, mut ti) = (0usize, 0usize);
@@ -192,24 +192,24 @@ fn stage_inputs(case: &Case, in_dir: &Path, corpus_dir: Option<&Path>) -> Result
     Ok(names)
 }
 
-/// Build the CLI arguments: staged inputs, then operations, then literal
-/// output names unless the operations already end with an output token.
+/// True when `output` is a literal file name rather than a collection glob.
+fn is_literal_output(output: &str) -> bool {
+    !output.contains('*') && !output.contains('?') && !output.contains('[')
+}
+
+/// Build the CLI arguments: staged inputs, then operations, then every literal
+/// output name in order. Glob outputs (e.g. `out-*.png`) are collection
+/// patterns only; the output template (e.g. `out-%d.png`) must be listed in
+/// `case.operations`, which suite validation enforces.
 fn build_arguments(case: &Case, staged_names: &[String], input_prefix: &str) -> Vec<String> {
     let mut args: Vec<String> = staged_names
         .iter()
         .map(|name| format!("{input_prefix}/{name}"))
         .collect();
     args.extend(case.operations.iter().cloned());
-    let last_is_output = case
-        .operations
-        .last()
-        .map(|token| !token.starts_with('-') && (token.contains('.') || token.contains('%')))
-        .unwrap_or(false);
-    if !last_is_output {
-        for output in &case.outputs {
-            if !output.contains('*') && !output.contains('?') && !output.contains('[') {
-                args.push(output.clone());
-            }
+    for output in &case.outputs {
+        if is_literal_output(output) {
+            args.push(output.clone());
         }
     }
     args
@@ -759,5 +759,51 @@ mod tests {
         assert!(!is_safe_relative("../out.png"));
         assert!(!is_safe_relative("/out.png"));
         assert!(!is_safe_relative(""));
+    }
+
+    fn case_with(operations: &[&str], outputs: &[&str]) -> Case {
+        Case {
+            id: "c@q16".into(),
+            suite: "s".into(),
+            config: Config::Q16,
+            inputs: vec![],
+            operations: operations.iter().map(|s| s.to_string()).collect(),
+            outputs: outputs.iter().map(|s| s.to_string()).collect(),
+            expected_exit: 0,
+        }
+    }
+
+    #[test]
+    fn build_arguments_appends_literal_outputs_after_percent_operation() {
+        let case = case_with(&["-resize", "50%"], &["out.png"]);
+        assert_eq!(
+            build_arguments(&case, &[], "/work/in"),
+            vec!["-resize", "50%", "out.png"]
+        );
+    }
+
+    #[test]
+    fn build_arguments_keeps_glob_template_from_operations() {
+        let case = case_with(&["-resize", "50%", "out-%d.png"], &["out-*.png"]);
+        assert_eq!(
+            build_arguments(&case, &[], "/work/in"),
+            vec!["-resize", "50%", "out-%d.png"]
+        );
+    }
+
+    #[test]
+    fn build_arguments_prepends_staged_inputs_in_order() {
+        let case = case_with(&["-resize", "50%"], &["a.png", "b.png"]);
+        assert_eq!(
+            build_arguments(&case, &["in1.png".into(), "in2.png".into()], "/work/in"),
+            vec![
+                "/work/in/in1.png",
+                "/work/in/in2.png",
+                "-resize",
+                "50%",
+                "a.png",
+                "b.png"
+            ]
+        );
     }
 }

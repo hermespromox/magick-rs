@@ -452,7 +452,7 @@ use magick_harness::raster::*;
 
 #[test]
 fn ppm_decodes_to_u8_raster() {
-    let r = decode_to_raster(b"P2\n2 1\n255\n10 20 30\n40 50 60\n", "ppm").unwrap();
+    let r = decode_to_raster(b"P3\n2 1\n255\n10 20 30\n40 50 60\n", "ppm").unwrap();
     assert_eq!(r.shape(), RasterShape { width: 2, height: 1, colorspace: Colorspace::RGB });
     match r.storage { SampleStorage::U8(v) => assert_eq!(v, vec![10, 20, 30, 40, 50, 60]), _ => panic!("u8 expected") }
 }

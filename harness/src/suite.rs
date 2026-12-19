@@ -8,6 +8,7 @@ use anyhow::{bail, Context, Result};
 use serde::{Deserialize, Serialize};
 
 use crate::case::{Case, Config};
+use crate::engine::glob_match;
 
 /// A named group of differential cases, stored as `{"name": ..., "cases": [...]}`.
 #[derive(Serialize, Deserialize, PartialEq, Eq, Clone, Debug)]
@@ -40,8 +41,24 @@ pub fn load_suite(path: &Path) -> Result<Suite> {
     Ok(suite)
 }
 
-/// Validate a suite: non-empty unique case ids usable as directory names and
-/// each case tagged with the suite's name.
+/// A case needs at least one output argument the engine can emit: either a
+/// literal `outputs` entry or, when all outputs are globs, an operations token
+/// matching that glob (e.g. `out-%d.png` for `out-*.png`).
+fn has_resolvable_output(case: &Case) -> bool {
+    let is_literal =
+        |output: &str| !output.contains('*') && !output.contains('?') && !output.contains('[');
+    if case.outputs.iter().any(|output| is_literal(output)) {
+        return true;
+    }
+    case.outputs.iter().any(|pattern| {
+        case.operations
+            .iter()
+            .any(|token| !token.starts_with('-') && glob_match(pattern, token))
+    })
+}
+
+/// Validate a suite: non-empty unique case ids usable as directory names,
+/// each case tagged with the suite's name and declaring resolvable outputs.
 pub fn validate_suite(suite: &Suite) -> Result<()> {
     if suite.name.trim().is_empty() {
         bail!("suite name must not be empty");
@@ -63,6 +80,12 @@ pub fn validate_suite(suite: &Suite) -> Result<()> {
                 case.id,
                 case.suite,
                 suite.name
+            );
+        }
+        if !has_resolvable_output(case) {
+            bail!(
+                "case {} has no resolvable output argument: declare a literal outputs entry or list the output template (e.g. out-%d.png) in operations for glob outputs",
+                case.id
             );
         }
     }

@@ -11,7 +11,7 @@ fn corpus_file(relative: &str) -> Vec<u8> {
 
 #[test]
 fn ppm_decodes_to_u8_raster() {
-    let r = decode_to_raster(b"P2\n2 1\n255\n10 20 30\n40 50 60\n", "ppm").unwrap();
+    let r = decode_to_raster(b"P3\n2 1\n255\n10 20 30\n40 50 60\n", "ppm").unwrap();
     assert_eq!(
         r.shape(),
         RasterShape {
@@ -22,6 +22,23 @@ fn ppm_decodes_to_u8_raster() {
     );
     match r.storage {
         SampleStorage::U8(v) => assert_eq!(v, vec![10, 20, 30, 40, 50, 60]),
+        _ => panic!("u8 expected"),
+    }
+}
+
+#[test]
+fn p2_graymap_decodes_to_gray() {
+    let r = decode_to_raster(b"P2\n2 1\n255\n7 8\n", "pgm").unwrap();
+    assert_eq!(
+        r.shape(),
+        RasterShape {
+            width: 2,
+            height: 1,
+            colorspace: Colorspace::Gray
+        }
+    );
+    match r.storage {
+        SampleStorage::U8(v) => assert_eq!(v, vec![7, 8]),
         _ => panic!("u8 expected"),
     }
 }
@@ -38,7 +55,7 @@ fn channels_match_colorspace() {
     let gray = decode_to_raster(b"P5\n2 1\n255\n7 8\n", "pgm").unwrap();
     assert_eq!(gray.colorspace, Colorspace::Gray);
     assert_eq!(gray.channels(), 1);
-    let rgb = decode_to_raster(b"P2\n1 1\n255\n1 2 3\n", "ppm").unwrap();
+    let rgb = decode_to_raster(b"P3\n1 1\n255\n1 2 3\n", "ppm").unwrap();
     assert_eq!(rgb.channels(), 3);
     assert_eq!(Colorspace::RGBA.channels(), 4);
     assert_eq!(Colorspace::CMYKA.channels(), 5);
@@ -103,6 +120,7 @@ fn jpeg_tiff_webp_bmp_pam_decode() {
         ("synthetic/bmp-plain@q16/image.bmp", "bmp"),
         ("synthetic/pam-rgba-u8/image.pam", "pam"),
         ("synthetic/pam-gray-alpha-u8/image.pam", "pam"),
+        ("synthetic/pam-cmyk-u8/image.pam", "pam"),
         ("synthetic/gif-single@q16/image.gif", "gif"),
     ] {
         let bytes = corpus_file(path);
@@ -117,6 +135,73 @@ fn jpeg_tiff_webp_bmp_pam_decode() {
             },
             "{path} sample count"
         );
+    }
+}
+
+fn pam_bytes(header: &str, samples: &[u8]) -> Vec<u8> {
+    let mut bytes = header.as_bytes().to_vec();
+    bytes.extend_from_slice(samples);
+    bytes
+}
+
+#[test]
+fn pam_rgb_decodes_and_validates_header() {
+    let bytes = pam_bytes(
+        "P7\nWIDTH 1\nHEIGHT 1\nDEPTH 3\nMAXVAL 255\nTUPLTYPE RGB\nENDHDR\n",
+        &[10, 20, 30],
+    );
+    let r = decode_to_raster(&bytes, "pam").unwrap();
+    assert_eq!(
+        r.shape(),
+        RasterShape {
+            width: 1,
+            height: 1,
+            colorspace: Colorspace::RGB
+        }
+    );
+    match r.storage {
+        SampleStorage::U8(v) => assert_eq!(v, vec![10, 20, 30]),
+        _ => panic!("u8 expected"),
+    }
+}
+
+#[test]
+fn pam_inconsistent_depth_is_error() {
+    let bytes = pam_bytes(
+        "P7\nWIDTH 1\nHEIGHT 1\nDEPTH 4\nMAXVAL 255\nTUPLTYPE RGB\nENDHDR\n",
+        &[10, 20, 30, 40],
+    );
+    let err = decode_to_raster(&bytes, "pam").unwrap_err();
+    assert!(err.contains("DEPTH"), "unexpected error: {err}");
+}
+
+#[test]
+fn pam_cmyk_converts_to_rgb() {
+    let bytes = pam_bytes(
+        "P7\nWIDTH 1\nHEIGHT 1\nDEPTH 4\nMAXVAL 255\nTUPLTYPE CMYK\nENDHDR\n",
+        &[51, 102, 153, 204],
+    );
+    let r = decode_to_raster(&bytes, "pam").unwrap();
+    assert_eq!(r.colorspace, Colorspace::RGB);
+    assert_eq!(r.channels(), 3);
+    match r.storage {
+        SampleStorage::U8(v) => assert_eq!(v, vec![41, 31, 20]),
+        _ => panic!("u8 expected"),
+    }
+}
+
+#[test]
+fn pam_cmyka_converts_to_rgba() {
+    let bytes = pam_bytes(
+        "P7\nWIDTH 1\nHEIGHT 1\nDEPTH 5\nMAXVAL 255\nTUPLTYPE CMYK_ALPHA\nENDHDR\n",
+        &[51, 102, 153, 204, 128],
+    );
+    let r = decode_to_raster(&bytes, "pam").unwrap();
+    assert_eq!(r.colorspace, Colorspace::RGBA);
+    assert_eq!(r.channels(), 4);
+    match r.storage {
+        SampleStorage::U8(v) => assert_eq!(v, vec![41, 31, 20, 128]),
+        _ => panic!("u8 expected"),
     }
 }
 
