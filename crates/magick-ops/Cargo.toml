@@ -8,3 +8,10 @@ repository.workspace = true
 [lib]
 name = "magick_ops"
 path = "src/lib.rs"
+
+[dependencies]
+magick-core = { path = "../magick-core" }
+thiserror.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true

@@ -41,15 +41,15 @@ sources.
   **3.1.0** (`libjpeg-turbo/CMakeLists.txt` → `set(VERSION 3.1.0)`), identical
   to the reference container pin in `docker/ref/sources.lock` (sha256
   `9564c72b…`). Re-verify this version whenever `turbojpeg-sys` is bumped.
-- **Required attribution (will be added to `NOTICE` and `docs/licenses/libjpeg-turbo/` by Phase 2 Task 1 — not yet present in the current tree):**
-  the exact sentence
+- **Required attribution (present since Phase 2 Task 1):** the exact sentence
   `This software is based in part on the work of the Independent JPEG Group.`,
-  plus the full Modified BSD 3-Clause licence text (Copyright (C) 2009-2024
+  the full Modified BSD 3-Clause licence text (Copyright (C) 2009-2024
   D. R. Commander, Copyright (C) 2015 Viktor Szathmáry) and the IJG notice
   (`README.ijg`, Copyright (C) 1991-2020 Thomas G. Lane, Guido Vollbeding and
-  contributors). Task 1 preserves `LICENSE.md` and `README.ijg` from the
-  embedded libjpeg-turbo 3.1.0 source tree under `docs/licenses/libjpeg-turbo/`
-  and adds a test asserting their presence and the NOTICE sentence.
+  contributors) are in `NOTICE`. `LICENSE.md` and `README.ijg` from the
+  embedded libjpeg-turbo 3.1.0 source tree are preserved verbatim under
+  `docs/licenses/libjpeg-turbo/`, and `harness/tests/phase2_bootstrap.rs`
+  asserts their presence and the NOTICE sentence.
 - Scope: JPEG codec in `magick-coders` only. No other crate may depend on
   `turbojpeg`/`turbojpeg-sys`. `zune-jpeg`, `zune-image` and `image` are
   forbidden in product crates (`crates/*`); `image` remains a harness / corpus
@@ -80,8 +80,8 @@ Current exceptions in `deny.toml`:
 - `turbojpeg` / `turbojpeg-sys` — `Unlicense OR MIT` (the MIT branch is already
   allowed; `Unlicense` is recorded as a documented exception for these two
   crates only). Their embedded libjpeg-turbo 3.1.0 C sources are permissive
-  (IJG / Modified BSD-3-Clause / Zlib) and will be covered by the attribution
-  in `NOTICE` added by Task 1; see "Phase 2 exception" above.
+  (IJG / Modified BSD-3-Clause / Zlib) and are covered by the attribution in
+  `NOTICE` and `docs/licenses/libjpeg-turbo/`; see "Phase 2 exception" above.
 
 ## Audit
 

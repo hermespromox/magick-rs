@@ -37,6 +37,16 @@ allow = [
 # Unicode-3.0`. Unicode-3.0 is an OSI-approved permissive licence.
 exceptions = [
     { name = "unicode-ident", allow = ["Unicode-3.0"] },
+    # Phase 2 JPEG codec (ruling B): turbojpeg / turbojpeg-sys declare
+    # `Unlicense OR MIT`; MIT is in the allow-list, Unlicense is recorded as a
+    # documented exception for these two binding crates only.
+    # The C sources embedded by turbojpeg-sys 1.2.0 (libjpeg-turbo 3.1.0, built
+    # statically via CMake) are under IJG / Modified BSD-3-Clause / Zlib; this
+    # embedded C code is not a Cargo crate and is therefore not audited by
+    # cargo-deny. Attribution is in NOTICE, docs/licenses/libjpeg-turbo/ and
+    # docs/license-policy.md.
+    { name = "turbojpeg", allow = ["Unlicense"] },
+    { name = "turbojpeg-sys", allow = ["Unlicense"] },
 ]
 
 # Only crates.io is an allowed source for workspace dependencies.

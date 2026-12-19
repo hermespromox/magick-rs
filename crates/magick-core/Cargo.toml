@@ -8,3 +8,7 @@ repository.workspace = true
 [lib]
 name = "magick_core"
 path = "src/lib.rs"
+
+[dependencies]
+magick-canonical = { path = "../magick-canonical" }
+thiserror.workspace = true

@@ -1,3 +1,5 @@
-//! Stub; Phase 2 implements the `magick` CLI.
+//! Stub `magick` binary; Phase 2 Task 12 completes the CLI.
 
-fn main() {}
+fn main() {
+    std::process::exit(magick_cli::run());
+}

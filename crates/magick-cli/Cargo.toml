@@ -5,6 +5,23 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 
+[lib]
+name = "magick_cli"
+path = "src/lib.rs"
+
 [[bin]]
 name = "magick"
 path = "src/main.rs"
+
+[[bin]]
+name = "magick-rs"
+path = "src/bin/magick-rs.rs"
+
+[dependencies]
+magick-core = { path = "../magick-core" }
+magick-coders = { path = "../magick-coders" }
+magick-ops = { path = "../magick-ops" }
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
