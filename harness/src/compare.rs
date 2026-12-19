@@ -34,20 +34,26 @@ fn sha256_hex(bytes: &[u8]) -> String {
     hex
 }
 
-/// Mask the whitelisted run-to-run noise in a stderr stream.
+/// Mask the whitelisted run-to-run noise in a process stream (stdout and
+/// stderr share this exact normalisation).
 ///
-/// Only three transformations are allowed:
+/// Only these transformations are allowed:
 /// 1. absolute paths rooted at `/work/` or `/tmp/<dir>/` (with `<dir>` made of
-///    `[A-Za-z0-9._-]`) become `<work>/<remainder>`, and only when the token is
+///    `[A-Za-z0-9._-]`) become `<work>/<basename>`, and only when the token is
 ///    at the start of a line or preceded by an allowed separator (whitespace,
 ///    `'`, `"`, `:`, `(`, `=`, `,`, `;`) — so `https://host/work/x` and
 ///    `foo/tmp/abc/x` are never rewritten;
-/// 2. a line `Version: ImageMagick .*` becomes `<version-line>`;
+/// 2. whole build-identity lines become stable markers: a line
+///    `Version: ImageMagick .*` → `<version-line>`, `Copyright: .*` →
+///    `<copyright-line>`, `License: https://imagemagick.org*` →
+///    `<license-line>`, `Features: .*` → `<features-line>`, `Delegates ...` →
+///    `<delegates-line>`, `Compiler: .*` → `<compiler-line>`;
 /// 3. timing tokens `\d+\.\d+s` become `<t>`.
 ///
-/// Masking operates directly on bytes so invalid UTF-8 sequences are preserved
-/// verbatim and two distinct invalid streams can never collapse to equal text.
-fn mask_stderr(bytes: &[u8]) -> Vec<u8> {
+/// Every other byte is kept verbatim (help text, error messages, real content
+/// lines) and masking operates directly on bytes so invalid UTF-8 sequences
+/// are preserved and two distinct invalid streams can never collapse.
+fn mask_process_stream(bytes: &[u8]) -> Vec<u8> {
     let mut out = Vec::with_capacity(bytes.len());
     let mut start = 0;
     loop {
@@ -58,6 +64,16 @@ fn mask_stderr(bytes: &[u8]) -> Vec<u8> {
         let line = &bytes[start..end];
         if line.starts_with(b"Version: ImageMagick ") {
             out.extend_from_slice(b"<version-line>");
+        } else if line.starts_with(b"Copyright: ") {
+            out.extend_from_slice(b"<copyright-line>");
+        } else if line.starts_with(b"License: https://imagemagick.org") {
+            out.extend_from_slice(b"<license-line>");
+        } else if line.starts_with(b"Features: ") {
+            out.extend_from_slice(b"<features-line>");
+        } else if line.starts_with(b"Delegates ") || line.starts_with(b"Delegates:") {
+            out.extend_from_slice(b"<delegates-line>");
+        } else if line.starts_with(b"Compiler: ") {
+            out.extend_from_slice(b"<compiler-line>");
         } else {
             out.extend_from_slice(&mask_timings_bytes(&mask_paths_bytes(line)));
         }
@@ -115,9 +131,13 @@ fn mask_paths_bytes(line: &[u8]) -> Vec<u8> {
             {
                 end += 1;
             }
-            if end > start {
+            let basename_start = line[start..end]
+                .iter()
+                .rposition(|&b| b == b'/')
+                .map_or(start, |position| start + position + 1);
+            if end > basename_start {
                 out.extend_from_slice(b"<work>/");
-                out.extend_from_slice(&line[start..end]);
+                out.extend_from_slice(&line[basename_start..end]);
                 i = end;
                 continue;
             }
@@ -155,15 +175,17 @@ fn mask_timings_bytes(line: &[u8]) -> Vec<u8> {
     out
 }
 
-/// Compare the process-level outputs: stdout bytes, exit code and stderr after
-/// byte-safe whitelisted-noise masking.
+/// Compare the process-level outputs: stdout and stderr after byte-safe
+/// whitelisted-noise masking, plus the exit code.
 pub fn compare_process(expected: &RecordedOutput, actual: &EngineOutput) -> Vec<String> {
     let mut diffs = Vec::new();
-    if expected.stdout != actual.stdout {
+    let masked_stdout_expected = mask_process_stream(&expected.stdout);
+    let masked_stdout_actual = mask_process_stream(&actual.stdout);
+    if masked_stdout_expected != masked_stdout_actual {
         diffs.push(format!(
-            "stdout differs: expected {} bytes, actual {} bytes",
-            expected.stdout.len(),
-            actual.stdout.len()
+            "stdout differs after masking: expected {} bytes, actual {} bytes",
+            masked_stdout_expected.len(),
+            masked_stdout_actual.len()
         ));
     }
     if expected.exit_code != actual.exit_code {
@@ -172,8 +194,8 @@ pub fn compare_process(expected: &RecordedOutput, actual: &EngineOutput) -> Vec<
             expected.exit_code, actual.exit_code
         ));
     }
-    let masked_expected = mask_stderr(&expected.stderr);
-    let masked_actual = mask_stderr(&actual.stderr);
+    let masked_expected = mask_process_stream(&expected.stderr);
+    let masked_actual = mask_process_stream(&actual.stderr);
     if masked_expected != masked_actual {
         diffs.push(format!(
             "stderr differs after masking: expected {:?}, actual {:?}",

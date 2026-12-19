@@ -662,15 +662,16 @@ fn default_comparison(case: &Case, name: &str) -> ComparisonMode {
     }
 }
 
-fn provenance_for(case: &Case, reference_digest: Option<String>) -> Provenance {
+fn provenance_for(case: &Case, engine_name: &str, reference_digest: Option<String>) -> Provenance {
     Provenance {
         reference_version: REFERENCE_VERSION.to_string(),
         commit_sha: COMMIT_SHA.to_string(),
         configs: vec![case.config.as_str().to_string()],
         command: format!(
-            "mrs-harness record --suite {} --config {} --engine ref",
+            "mrs-harness record --suite {} --config {} --engine {}",
             case.suite,
-            case.config.as_str()
+            case.config.as_str(),
+            engine_name
         ),
         reference_digest,
     }
@@ -721,7 +722,7 @@ pub fn record_case(
         .with_context(|| format!("writing {}", out_dir.join("stderr").display()))?;
     let recording = Recording {
         case: case.clone(),
-        provenance: provenance_for(case, engine.reference_digest(case.config)),
+        provenance: provenance_for(case, engine.name(), engine.reference_digest(case.config)),
         limits: limits.clone(),
         stdout: output.stdout.clone(),
         stderr: output.stderr.clone(),

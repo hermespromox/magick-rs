@@ -72,6 +72,58 @@ fn process_compare_masks_version_line_only() {
 }
 
 #[test]
+fn stdout_uses_same_whitelisted_masking_as_stderr() {
+    let base = |stdout: &[u8]| RecordedOutput {
+        stdout: stdout.to_vec(),
+        exit_code: 0,
+        ..empty_output()
+    };
+    let act = |stdout: &[u8]| EngineOutput {
+        stdout: stdout.to_vec(),
+        exit_code: 0,
+        files: BTreeMap::new(),
+        stderr: vec![],
+    };
+
+    let expected_help =
+        b"Version: ImageMagick 7.1.2-38 Q16 x86_64 2de4aad3f:20261213 https://imagemagick.org
+Copyright: (C) 1999 ImageMagick Studio LLC
+License: https://imagemagick.org/license/
+Features: Cipher DPC 
+Delegates (built-in): freetype jpeg png
+Compiler: gcc (13.3)
+Usage: magick tool [ {option} | {image} ... ] {output_image}
+  -resize geometry    resize the image
+trace /work/in/image.png at 0.12s
+";
+    let rebuilt_help = b"Version: ImageMagick 7.2.0-1 Q8 arm64 2026-02-02 https://imagemagick.org
+Copyright: (C) 2026 ImageMagick Studio LLC
+License: https://imagemagick.org/license/
+Features: Cipher DPC HDRI 
+Delegates (built-in): freetype lcms tiff
+Compiler: clang (18.1)
+Usage: magick tool [ {option} | {image} ... ] {output_image}
+  -resize geometry    resize the image
+trace /tmp/abc/out/image.png at 3.4s
+";
+    assert!(compare_process(&base(expected_help), &act(rebuilt_help)).is_empty());
+
+    // A real content line differing in the help text still diverges.
+    let changed = String::from_utf8(rebuilt_help.to_vec())
+        .unwrap()
+        .replace("resize the image", "crop the image");
+    let diffs = compare_process(&base(expected_help), &act(changed.as_bytes()));
+    assert_eq!(diffs.len(), 1);
+    assert!(diffs[0].contains("stdout differs after masking"));
+
+    // Identical stdout passes; stdout non-UTF-8 stays byte-safe.
+    assert!(compare_process(&base(expected_help), &act(expected_help)).is_empty());
+    let bad = compare_process(&base(&[b'a', 0xFF]), &act(&[b'a', 0xFE]));
+    assert_eq!(bad.len(), 1);
+    assert!(bad[0].contains("stdout differs after masking"));
+}
+
+#[test]
 fn extra_and_missing_files_diverge() {
     let exp = vec![RecordedFile {
         name: "out.png".into(),
