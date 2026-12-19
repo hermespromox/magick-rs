@@ -1,6 +1,8 @@
 //! `Image` / `ImageHeader`: the core image model with validated invariant
 //! layout, runtime-typed storage and row/pixel access.
 
+use core::fmt;
+
 use crate::cache::{Cache, PixelGeometry, RowMut, RowRef, Storage};
 use crate::channel::{ChannelMap, ChannelMask, PixelChannel};
 use crate::colorspace::{AlphaTrait, Colorspace, PixelIntensityMethod};
@@ -307,6 +309,32 @@ impl ImageHeader {
     }
 }
 
+/// Computes `width * height * channels * bytes` with checked arithmetic and
+/// enforces `limit_bytes`.
+fn checked_required_bytes(
+    width: u32,
+    height: u32,
+    channels: usize,
+    format: SampleFormat,
+    limit_bytes: u64,
+) -> Result<u64, Error> {
+    let required = u64::from(width)
+        .checked_mul(u64::from(height))
+        .and_then(|v| v.checked_mul(channels as u64))
+        .and_then(|v| v.checked_mul(format.bytes() as u64))
+        .ok_or(Error::AllocationLimitExceeded {
+            required_bytes: u64::MAX,
+            limit_bytes,
+        })?;
+    if required > limit_bytes {
+        return Err(Error::AllocationLimitExceeded {
+            required_bytes: required,
+            limit_bytes,
+        });
+    }
+    Ok(required)
+}
+
 /// Validates I1, I2, I3, I4–I7, I8 and I12 using only the header and limits.
 fn validate_header_layout(header: &ImageHeader, limits: &Limits) -> Result<(), Error> {
     // I1: positive dimensions.
@@ -346,20 +374,13 @@ fn validate_header_layout(header: &ImageHeader, limits: &Limits) -> Result<(), E
     )?;
     // I3: checked allocation math and memory budget (Phase 2 is Memory-only).
     let channels = header.channel_map.len();
-    let required = u64::from(header.columns)
-        .checked_mul(u64::from(header.rows))
-        .and_then(|v| v.checked_mul(channels as u64))
-        .and_then(|v| v.checked_mul(header.format.bytes() as u64))
-        .ok_or(Error::AllocationLimitExceeded {
-            required_bytes: u64::MAX,
-            limit_bytes: limits.max_memory_bytes,
-        })?;
-    if required > limits.max_memory_bytes {
-        return Err(Error::AllocationLimitExceeded {
-            required_bytes: required,
-            limit_bytes: limits.max_memory_bytes,
-        });
-    }
+    let _ = checked_required_bytes(
+        header.columns,
+        header.rows,
+        channels,
+        header.format,
+        limits.max_memory_bytes,
+    )?;
     // I8: class <-> colormap/index consistency.
     let has_index = header
         .channel_map
@@ -392,11 +413,33 @@ fn validate_header_layout(header: &ImageHeader, limits: &Limits) -> Result<(), E
 /// An image: validated header plus runtime-typed pixel storage.
 ///
 /// Cloning forks the pixel storage (copy-on-write snapshot), so a clone and
-/// its original never observe each other's later writes.
-#[derive(Clone, Debug)]
+/// its original never observe each other's later writes. The construction
+/// [`Limits`] are retained so later layout changes (colorspace conversion,
+/// alpha channel add/remove) enforce the same allocation budget (I3).
 pub struct Image {
     header: ImageHeader,
     pixels: Storage,
+    limits: Limits,
+}
+
+impl Clone for Image {
+    fn clone(&self) -> Self {
+        Self {
+            header: self.header.clone(),
+            pixels: self.pixels.clone(),
+            limits: self.limits.clone(),
+        }
+    }
+}
+
+impl fmt::Debug for Image {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Image")
+            .field("header", &self.header)
+            .field("pixels", &self.pixels)
+            .field("limits", &self.limits)
+            .finish()
+    }
 }
 
 impl Image {
@@ -418,21 +461,36 @@ impl Image {
         // Validate everything (including I3 budget) before allocating.
         validate_header_layout(&header, limits)?;
         let pixels = build_background_storage(&header)?;
-        let image = Image { header, pixels };
-        image.validate_with_limits(limits)?;
+        let image = Image {
+            header,
+            pixels,
+            limits: limits.clone(),
+        };
+        image.validate_with_limits(&image.limits)?;
         Ok(image)
     }
 
     /// Builds an image from a header and existing storage, validating all
-    /// invariants against `limits`.
+    /// invariants against `limits` (which the image retains for future layout
+    /// transformations).
     pub fn from_storage(
         header: ImageHeader,
         pixels: Storage,
         limits: &Limits,
     ) -> Result<Self, Error> {
-        let image = Image { header, pixels };
-        image.validate_with_limits(limits)?;
+        let image = Image {
+            header,
+            pixels,
+            limits: limits.clone(),
+        };
+        image.validate_with_limits(&image.limits)?;
         Ok(image)
+    }
+
+    /// Limits this image was constructed with (used for I3 checks on later
+    /// layout changes).
+    pub fn limits(&self) -> &Limits {
+        &self.limits
     }
 
     /// Deep-clones the image, forking the storage.
@@ -608,11 +666,13 @@ impl Image {
                     &mut self.header.background,
                     &mut self.header.border,
                     &mut self.header.matte,
-                    &mut self.header.transparent,
                 ] {
                     pixel.alpha_trait = trait_;
                     pixel.alpha = 1.0;
                 }
+                // The transparent colour stays fully transparent.
+                self.header.transparent.alpha_trait = trait_;
+                self.header.transparent.alpha = 0.0;
                 self.pixels = storage;
                 Ok(())
             }
@@ -728,13 +788,12 @@ impl Image {
         self.pixels.write_row_from(y, row)
     }
 
-    /// Validates all invariants I1–I13 using the default [`Limits`].
+    /// Validates all invariants I1–I13 using the construction [`Limits`]
+    /// retained by this image.
     ///
-    /// Constructors (`new`, `from_storage`) validate against the limits they
-    /// receive; this method re-validates with `Limits::default()`. Validation
-    /// never reads or modifies pixel samples (I11).
+    /// Validation never reads or modifies pixel samples (I11).
     pub fn validate(&self) -> Result<(), Error> {
-        self.validate_with_limits(&Limits::default())
+        self.validate_with_limits(&self.limits)
     }
 
     fn validate_with_limits(&self, limits: &Limits) -> Result<(), Error> {
@@ -801,6 +860,15 @@ impl Image {
         let old_map = &self.header.channel_map;
         let old_channels = old_map.len();
         let new_channels = new_map.len();
+        // Enforce the image's construction memory budget before allocating
+        // the transformed storage (I3). Dimensions are unchanged.
+        let _ = checked_required_bytes(
+            width,
+            height,
+            new_channels,
+            self.header.format,
+            self.limits.max_memory_bytes,
+        )?;
         let new_geometry = PixelGeometry {
             width,
             height,
@@ -929,6 +997,32 @@ impl Image {
         self.pixels = pixels;
     }
 
+    /// Replaces the header layout while keeping the existing pixel storage
+    /// untouched (used for metadata-only same-family colorspace changes).
+    pub(crate) fn replace_header(&mut self, header: ImageHeader) {
+        self.header = header;
+    }
+
+    /// Test-only helper exposing the pixel-storage data pointer so tests can
+    /// assert that a metadata-only transform did not reallocate/copy samples.
+    #[cfg(test)]
+    pub(crate) fn storage_ptr_for_test(&self) -> usize {
+        match &self.pixels {
+            Storage::U8(cache) => cache
+                .try_as_slice()
+                .map(|s| s.as_ptr() as usize)
+                .unwrap_or(0),
+            Storage::U16(cache) => cache
+                .try_as_slice()
+                .map(|s| s.as_ptr() as usize)
+                .unwrap_or(0),
+            Storage::F32(cache) => cache
+                .try_as_slice()
+                .map(|s| s.as_ptr() as usize)
+                .unwrap_or(0),
+        }
+    }
+
     /// Updates only the alpha trait metadata (channel layout unchanged).
     pub(crate) fn set_alpha_trait_internal(&mut self, trait_: AlphaTrait) {
         self.header.alpha_trait = trait_;
@@ -999,10 +1093,26 @@ fn build_background_storage(header: &ImageHeader) -> Result<Storage, Error> {
     }
 }
 
+/// Test-only helper producing an invalid frame (zero columns) so sequence
+/// validation mapping can be exercised without exposing layout mutation.
+#[cfg(test)]
+pub(crate) fn invalid_frame_for_test() -> Image {
+    let mut image = Image::new(
+        Geometry::new(2, 2).unwrap(),
+        Colorspace::SRGB,
+        AlphaTrait::None,
+        SampleFormat::U16,
+        Depth::BITS_16,
+        &Limits::default(),
+    )
+    .unwrap();
+    image.header.columns = 0;
+    image
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::channel::ChannelEntry;
     use crate::geometry::Region as GeoRegion;
     use crate::sample::quantize;
 
@@ -1521,31 +1631,11 @@ mod tests {
             Error::InvalidChannelMap { .. }
         ));
 
-        // I4: non-contiguous / duplicate channel map entries.
-        let mut img = image(2, 2, Colorspace::SRGB, AlphaTrait::None, SampleFormat::U16);
-        // Build a map through the public constructor, then corrupt a copy via
-        // a channel-map with wrong offsets is not constructible publicly;
-        // I4/I5 are covered by ChannelMap::validate tests in channel.rs.
-        let _ = &mut img;
-    }
-
-    #[test]
-    fn invariant_i4_duplicate_and_offset_through_channel_map_validate() {
-        // Construct a valid map and confirm I4 checks are reached via
-        // ChannelMap::validate (also covered in channel.rs).
-        let map = ChannelMap::for_colorspace(Colorspace::SRGB, AlphaTrait::None).unwrap();
-        map.validate(
-            Colorspace::SRGB,
-            AlphaTrait::None,
-            SampleFormat::U16,
-            Depth::BITS_16,
-        )
-        .unwrap();
-        let _ = ChannelEntry {
-            channel: PixelChannel::Red,
-            traits: crate::channel::PixelTrait::COPY,
-            offset: 0,
-        };
+        // I4 (duplicate channels / non-contiguous offsets / wrong base
+        // layout) is enforced by ChannelMap::validate and covered by the
+        // negative tests in channel.rs; at Image level it is reached via
+        // `header.channel_map.validate(...)` above (I5 case already exercises
+        // a map/colorspace mismatch).
     }
 
     #[test]
@@ -1770,6 +1860,13 @@ mod tests {
         assert_eq!(p.alpha, 1.0);
         // Newly added alpha on an untouched pixel is opaque.
         assert_eq!(img.pixel(1, 0).unwrap().alpha, 1.0);
+        // Descriptor: background/border/matte become opaque, but the
+        // transparent colour must stay fully transparent.
+        assert_eq!(img.header().background.alpha, 1.0);
+        assert_eq!(img.header().border.alpha, 1.0);
+        assert_eq!(img.header().matte.alpha, 1.0);
+        assert_eq!(img.header().transparent.alpha, 0.0);
+        assert_eq!(img.header().transparent.alpha_trait, AlphaTrait::Straight);
         img.validate().unwrap();
 
         // Straight -> Premultiplied -> Straight roundtrip.

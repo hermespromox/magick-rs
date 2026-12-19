@@ -12,7 +12,14 @@ use crate::sample::quantize;
 /// `_Image`. The sequence helpers [`Sequence::delay_millis`],
 /// [`Sequence::set_delay_millis`] and [`Sequence::set_loop`] operate on
 /// individual frames or apply to all frames.
-#[derive(Clone, Debug, Default)]
+///
+/// A `Sequence` is never empty: the only public constructors are
+/// [`Sequence::from_frames`] (which rejects an empty list with
+/// [`Error::SequenceEmpty`]) and [`Sequence::push`] on an existing non-empty
+/// sequence. There is intentionally no `Default` or infallible
+/// `FromIterator` implementation, so an invalid or empty sequence can never
+/// be produced silently; callers must handle errors explicitly.
+#[derive(Clone, Debug)]
 pub struct Sequence {
     frames: Vec<Image>,
 }
@@ -152,18 +159,6 @@ impl Sequence {
     }
 }
 
-impl FromIterator<Image> for Sequence {
-    /// Collects valid frames (invalid frames are ignored, per the design
-    /// contract `push`-based collection).
-    fn from_iter<T: IntoIterator<Item = Image>>(iter: T) -> Self {
-        let mut sequence = Sequence::default();
-        for image in iter {
-            let _ = sequence.push(image);
-        }
-        sequence
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -197,13 +192,6 @@ mod tests {
     fn from_frames_rejects_empty() {
         let err = Sequence::from_frames(Vec::new()).unwrap_err();
         assert!(matches!(err, Error::SequenceEmpty));
-        let empty = Sequence::default();
-        assert!(empty.is_empty());
-        assert_eq!(empty.len(), 0);
-        assert!(matches!(
-            empty.validate().unwrap_err(),
-            Error::SequenceEmpty
-        ));
     }
 
     #[test]
@@ -259,34 +247,51 @@ mod tests {
 
     #[test]
     fn push_validates_and_invalid_frame_maps_to_validation() {
-        let mut seq = Sequence::default();
-        let img = image(0, 0, None, 0);
-        seq.push(img).unwrap();
+        let mut seq = Sequence::from_frames(vec![image(0, 0, None, 0)]).unwrap();
         assert_eq!(seq.len(), 1);
+        seq.push(image(1, 0, None, 0)).unwrap();
+        assert_eq!(seq.len(), 2);
 
-        // Build an invalid frame via internal header corruption is not
-        // possible from this module; use an image constructed with an
-        // inconsistent header through the public `from_storage` rejection is
-        // also impossible. Instead verify `validate` on an invalid image
-        // created by casting an over-limit header is covered in image.rs.
-        // Here check that an empty sequence still errors.
-        let empty: Sequence = Sequence::default();
-        assert!(matches!(
-            empty.validate().unwrap_err(),
-            Error::SequenceEmpty
-        ));
+        // A truly invalid frame (zero columns) is rejected with the documented
+        // Error::Validation { field: "frame" } mapping and not appended.
+        let err = seq
+            .push(crate::image::invalid_frame_for_test())
+            .unwrap_err();
+        assert!(
+            matches!(&err, Error::Validation { field, .. } if *field == "frame"),
+            "unexpected error: {err:?}"
+        );
+        assert_eq!(seq.len(), 2);
+        assert!(seq.validate().is_ok());
     }
 
     #[test]
-    fn from_iterator_and_into_frames() {
-        let seq: Sequence = vec![
+    fn from_frames_rejects_invalid_frame_with_validation_error() {
+        let invalid = crate::image::invalid_frame_for_test();
+        // Also ensure an invalid image itself fails its own validation with
+        // the mapped dimension error.
+        assert!(matches!(
+            invalid.validate().unwrap_err(),
+            Error::InvalidDimensions { width: 0, .. }
+        ));
+        let err = Sequence::from_frames(vec![image(0, 0, None, 0), invalid]).unwrap_err();
+        assert!(
+            matches!(&err, Error::Validation { field, .. } if *field == "frame"),
+            "unexpected error: {err:?}"
+        );
+    }
+
+    #[test]
+    fn into_frames_and_iter_preserve_order() {
+        let seq = Sequence::from_frames(vec![
             image(0, 1, None, 0),
             image(1, 2, None, 0),
             image(2, 3, None, 0),
-        ]
-        .into_iter()
-        .collect();
+        ])
+        .unwrap();
         assert_eq!(seq.len(), 3);
+        let scenes: Vec<u32> = seq.iter().map(|f| f.header().scene).collect();
+        assert_eq!(scenes, vec![0, 1, 2]);
         let frames = seq.into_frames();
         assert_eq!(frames.len(), 3);
         assert_eq!(frames[2].header().scene, 2);

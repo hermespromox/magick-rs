@@ -232,11 +232,11 @@ pub fn transform_colorspace(image: &mut Image, target: Colorspace) -> Result<(),
         return Err(Error::UnsupportedColorspace(target));
     };
     if source_family == target_family {
-        // Metadata-only change: keep the pixel storage untouched so HDRI
-        // special values remain bit-identical.
+        // Metadata-only change: update only the header layout and keep the
+        // existing pixel storage untouched (no deep copy, bit-identical HDRI
+        // special values preserved).
         let header = image.header_with_layout(target, alpha_trait)?;
-        let pixels = image.pixels().fork();
-        image.replace_layout(header, pixels);
+        image.replace_header(header);
         return Ok(());
     }
     let storage = image.build_transformed_storage(&new_map, |pixel| {
@@ -767,5 +767,99 @@ mod tests {
             disassociate_alpha(&mut image).unwrap_err(),
             Error::AlphaChannelMissing
         ));
+    }
+
+    #[test]
+    fn same_family_transform_reuses_storage_without_deep_copy() {
+        let mut image = img(4, 2, Colorspace::RGB, AlphaTrait::None, SampleFormat::F32);
+        let before = image.storage_ptr_for_test();
+        assert_ne!(before, 0);
+        image.transform_colorspace(Colorspace::SRGB).unwrap();
+        assert_eq!(image.colorspace(), Colorspace::SRGB);
+        // Same backing allocation: no deep copy/fork for a metadata-only
+        // same-family change.
+        assert_eq!(image.storage_ptr_for_test(), before);
+        image.validate().unwrap();
+
+        // The shared storage is still writable and readable.
+        image.write_row(0, RowRef::F32(&[0.25; 12])).unwrap();
+        let mut out = [0.0f32; 12];
+        image.read_row(0, &mut RowMut::F32(&mut out)).unwrap();
+        assert!(out.iter().all(|v| *v == 0.25));
+        assert_eq!(image.storage_ptr_for_test(), before);
+
+        // Gray <-> LinearGray is also metadata-only.
+        let mut gray = img(3, 1, Colorspace::Gray, AlphaTrait::None, SampleFormat::U16);
+        let before_gray = gray.storage_ptr_for_test();
+        gray.transform_colorspace(Colorspace::LinearGray).unwrap();
+        assert_eq!(gray.colorspace(), Colorspace::LinearGray);
+        assert_eq!(gray.storage_ptr_for_test(), before_gray);
+
+        // A cross-family conversion does allocate a new storage.
+        let mut rgb = img(3, 1, Colorspace::RGB, AlphaTrait::None, SampleFormat::U16);
+        let before_rgb = rgb.storage_ptr_for_test();
+        rgb.transform_colorspace(Colorspace::Gray).unwrap();
+        assert_ne!(rgb.storage_ptr_for_test(), before_rgb);
+    }
+
+    #[test]
+    fn transform_respects_stored_allocation_budget() {
+        // Gray U16 16384x12 = 393_216 bytes fits in 1 MiB; RGB needs
+        // 1_179_648 bytes and must be rejected before allocating.
+        let limits = Limits::with_memory(1024 * 1024);
+        let mut image = Image::new(
+            Geometry::new(16_384, 12).unwrap(),
+            Colorspace::Gray,
+            AlphaTrait::None,
+            SampleFormat::U16,
+            Depth::BITS_16,
+            &limits,
+        )
+        .unwrap();
+        let err = image.transform_colorspace(Colorspace::SRGB).unwrap_err();
+        assert!(
+            matches!(
+                err,
+                Error::AllocationLimitExceeded {
+                    required_bytes: 1_179_648,
+                    limit_bytes: 1_048_576
+                }
+            ),
+            "unexpected error: {err:?}"
+        );
+        // Image left unchanged.
+        assert_eq!(image.colorspace(), Colorspace::Gray);
+        assert_eq!(image.channels(), 1);
+
+        // Alpha add: Gray U16 16384x20 = 655_360 bytes fits; adding alpha
+        // needs 1_310_720 bytes and must be rejected.
+        let mut image = Image::new(
+            Geometry::new(16_384, 20).unwrap(),
+            Colorspace::Gray,
+            AlphaTrait::None,
+            SampleFormat::U16,
+            Depth::BITS_16,
+            &limits,
+        )
+        .unwrap();
+        let err = image.set_alpha_trait(AlphaTrait::Straight).unwrap_err();
+        assert!(
+            matches!(
+                err,
+                Error::AllocationLimitExceeded {
+                    required_bytes: 1_310_720,
+                    limit_bytes: 1_048_576
+                }
+            ),
+            "unexpected error: {err:?}"
+        );
+        assert_eq!(image.alpha_trait(), AlphaTrait::None);
+        assert_eq!(image.channels(), 1);
+
+        // Cloning carries the limits, so the clone enforces the same budget.
+        let mut clone = image.clone();
+        assert_eq!(clone.limits().max_memory_bytes, 1024 * 1024);
+        let err = clone.transform_colorspace(Colorspace::SRGB).unwrap_err();
+        assert!(matches!(err, Error::AllocationLimitExceeded { .. }));
     }
 }

@@ -421,7 +421,6 @@ impl Storage {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::geometry::Geometry;
 
     fn geo(width: u32, height: u32, channels: usize) -> PixelGeometry {
         PixelGeometry {
@@ -702,10 +701,9 @@ mod tests {
         let err = storage.write_row_from(0, RowRef::U16(&short)).unwrap_err();
         assert!(matches!(err, Error::ChannelLayoutMismatch { .. }));
 
-        // Wrong geometry using a header-sized cache in a storage mismatch.
+        // Geometry is carried by the storage and differs for a smaller cache.
         let small = Storage::U16(Cache::new_memory(geo(1, 1, 1), 0u16).unwrap());
         assert_ne!(small.geometry(), geometry);
-        let _ = Geometry::new(1, 1).unwrap();
     }
 
     #[test]
