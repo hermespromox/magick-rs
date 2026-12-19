@@ -4,4 +4,7 @@ pub mod case;
 pub mod compare;
 pub mod corpus;
 pub mod coverage;
+pub mod engine;
 pub mod inventory;
+pub mod raster;
+pub mod suite;
