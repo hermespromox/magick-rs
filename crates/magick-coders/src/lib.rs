@@ -6,10 +6,12 @@
 //! report `CoderError::UnsupportedFormat` when dispatched.
 
 mod error;
+mod jpeg;
 mod png;
 mod ppm;
 
 pub use error::CoderError;
+pub use jpeg::cmyk_tj_to_srgb;
 
 use magick_core::{CachePolicy, Limits, Sequence};
 
@@ -78,9 +80,8 @@ pub fn decode(
 ) -> Result<Sequence, CoderError> {
     match detect_format(bytes, hint) {
         Some("PNG") => png::decode_png(bytes, opts),
-        Some("JPEG") => Err(CoderError::UnsupportedFormat {
-            format: "JPEG".to_string(),
-        }),
+        Some("JPEG") => jpeg::decode_jpeg(bytes, opts)
+            .and_then(|image| Sequence::from_frames(vec![image]).map_err(CoderError::Core)),
         Some("PPM") => Err(CoderError::UnsupportedFormat {
             format: "PPM".to_string(),
         }),
