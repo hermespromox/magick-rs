@@ -6,8 +6,8 @@ use std::path::{Path, PathBuf};
 use anyhow::{bail, Context, Result};
 use clap::{Parser, Subcommand};
 use magick_harness::coverage::{
-    build_coverage, read_coverage, update_from_results, validate_coverage, write_coverage,
-    CoverageFile, FeatureKind, Status, VerifiedResult, ALL_CONFIGS,
+    build_coverage, read_coverage, record_fixture_ids, update_from_results, validate_coverage,
+    write_coverage, CoverageFile, FeatureKind, Status, VerifiedResult, ALL_CONFIGS,
 };
 use magick_harness::inventory::{CommandsFile, FormatsFile, Provenance};
 
@@ -111,6 +111,7 @@ fn main() -> Result<()> {
         } => {
             let mut file = read_coverage(&coverage)?;
             let results: Vec<VerifiedResult> = read_json(&results)?;
+            record_fixture_ids(&mut file.entries, &results);
             update_from_results(&mut file.entries, &results);
             if let Err(errors) = validate_coverage(&file.entries, &results) {
                 for error in &errors {

@@ -88,6 +88,67 @@ fn validation_rejects_unhashchecked_or_unknown_fixture() {
 }
 
 #[test]
+fn complete_set_with_all_unhashchecked_stays_partial_and_invalid() {
+    let mut e = vec![entry()];
+    let mut r = all_passes();
+    for result in &mut r {
+        result.sha256_checked = false;
+    }
+    update_from_results(&mut e, &r);
+    assert_eq!(e[0].status, Status::Partial);
+    assert!(validate_coverage(&e, &r).is_err());
+}
+
+#[test]
+fn complete_set_with_single_unhashchecked_stays_partial_and_is_rejected() {
+    let mut e = vec![entry()];
+    let mut r = all_passes();
+    // all_passes starts with Q8 decode.
+    r[0].sha256_checked = false;
+    update_from_results(&mut e, &r);
+    assert_eq!(e[0].status, Status::Partial);
+    // Claiming DiffValidated without that hash-checked pass is rejected.
+    e[0].status = Status::DiffValidated;
+    let errors = validate_coverage(&e, &r).unwrap_err();
+    assert!(errors
+        .iter()
+        .any(|msg| msg.contains("decode") && msg.contains("q8")));
+}
+
+#[test]
+fn record_fixture_ids_only_valid_pass_sorted_and_deduplicated() {
+    let mut e = build_coverage(&[format("PNG", "rw-")], &[]);
+    let r = vec![
+        pass(Config::Q8, "encode"),
+        pass(Config::Q8, "decode"),
+        pass(Config::Q8, "decode"),
+        VerifiedResult {
+            sha256_checked: false,
+            ..pass(Config::Q16, "encode")
+        },
+        VerifiedResult {
+            verdict: Verdict::Divergence("differs".into()),
+            ..pass(Config::Q16, "encode")
+        },
+        VerifiedResult {
+            fixture_id: "foreign@q16".into(),
+            config: Config::Q16,
+            variant: "unrelated".into(),
+            verdict: Verdict::Pass,
+            sha256_checked: true,
+        },
+    ];
+    record_fixture_ids(&mut e, &r);
+    assert_eq!(
+        e[0].configs[&Config::Q8].fixture_ids,
+        vec!["decode@q8", "encode@q8"]
+    );
+    assert!(e[0].configs[&Config::Q16].fixture_ids.is_empty());
+    assert!(e[0].configs[&Config::Q16Hdri].fixture_ids.is_empty());
+    assert_eq!(e[0].status, Status::NotImplemented);
+}
+
+#[test]
 fn missing_one_config_stays_partial() {
     let mut e = vec![entry()];
     let mut r = Vec::new();
@@ -381,36 +442,20 @@ fn coverage_gen_cli_init_and_apply() {
         .unwrap();
     assert!(status.success());
 
-    let mut file: CoverageFile =
+    let file: CoverageFile =
         serde_json::from_str(&fs::read_to_string(&coverage_path).unwrap()).unwrap();
     assert_eq!(file.entries.len(), 2);
     assert!(file
         .entries
         .iter()
         .all(|e| e.status == Status::NotImplemented));
+    assert!(file.entries[0]
+        .configs
+        .values()
+        .all(|c| c.fixture_ids.is_empty()));
 
-    // Record fixture ids for the PNG format entry across all three configs.
-    file.entries[0].configs.insert(
-        Config::Q8,
-        ConfigCoverage {
-            fixture_ids: vec!["decode@q8".into(), "encode@q8".into()],
-        },
-    );
-    file.entries[0].configs.insert(
-        Config::Q16,
-        ConfigCoverage {
-            fixture_ids: vec!["decode@q16".into(), "encode@q16".into()],
-        },
-    );
-    file.entries[0].configs.insert(
-        Config::Q16Hdri,
-        ConfigCoverage {
-            fixture_ids: vec!["decode@q16-hdri".into(), "encode@q16-hdri".into()],
-        },
-    );
-    write_json(&coverage_path, &file);
-
-    // Applying an incomplete report yields Partial and succeeds.
+    // Applying an incomplete report records the valid fixture id, yields
+    // Partial and succeeds.
     let partial_report = dir.path().join("partial.json");
     write_json(&partial_report, &vec![pass(Config::Q16, "decode")]);
     let status = Command::new(bin)
@@ -427,9 +472,22 @@ fn coverage_gen_cli_init_and_apply() {
     let file: CoverageFile =
         serde_json::from_str(&fs::read_to_string(&coverage_path).unwrap()).unwrap();
     assert_eq!(file.entries[0].status, Status::Partial);
+    assert!(file.entries[0].configs[&Config::Q8].fixture_ids.is_empty());
+    assert_eq!(
+        file.entries[0].configs[&Config::Q16].fixture_ids,
+        vec!["decode@q16"]
+    );
+    assert!(file.entries[0].configs[&Config::Q16Hdri]
+        .fixture_ids
+        .is_empty());
     assert_eq!(file.entries[1].status, Status::NotImplemented);
+    assert!(file.entries[1]
+        .configs
+        .values()
+        .all(|c| c.fixture_ids.is_empty()));
 
-    // A complete all-configs/all-variants report promotes to DiffValidated.
+    // A complete all-configs/all-variants report records every fixture id and
+    // promotes to DiffValidated.
     let full_report = dir.path().join("full.json");
     write_json(&full_report, &all_passes());
     let status = Command::new(bin)
@@ -446,5 +504,100 @@ fn coverage_gen_cli_init_and_apply() {
     let file: CoverageFile =
         serde_json::from_str(&fs::read_to_string(&coverage_path).unwrap()).unwrap();
     assert_eq!(file.entries[0].status, Status::DiffValidated);
+    for config in [Config::Q8, Config::Q16, Config::Q16Hdri] {
+        assert_eq!(
+            file.entries[0].configs[&config].fixture_ids,
+            vec![
+                format!("decode@{}", config.as_str()),
+                format!("encode@{}", config.as_str())
+            ]
+        );
+    }
     assert_eq!(file.entries[1].status, Status::NotImplemented);
+    assert!(file.entries[1]
+        .configs
+        .values()
+        .all(|c| c.fixture_ids.is_empty()));
+}
+
+#[test]
+fn coverage_gen_cli_non_pass_and_unchecked_results_record_nothing() {
+    let dir = tempfile::tempdir().unwrap();
+    let provenance = Provenance {
+        reference_version: "7.1.2-38".into(),
+        commit_sha: "66f4398441a0cdc08324962a98b0c472f7df0cee".into(),
+        configs: vec!["q16".into()],
+        command: "test".into(),
+    };
+    let formats_path = dir.path().join("formats.json");
+    let commands_path = dir.path().join("commands.json");
+    let coverage_path = dir.path().join("coverage.json");
+    write_json(
+        &formats_path,
+        &magick_harness::inventory::FormatsFile {
+            provenance: provenance.clone(),
+            formats: vec![format("PNG", "rw-")],
+        },
+    );
+    write_json(
+        &commands_path,
+        &magick_harness::inventory::CommandsFile {
+            provenance,
+            commands: vec![command("-resize")],
+        },
+    );
+
+    let bin = env!("CARGO_BIN_EXE_coverage-gen");
+    let status = Command::new(bin)
+        .args([
+            "init",
+            "--formats",
+            formats_path.to_str().unwrap(),
+            "--commands",
+            commands_path.to_str().unwrap(),
+            "--out",
+            coverage_path.to_str().unwrap(),
+        ])
+        .status()
+        .unwrap();
+    assert!(status.success());
+
+    let report = dir.path().join("mixed.json");
+    let results = vec![
+        VerifiedResult {
+            verdict: Verdict::Divergence("differs".into()),
+            ..pass(Config::Q16, "decode")
+        },
+        VerifiedResult {
+            sha256_checked: false,
+            ..pass(Config::Q16, "encode")
+        },
+        VerifiedResult {
+            verdict: Verdict::Unsupported("not recorded".into()),
+            ..pass(Config::Q8, "decode")
+        },
+    ];
+    write_json(&report, &results);
+    let status = Command::new(bin)
+        .args([
+            "apply",
+            "--results",
+            report.to_str().unwrap(),
+            "--coverage",
+            coverage_path.to_str().unwrap(),
+        ])
+        .status()
+        .unwrap();
+    assert!(status.success());
+
+    let file: CoverageFile =
+        serde_json::from_str(&fs::read_to_string(&coverage_path).unwrap()).unwrap();
+    assert_eq!(file.entries.len(), 2);
+    for entry in &file.entries {
+        assert_eq!(entry.status, Status::NotImplemented);
+        assert!(entry
+            .configs
+            .values()
+            .all(|config| config.fixture_ids.is_empty()));
+    }
 }

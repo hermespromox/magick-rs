@@ -157,6 +157,30 @@ fn fully_validated(entry: &CoverageEntry, results: &[VerifiedResult]) -> bool {
         })
 }
 
+/// Record fixture ids from valid passing results into the matching entries
+/// before promotion. A result contributes only when its verdict is `Pass`, its
+/// `sha256_checked` is true, its config is one of the three pinned configs,
+/// and its variant is documented by the entry. Fixture ids are kept sorted
+/// and deduplicated.
+pub fn record_fixture_ids(entries: &mut [CoverageEntry], results: &[VerifiedResult]) {
+    for entry in entries {
+        for result in results {
+            if result.verdict != Verdict::Pass || !result.sha256_checked {
+                continue;
+            }
+            if !ALL_CONFIGS.contains(&result.config) || !entry.variants.contains(&result.variant) {
+                continue;
+            }
+            let config_coverage = entry.configs.entry(result.config).or_default();
+            config_coverage.fixture_ids.push(result.fixture_id.clone());
+        }
+        for config_coverage in entry.configs.values_mut() {
+            config_coverage.fixture_ids.sort();
+            config_coverage.fixture_ids.dedup();
+        }
+    }
+}
+
 /// Promote entries based on fresh results. Status only moves forward:
 /// `NotImplemented` → `Partial` when at least one valid passing result exists,
 /// then → `DiffValidated` once every variant passed in all three configs.
