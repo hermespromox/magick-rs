@@ -2,4 +2,5 @@
 
 pub mod case;
 pub mod compare;
+pub mod coverage;
 pub mod inventory;

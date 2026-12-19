@@ -1,0 +1,10216 @@
+{
+  "provenance": {
+    "reference_version": "7.1.2-38",
+    "commit_sha": "66f4398441a0cdc08324962a98b0c472f7df0cee",
+    "configs": [
+      "q8",
+      "q16",
+      "q16-hdri"
+    ],
+    "command": "bash harness/scripts/gen_coverage.sh"
+  },
+  "entries": [
+    {
+      "feature": "3FR",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "3G2",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "3GP",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "A*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "AAI*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "AI",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "APNG",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "ART*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "ARW",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "ASE*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "ASEPRITE*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "ASHLAR*",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "AVI",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "AVS*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "B*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "BAYER",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "BAYERA",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "BGR*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "BGRA*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "BGRO*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "BMP*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "BMP2*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "BMP3*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "BRF*",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "C*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "C2PA",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CAL*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CALS*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CANVAS*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CAPTION*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CIN*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CIP*",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CLIP",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CMYK*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CMYKA*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CR2",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CR3",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CRW",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CUBE*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CUR*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "CUT*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "DATA*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "DCM*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "DCR",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "DCRAW",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "DCX*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "DDS*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "DFONT*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "DNG",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "DPX*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "DXT1*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "DXT5*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "EPDF",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "EPI",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "EPS",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "EPS2",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "EPS3",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "EPSF",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "EPSI",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "EPT",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "EPT2",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "EPT3",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "ERF",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "FARBFELD*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "FAX*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "FF*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "FFF",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "FILE*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "FITS*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "FL32*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "FLV",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "FRACTAL*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "FTP*",
+      "kind": "format",
+      "variants": [],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "FTS*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "FTXT*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "G*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "G3*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "G4*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "GIF*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "GIF87*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "GRADIENT*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "GRAY*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "GRAYA*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "GROUP4*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "HALD*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "HDR*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "HISTOGRAM",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "HRZ*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "HTM",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "HTML",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "HTTP*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "HTTPS*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "ICB*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "ICN*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "ICO*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "ICON*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "IIQ",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "INFO",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "INLINE*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "IPL*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "ISOBRL*",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "ISOBRL6*",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "JNG*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "JNX*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "JPE*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "JPEG*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "JPG*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "JPS*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "JSON",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "K*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "K25",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "KDC",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "KERNEL*",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "LABEL*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "M*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "M2V",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "M4V",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MAC*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MAP*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MASK",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MAT",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MATTE",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MDC",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MEF",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MIFF*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MKV",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MNG*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MONO*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MOS",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MOV",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MP4",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MPC*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MPEG",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MPG",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MPO*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MRW",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MSL",
+      "kind": "format",
+      "variants": [],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MSVG*",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MTV*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "MVG*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "NEF",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "NRW",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "NULL",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "O*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "ORA",
+      "kind": "format",
+      "variants": [],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "ORF",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "OTB*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "OTF*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PAL*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PALM*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PAM*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PANGO*",
+      "kind": "format",
+      "variants": [],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PATTERN*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PBM*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PCD*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PCDS*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PCL",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PCT*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PCX*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PDB*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PDF",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PDFA",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PEF",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PES*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PFA*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PFB*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PFM*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PGM*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PGX*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PHM*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PICON*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PICT*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PIX*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PJPEG*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PLASMA*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PNG*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PNG00*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PNG24*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PNG32*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PNG48*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PNG64*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PNG8*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PNM*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "POCKETMOD",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PPM*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PS",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PS2",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PS3",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PSB*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PSD*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PTIF*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "PWP*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "QOI*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "R*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "RADIAL-GRADIENT*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "RAF",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "RAS*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "RAW",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "RGB*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "RGB565*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "RGBA*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "RGBO*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "RGF*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "RLA*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "RLE*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "RMF",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "RW2",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "RWL",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SCR*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SCREENSHOT*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SCT*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SF3*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SFW*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SGI*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SHTML",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SIX*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SIXEL*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SPARSE-COLOR*",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SR2",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SRF",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SRW",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "STEGANO*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "STI",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "STRIMG*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SUN*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SVG",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "SVGZ*",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "TEXT*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "TGA*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "THUMBNAIL",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "TIFF*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "TIFF64*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "TILE*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "TIM*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "TM2*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "TTC*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "TTF*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "TXT*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "UBRL*",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "UBRL6*",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "UIL*",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "UYVY*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "VDA*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "VICAR*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "VID",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "VIFF*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "VIPS*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "VST*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "WBINFO*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "WBMP*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "WEBM",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "WEBP*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "WMV",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "WPG*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "X3F",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "XBM*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "XC*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "XCF*",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "XPM*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "XPS",
+      "kind": "format",
+      "variants": [
+        "decode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "XV*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "Y*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "YAML",
+      "kind": "format",
+      "variants": [
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "YCBCR*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "YCBCRA*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "YUV*",
+      "kind": "format",
+      "variants": [
+        "decode",
+        "encode"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-adjoin",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-affine",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-alpha",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-antialias",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-authenticate",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-attenuate",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-background",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-bias",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-black-point-compensation",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-blue-primary",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-bordercolor",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-caption",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-clip",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-clip-mask",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-clip-path",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-colorspace",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-comment",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-compose",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-compress",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-define",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-delay",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-density",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-depth",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-direction",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-display",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-dispose",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-dither",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-encoding",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-endian",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-family",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-features",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-fill",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-filter",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-font",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-format",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-fuzz",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-gravity",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-green-primary",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-illuminant",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-intensity",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-intent",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-interlace",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-interline-spacing",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-interpolate",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-interword-spacing",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-kerning",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-label",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-limit",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-loop",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-matte",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-mattecolor",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-moments",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-monitor",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-orient",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-page",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-ping",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-pointsize",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-precision",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-preview",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-quality",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-quiet",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-read-mask",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-red-primary",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-regard-warnings",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-remap",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-repage",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-respect-parentheses",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-sampling-factor",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-scene",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-seed",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-size",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-stretch",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-stroke",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-strokewidth",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-style",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-synchronize",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-taint",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-texture",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-tile-offset",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-treedepth",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-transparent-color",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-undercolor",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-units",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-verbose",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-view",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-virtual-pixel",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-weight",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-white-point",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-write-mask",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-word-break",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-adaptive-blur",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-adaptive-resize",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-adaptive-sharpen",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-annotate",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-auto-gamma",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-auto-level",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-auto-orient",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-auto-threshold",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-bench",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-bilateral-blur",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-black-threshold",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-blue-shift",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-blur",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-border",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-brightness-contrast",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-canny",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-cdl",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-channel",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-charcoal",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-chop",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-clahe",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-clamp",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-colorize",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-color-matrix",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-colors",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-connected-components",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-contrast",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-contrast-stretch",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-convolve",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-cycle",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-decipher",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-deskew",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-despeckle",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-distort",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-draw",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-edge",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-encipher",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-emboss",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-enhance",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-equalize",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-evaluate",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-extent",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-extract",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-fft",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-flip",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-floodfill",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-flop",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-frame",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-function",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-gamma",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-gaussian-blur",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-geometry",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-grayscale",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-guided-filter",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-hough-lines",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-identify",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-ift",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-implode",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-integral",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-interpolative-resize",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-kmeans",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-kuwahara",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-lat",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-level",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-level-colors",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-linear-stretch",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-liquid-rescale",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-local-contrast",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-mean-shift",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-median",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-mode",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-modulate",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-monochrome",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-morphology",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-motion-blur",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-negate",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-noise",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-normalize",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-opaque",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-ordered-dither",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-paint",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-perceptible",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-polaroid",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-posterize",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-profile",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-quantize",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-raise",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-random-threshold",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-range-threshold",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-region",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-render",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-resample",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-reshape",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-resize",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-roll",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-rotate",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-rotational-blur",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-sample",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-scale",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-segment",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-selective-blur",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-sepia-tone",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-set",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-shade",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-shadow",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-sharpen",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-shave",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-shear",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-sigmoidal-contrast",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-sketch",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-solarize",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-sort-pixels",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-sparse-color",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-splice",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-spread",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-statistic",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-strip",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-swirl",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-threshold",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-thumbnail",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-tile",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-tint",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-transform",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-transparent",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-transpose",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-transverse",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-trim",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-type",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-unique-colors",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-unsharp",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-vignette",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-wave",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-wavelet-denoise",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-white-balance",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-white-threshold",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-channel-fx",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-separate",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-append",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-clut",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-coalesce",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-combine",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-compare",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-complex",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-composite",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-copy",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-crop",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-deconstruct",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-evaluate-sequence",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-flatten",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-fx",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-hald-clut",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-layers",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-morph",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-mosaic",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-poly",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-print",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-process",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-shuffle",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-smush",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-write",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-clone",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-delete",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-duplicate",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-insert",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-reverse",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-swap",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-debug",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-distribute-cache",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-help",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-list",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-log",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-usage",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    },
+    {
+      "feature": "-version",
+      "kind": "command",
+      "variants": [
+        "invoke"
+      ],
+      "status": "not_implemented",
+      "configs": {
+        "q8": {
+          "fixture_ids": []
+        },
+        "q16": {
+          "fixture_ids": []
+        },
+        "q16-hdri": {
+          "fixture_ids": []
+        }
+      }
+    }
+  ]
+}

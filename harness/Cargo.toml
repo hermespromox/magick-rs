@@ -17,6 +17,10 @@ path = "src/main.rs"
 name = "inventory-gen"
 path = "src/bin/inventory_gen.rs"
 
+[[bin]]
+name = "coverage-gen"
+path = "src/bin/coverage_gen.rs"
+
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
