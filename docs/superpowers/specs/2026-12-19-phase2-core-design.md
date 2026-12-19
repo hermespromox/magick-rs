@@ -73,18 +73,21 @@ hors q16).
 | **C** | **Messages d'erreur IM verbatim.** Les chaînes `magick: … @ error/<fichier>.c/<Fonction>/<ligne>.` sont des **constantes d'interface observables** reproduites littéralement (table de compatibilité). Aucun code source, header ou binaire ImageMagick n'est copié ni lié ; l'indépendance du projet est préservée. |
 | **D** | **Le gate initial porte sur les fixtures existantes.** Les nouveaux cas (`-colorspace`, encodage JPEG, `-depth`, `-strip`, `-quality`) sont dans la portée Phase 2 mais nécessitent un enregistrement réel via Docker/GHCR (package GHCR privé : login requis avec `packages:read`) → tâche séparée **non bloquante**, **jamais de fixtures fabriquées**. Les commandes `record` attendues sont documentées (spec §8.4, plan Tâche 16). |
 | **E** | **Couverture : ne pas modifier les règles du harnais.** `-identify` peut être promu `diff-validé` si les 3 configurations (`q8`, `q16`, `q16-hdri`) passent en hash-vérifié ; `PNG*` et `JPEG*` au mieux `partial` (q16 seul, variante `encode` manquante dans les cas enregistrés) ; `GIF*` reste `not_implemented` ; `errors` (sans feature) reste exclu. Toute promotion exige un `--update-coverage` réel sur des rapports sans divergence (et un `coverage-gen apply` combiné pour `diff-validé`, voir §8.3). Si le test Phase 1 `committed_coverage_matches_inventory_and_is_all_not_implemented` échoue après promotion réelle et documentée, il est **adapté explicitement** (jamais contourné). |
-| **F** | **Exactitude resize IM = 0 écart exigé** (aucune tolérance). Un spike est en cours pour déterminer le binôme noyau/alpha/arrondis ; le plan prévoit une tâche d'implémentation guidée par vecteurs de test (fixtures enregistrées) et une boucle spike/itération si nécessaire. Aucun override de comparaison par cas (ruling G). |
+| **F** | **Exactitude resize IM = 0 écart exigé** (aucune tolérance). Spike livré (`.superpowers/sdd/2026-12-19-phase2-core/spike-resize.md`) : filtre par défaut **Mitchell (B=C=1/3, support 2)** si `PseudoClass` (palette) ou alpha présent ou agrandissement (`x_factor*y_factor > 1`), sinon **Lanczos `SincFast × SincFast` support 3** ; **les deux fixtures de resize sont Mitchell** (`png-rgba-resize50` : palette+tRNS/alpha ; `jpeg-420-resize64` : agrandissement). Passes séparables **vertical puis horizontal**, sauf `x_factor > 1.15*y_factor` (horizontal d'abord). Fenêtre tronquée `[start,stop) ∩ [0,in_len)` renormalisée par `density` (jamais d'extension clamp), poids et accumulation en `f64` (k croissant, sans FMA/réassociation), `bisect=(o+0.5)/factor+1e-12`, `EPS=1e-12`, `scale_raw=max(1/factor+EPS,1)`. Alpha : canaux couleur `Σ(w·a·v)/Σ(w·a)` avec `a = alpha_u16/65535`, canal alpha = somme pondérée simple séparée. Quantification intermédiaire u16 entre passes via `ClampToQuantum` ; Q16→U8 via `ScaleQuantumToChar(q)=((q+128)-((q+128)>>8))>>8 ≡ floor((q+128)/257)` ; entrée 8 bits `×257`. Prototypes validés à 0 écart : 0/252 (`png-rgba-resize50`) et 0/9408 (`jpeg-420-resize64`, avec décodage libjpeg-turbo 3.1.0). Aucun override de comparaison par cas (ruling G). Détail complet en spec §4.10 et plan Tâche 9. |
 | **G** | **Aucun override de comparaison par cas** dans le harnais (`suite.json` inchangé sur ce point). |
 | **H** | **`gif-basic` exclu de la tranche** (`GIF*` reste `not_implemented`). `mrs-harness validate --suites suites` continue d'afficher `validated 5 suite(s), 45 case(s)`. |
 | **I** | **Périmètre CLI Phase 2 :** `-identify` (sous-commande `identify` + `-format`), `-colorspace`, `-depth`, `-strip`, `-quality`, `-resize`. `magick-coders` n'utilise ni `image` ni le harnais. DAG : `magick-core` ← `magick-coders`, `magick-ops` ; `magick-cli` → les trois ; `magick-abi` reste stub Phase 3. |
 
 **Règles transversales non négociables dès le premier commit Phase 2 :**
-limites de décodage (dimensions/allocations) avant toute allocation, aucun panic
-sur entrées malformées, tests de régression sur les fixtures d'erreur, benches
-criterion produit (decode/encode/resize), smoke fuzz ou tests de régression
-ciblés ; modèle interne anticipant multicanaux, séquences, CMYK, HDRI,
-profondeurs, métadonnées, images > RAM (cache par lignes/régions + implémentation
-mémoire en Phase 2 ; spill/tiled en sous-lot P2 documenté).
+limites de décodage (dimensions/allocations) avant toute allocation et aucun
+panic sur entrées malformées sont engagés dès la Tâche 1 (garde-fous
+d'architecture/dépendances), puis dans chaque décodeur/opération (Tâches 2–12),
+avec des tests de régression ciblés (fixtures d'erreur, entrées tronquées) ;
+les benches criterion produit complets et le smoke fuzzing sont livrés en
+Tâche 15 (modules transversaux, pas différés hors Phase 2). Modèle interne
+anticipant multicanaux, séquences, CMYK, HDRI, profondeurs, métadonnées, images
+> RAM (cache par lignes/régions + implémentation mémoire en Phase 2 ;
+spill/tiled en sous-lot P2 documenté).
 
 ---
 
@@ -120,11 +123,13 @@ magick-abi : stub cdylib Phase 2 (aucune dépendance nouvelle)
   harnais) ; `zune-jpeg`/`zune-image` n'apparaissent dans aucun crate produit.
 
 **`turbojpeg` :** dépendance de `magick-coders` avec
-`default-features = false, features = ["cmake"]` (build C embarqué ;
-`require-simd`/`nasm` non imposé par défaut ; la CI installe `cmake` et `nasm`
-si disponible, sinon le build sans SIMD reste valide). `turbojpeg-sys = "=1.2.0"`
-est déclaré directement dans `magick-coders` pour forcer la résolution exacte
-(`turbojpeg 1.6.0` exige `^1.1.1`).
+`default-features = false, features = ["cmake", "require-simd"]` (build C
+embarqué statique, libjpeg-turbo 3.1.0 ; `require-simd` fait échouer CMake si
+`nasm` manque — pas de repli SIMD silencieux). La CI et les jobs
+`fuzz-bench.yml` installent `cmake`, `nasm`, `gcc`, `make`.
+`turbojpeg-sys = "=1.2.0"` est déclaré directement dans `magick-coders` pour
+forcer la résolution exacte (`turbojpeg 1.6.0` exige `^1.1.1`) ;
+`turbojpeg::raw` est réexporté par `turbojpeg`.
 
 ---
 
@@ -143,6 +148,8 @@ impl Geometry {
     pub fn pixel_count(self) -> u64;                            // u64::from(w) * u64::from(h)
 }
 
+pub struct PixelGeometry { pub width: u32, pub height: u32, pub channels: usize } // défini dans geometry.rs (ré-exporté par cache)
+
 pub struct Region { pub x: u32, pub y: u32, pub width: u32, pub height: u32 }
 impl Region { pub fn checked_against(self, geo: PixelGeometry) -> Result<(), Error>; }
 
@@ -150,18 +157,44 @@ pub struct PageGeometry { pub width: u32, pub height: u32, pub x: i32, pub y: i3
 pub struct Resolution { pub x: f64, pub y: f64, pub units: ResolutionUnits }
 pub enum ResolutionUnits { Undefined, PixelsPerInch, PixelsPerCentimeter }
 
-/// Géométrie de -resize : "50%" ou "64x64" (boîte d'ajustement, ratio conservé).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BoxMode { Fit, Fill, Force } // WxH ; WxH^ ; WxH!
+
+/// Géométrie de -resize : "50%", "64x64", "20x20^", "64x64!", "10x", "x10".
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum ResizeGeometry { Percent(f64), Fit { width: Option<u32>, height: Option<u32> } }
+pub enum ResizeGeometry {
+    Percent(f64),
+    Box { width: Option<u32>, height: Option<u32>, mode: BoxMode },
+}
 impl core::str::FromStr for ResizeGeometry { type Err = Error; }
+impl ResizeGeometry { pub fn target_dimensions(self, width: u32, height: u32) -> Result<(u32, u32), Error>; }
 ```
 
-Règles de parsing/arrondi (requises par les fixtures) :
-- `N%` : `largeur' = max(1, round(w * N / 100))`, idem hauteur, arrondi
-  demi-supérieur (`8.5 → 9`, `6.5 → 7`) : 17×13 à 50% → **9×7**.
-- `WxH` : ajustement dans la boîte, ratio conservé, arrondi demi-supérieur :
-  17×13 dans `64x64` → **64×49** (`13 * 64 / 17 = 48.94 → 49`).
-- Rejeter `0`, dimensions absentes dans une boîte, `NaN`/`inf`, chaînes vides.
+Règles de parsing/arrondi exactes (spike `spike-resize.md` §1, `geometry.c` IM 7.1.2-38) :
+- `N%` : `largeur' = floor(N * largeur / 100.0 + 0.5)` et idem hauteur
+  (demi-supérieur, pas de plafond à 1 dans cette branche ; si le résultat vaut
+  0 → `InvalidDimensions`) : 17×13 à 50% → **9×7**.
+- `WxH` (Fit, défaut) : `scale = min(W/w, H/h)` ; `WxH^` (Fill) :
+  `scale = max(W/w, H/h)` ; `WxH!` (Force) : dimensions forcées telles quelles ;
+  `W` seul : `scale = W/w` ; `H` seul (`xH`) : `scale = H/h` ;
+  `largeur' = max(floor(scale * w + 0.5), 1)` et idem hauteur. Les formes
+  `10x` et `x10` sont acceptées (une seule dimension fournie, l'autre `None`).
+- Rejeter `0`, `NaN`/`inf`, chaînes vides, et **les deux dimensions absentes**
+  dans une boîte (`"x"`, `"x^"`…). Les flags `>`/`<`/`@aire` et offsets sont
+  hors portée Phase 2 (erreur explicite `UnsupportedOperation`).
+- Vérifications container 17×13 (spike §1.3, reprises dans les tests Tâche 2/9) :
+
+  | argument | dimensions IM | formule |
+  |---|---|---|
+  | `50%` | 9×7 | `floor(8.5+0.5)=9`, `floor(6.5+0.5)=7` |
+  | `33%` | 6×4 | `floor(5.61+0.5)=6`, `floor(4.29+0.5)=4` |
+  | `110%` | 19×14 | `floor(18.7+0.5)=19`, `floor(14.3+0.5)=14` |
+  | `64x64` | 64×49 | box-fit |
+  | `20x20` | 20×15 | `scale=20/17`, `floor(15.294+0.5)=15` |
+  | `20x20^` | 26×20 | `scale=max(20/17,20/13)=20/13`, `floor(26.153+0.5)=26` |
+  | `64x64!` | 64×64 | `!` = dimensions forcées |
+  | `10x` | 10×8 | `scale=10/17`, `floor(7.647+0.5)=8` |
+  | `x10` | 13×10 | `scale=10/13`, `floor(13.076+0.5)=13` |
 - `Region::checked_against` calcule `x + width` / `y + height` en `u64` (pas de
   wrap) et exige `<= cols/rows` sinon `Error::RegionOutOfBounds`.
 - `PageGeometry` accepte `width/height` plus grands que l'image et des offsets
@@ -213,7 +246,7 @@ chemins entiers) :
 | normalisé `x` → U16 | `round_half_away(x * 65535.0)` clampé `[0,65535]` ; NaN → 0 |
 | normalisé `x` → F32 | `x as f32` **sans clamp** (conserve hors-[0,1], NaN, ±Inf, `-0.0`) |
 | 8 bits → U16 | exact : `u16::from(v) * 257` (= 65535/255) |
-| U16 → U8 | `round_half_away(f64::from(v) * 255.0 / 65535.0)` (centralisé pour ajustement par fixtures) |
+| U16 → U8 | `scale_quantum_to_char(q) = ((x) - ((x) >> 8)) >> 8` avec `x = q + 128` (IM `ScaleQuantumToChar`, ≡ `floor((q+128)/257)` ≡ `round_half_away(q*255/65535)` pour tout `q ∈ [0,65535]`, vérifié) |
 | `-0.0` F32 | préservé sur les chemins identité (pas de `+ 0.0`) |
 
 Intermédiaires de calcul en `f64`, conversion unique vers `f32`. Les valeurs
@@ -252,6 +285,13 @@ impl Colorspace {
     pub const fn base_colors(self) -> &'static [PixelChannel];
     pub const fn is_supported_phase2(self) -> bool; // SRGB, RGB, Gray, LinearGray, CMYK
 }
+
+/// Parsers de valeurs CLI partagés (définis dans magick-core, pas dans magick-ops/CLI).
+pub fn parse_colorspace(name: &str) -> Result<Colorspace, Error>;
+// casse ignorée : "gray"/"grey" -> Gray, "lineargray"/"linear-gray" -> LinearGray,
+// "srgb" -> SRGB, "rgb" -> RGB, "cmyk" -> CMYK ; autre -> Error::InvalidOptionValue { option: "colorspace", value }
+pub fn parse_depth(value: &str) -> Result<Depth, Error>;     // entier 1..=16 ; sinon InvalidOptionValue { option: "depth", .. }
+pub fn parse_quality(value: &str) -> Result<u8, Error>;       // entier 1..=100 ; sinon InvalidOptionValue { option: "quality", .. }
 
 #[non_exhaustive]
 pub enum AlphaTrait { None, Straight, Premultiplied }
@@ -493,6 +533,7 @@ pub enum Error {
     SequenceEmpty,
     EmptyImage,
     Validation { field: &'static str, reason: String },
+    InvalidOptionValue { option: &'static str, value: String },
     UnsupportedLayout,
     UnsupportedOperation(&'static str),
 }
@@ -527,6 +568,78 @@ Phase 2 (profils = données opaques préservées ; point d'extension
   canal alpha opaque (`1.0`) ; le retrait rend les couleurs opaques.
 - En F32, une conversion linéaire de NaN/Inf reste NaN/Inf (pas de clamp ni de
   normalisation sur chemins identité).
+
+### 4.10 `-resize` IM exact (faits du spike `spike-resize.md`)
+
+Le filtre par défaut de `-resize` **n'est pas toujours Lanczos**
+(`resize.c:4034-4044` IM 7.1.2-38) :
+- filtre explicite si fourni (hors Phase 2) ; `Point` si dimensions inchangées ;
+- **Mitchell** (`CubicBC`, `B = C = 1/3`, support 2, blur 1) si l'image est
+  `PseudoClass` (PNG palette), **ou** a un canal alpha, **ou** est agrandie
+  (`x_factor * y_factor > 1.0`) ;
+- sinon **Lanczos** (`SincFast × SincFast`, support 3) : `weight(x) =
+  SincFast(|x|/3) * SincFast(|x|)`.
+- Les deux fixtures de resize sont **Mitchell** : `png-rgba-resize50@q16`
+  (entrée palette+tRNS/alpha) et `jpeg-420-resize64@q16` (agrandissement
+  64/17). Un `-resize 50%` sur PNG RGB `DirectClass` ou JPEG RGB est Lanczos
+  (contrôle spike 0/189).
+- `SincFast` branche Q16 (`MAGICKCORE_QUANTUM_DEPTH <= 16`) : polynôme en `xx =
+  x²` pour `x <= 4.0` avec les 10 coefficients du prototype spike
+  (`C[0..10]` exacts, voir plan Tâche 9) multiplié par
+  `(xx-1)(xx-4)(xx-9)(xx-16)`, sinon `sin(πx)/(πx)`.
+- Coefficients Mitchell : `B=C=1/3`, `twoB=2B` ;
+  `c0=1-B/3=8/9`, `c1=-3+twoB+C=-2`, `c2=2-1.5B-C=7/6`, `c3=(4/3)B+4C=16/9`,
+  `c4=-8C-twoB=-10/3`, `c5=B+5C=2`, `c6=(-1/6)B-C=-7/18` ;
+  `CubicBC(x) = c0 + x(x(c1 + x c2))` si `x<1`, `c3 + x(c4 + x(c5 + x c6))`
+  si `1<=x<2`, `0` si `x>=2`.
+
+**Algorithme (Q16, u16 entrelacé)** — constantes et ordre exacts :
+- `EPS = 1e-12`, `QR = 65535.0`, `QSCALE = 1/65535.0` ;
+  `safe_reciprocal(x) = sign / EPS` si `sign*x < EPS` (≈ ±1e12), sinon `1/x` ;
+  `ClampToQuantum(q)` : NaN ou `q<=0` → 0, `q>=65535` → 65535, sinon
+  `(u16)(q+0.5)` (troncature) ;
+  `ScaleQuantumToChar(q) = ((q+128) - ((q+128)>>8)) >> 8`, identique à
+  `floor((q+128)/257)` pour tout `q ∈ [0,65535]` (vérifié exhaustivement).
+- Entrée 8 bits → Q16 : `v * 257`. Passe intermédiaire stockée en `u16` via
+  `ClampToQuantum` (une quantification par passe).
+- Pour une passe de dimension (`out_len`, `in_len`, `factor`) :
+  `scale_raw = max(1/factor + EPS, 1)` ; `support = scale_raw * filter.support`
+  (2.0 Mitchell, 3.0 Lanczos) ; `scale = safe_reciprocal(scale_raw)`.
+  Pour chaque sortie `o` : `bisect = (o+0.5)/factor + EPS` ;
+  `start = (usize)max(bisect - support + 0.5, 0.0)` (troncature),
+  `stop = (usize)min(bisect + support + 0.5, in_len)`, `n = stop-start` ;
+  poids `w[k] = weight(scale * (p - bisect + 0.5))` pour `p = start+k`,
+  `density = Σ w[k]` ; si `density != 0 && density != 1`,
+  `d = safe_reciprocal(density)` et `w[k] *= d`. **Aucune extension clamp des
+  bords** : la fenêtre est simplement intersectée avec `[0, in_len)` puis
+  renormalisée.
+- Accumulation en `f64`, ordre `k` croissant, canal par canal, **sans FMA**
+  (`mul_add`) ni réassociation SIMD/parallèle sur les sommes (parallélisme
+  autorisé uniquement par lignes/colonnes de sortie indépendantes).
+- **Alpha** : canaux couleur `Σ(w·a·v)/Σ(w·a)` avec
+  `a = w * QSCALE * alpha_u16`, puis `ClampToQuantum(safe_reciprocal(gamma) * num[c])` ;
+  canal alpha séparément en somme pondérée simple `Σ(w·alpha)` puis
+  `ClampToQuantum`. Ne pas prémultiplier/déprémultiplier avec arrondis
+  intermédiaires. Un resize canal-par-canal naïf diverge de 182/252 sur la
+  fixture PNG.
+- Ordre des passes : `x_factor = cols * safe_reciprocal(w_in)`,
+  `y_factor = rows * safe_reciprocal(h_in)` ; **vertical puis horizontal**
+  (`filter_pass` vertical puis horizontal), **sauf**
+  `x_factor > 1.15 * y_factor` (`CachePenaltyFactor`) où horizontal puis
+  vertical. Pour les deux fixtures : vertical puis horizontal.
+- Dimensions : §4.1 (spike §1.3, 9 formules).
+- Validation spike : 0/252 (`png-rgba-resize50@q16`, Mitchell+alpha) et
+  0/9408 (`jpeg-420-resize64@q16`, Mitchell RGB avec entrée libjpeg-turbo
+  3.1.0) ; contrôle Lanczos RGB 0/189.
+- **Limite connue `PseudoClass`** : notre décodeur PNG étend les palettes en
+  `DirectClass` `RGB(A)` ; une palette **sans alpha** en réduction IM serait
+  Mitchell (car `PseudoClass`) alors que le candidat la traiterait Lanczos.
+  Aucune fixture du gate n'est dans ce cas (palette+tRNS ⇒ alpha ⇒ Mitchell
+  dans les deux cas ; palette sans tRNS n'est pas réduite dans les fixtures).
+  Ce cas est traité en sous-lot P2 (`ImageClass::Pseudo` + colormap) et
+  documenté comme divergence connue hors gate.
+- `q8`/`q16-hdri` : formules IM différentes (`Quantum` u8/f32, clamp HDRI) —
+  hors sémantique Q16 du candidat unique (ruling A).
 
 ---
 
@@ -642,9 +755,11 @@ pub struct DecodeOptions {
 pub struct EncodeOptions {
     pub quality: Option<u8>,   // JPEG : défaut IM 92 ; sans effet PNG/PPM
     pub strip: bool,           // déjà appliqué par magick-ops le cas échéant
+    pub progressive: bool,     // JPEG : false en Phase 2 (-interlace JPEG hors scope CLI)
 }
 pub enum CoderError {
     UnknownFormat { hint: Option<String> },
+    UnsupportedFormat { format: String },
     Truncated { format: &'static str },
     InvalidData { format: &'static str, detail: String },
     UnsupportedColorspace(Colorspace),
@@ -677,7 +792,9 @@ l'encodage ; `write_row` au décodage).
 - Types couleur : Gray, RGB, Palette, GrayAlpha, RGBA ; profondeurs 1/2/4/8/16 ;
   `tRNS` ; entrelacement (géré par `png`).
 - Palette (+ tRNS) → expansion **Direct** `RGB` (sans tRNS) ou `RGBA` (avec
-  tRNS). `ImageClass::Pseudo` n'est pas requis pour la tranche.
+  tRNS). `ImageClass::Pseudo` n'est pas requis pour la tranche ; conséquence
+  connue : une palette sans alpha réduite utiliserait Lanczos au lieu du
+  Mitchell IM (`PseudoClass`), voir §4.10 et §11 (hors fixtures du gate).
 - Stockage Q16 : 8 bits → U16 (`v * 257`) ; 16 bits → U16 direct. `Depth` =
   profondeur source (8 ou 16 pour les fixtures ; 1/2/4 conservés en métadonnée).
 - Les profils/chunks bruts (iCCP, eXIf, iTXt XMP, tEXt/COM) → `Metadata`
@@ -694,31 +811,80 @@ Les sorties attendues par les fixtures sont toutes 8 bits : `RGBA` pour
 `png-rgba-to-png`/`png-rgba-resize50`, `Gray` pour `png-gray-to-png`, `RGB`
 pour `png-palette-to-png` et les sorties dérivées de JPEG.
 
-### 6.3 JPEG — `turbojpeg = "=1.6.0"` / libjpeg-turbo 3.1.0
+### 6.3 JPEG — `turbojpeg = "=1.6.0"` / libjpeg-turbo 3.1.0 (spike `spike-jpeg-turbojpeg.md`)
+
+Le spike a établi expérimentalement : décodage **bit-exact 0/663** sur les 3
+fixtures, encodage **byte-identical** avec IM aux réglages ci-dessous, build
+vendor statique (`libturbojpeg.a`, pas de dépendance runtime C), API TurboJPEG 3
+(`tj3*`).
 
 **Décodage** :
 - `Decompressor::new()`, `read_header(bytes)` pour obtenir dimensions/sous-
   échantillonnage **avant** allocation ; vérifier `Limits` (dimensions,
-  `width*height*canaux*bytes`, budget) ; `set_max_memory(Some(budget))`.
-- Décompresser en `PixelFormat::RGB` (JPEG 3 composantes YCbCr/RGB) ou Gray
-  (`PixelFormat::Gray`) ; CMYK YCCK → `PixelFormat::CMYK` si détecté, sinon
-  erreur explicite. Sortie Q16 : U8 → U16 (`v * 257`), `Depth::BITS_8`.
-- Les fixtures `jpeg-q95`, `jpeg-420`, `jpeg-progressive` sont décodées avec le
-  même moteur et la même version (3.1.0) que la référence → **0 écart** exigé
-  (les divergences mesurées de `image`/`zune-jpeg` sont 18–28 échantillons ≤2).
-- `set_accept_warnings(true)` autorisé pour les JPEG légèrement dégradés ;
-  données tronquées → `CoderError::Truncated { format: "JPEG" }`.
+  `width*height*canaux*bytes`, budget) avec `checked_mul` ;
+  `set_max_memory(Option<usize>) -> Result<()>`.
+- **Défauts crate = défauts IM** : `fastDCT = false` (`JDCT_ISLOW`),
+  `fastUpsample = false` (`do_fancy_upsampling = TRUE`). **Ne jamais appeler
+  `set_fast_upsample(true)` ni activer FASTDCT en décodage** (contre-épreuves :
+  FASTDCT = 549/479/490 diffs ; FASTUPSAMPLE = 629 diffs max 78 sur 4:2:0).
+- `read_header()` peut réussir sur un fichier tronqué ; il n'est **pas** une
+  validation complète : exiger `decompress()` `Ok` avant toute sortie.
+- **`accept_warnings = false` (défaut, strict) en produit ; ne pas appeler
+  `set_accept_warnings(true)`.** Tout warning TurboJPEG devient une erreur
+  codec (exit 1, aucun fichier partiel).
+- Sortie décodée en `u8` entrelacé : `turbojpeg::Image { pixels, width, pitch,
+  height, format }` (pas de `Image::new` ; `pitch >= width * format.size()`,
+  `pixels.len() >= pitch * height`). `PixelFormat::RGB` pour 3 composantes
+  (`YCbCr`, 4:4:4/4:2:0, progressif), `PixelFormat::Gray` pour 1 composante.
+- **CMYK/YCCK** : TurboJPEG ne convertit pas CMYK→RGB
+  (`Unsupported color conversion request`). Décoder en `PixelFormat::CMYK`,
+  puis inverser pour la convention interne IM : `C_im = 255 - C_tj` (idem
+  M/Y/K). Conversion sRGB d'IM reproduite exactement depuis les octets TJ :
+  `rgb[c] = round(C_tj * K_tj / 255)` par composante (R←C, G←M, B←Y ; vérifié
+  0/663), équivalent `(255 - C_im) * (255 - K_im) / 255` arrondi.
+- Sortie Q16 : `u8` → `u16` (`v * 257`), `Depth::BITS_8`. Les fixtures
+  `jpeg-q95`, `jpeg-420`, `jpeg-progressive` : **0 écart** exigé (les
+  divergences `image`/`zune-jpeg` étaient 18–28 échantillons ≤2).
+- Erreurs IM vs produit (divergence connue documentée) : IM accepte un JPEG
+  baseline tronqué avec `exit 0` + warnings, et renvoie `exit 1` sur un
+  progressif tronqué. **Le produit est strict** : tout JPEG tronqué (baseline
+  ou progressif) → erreur, exit 1, aucune sortie ; ne jamais ajouter de fixture
+  baseline tronquée `expected_exit: 0` au harnais (un cas tronqué progressif
+  `expected_exit: 1` est compatible).
+- Mapping erreurs : `turbojpeg::Error::TurboJpegError(msg)` →
+  `CoderError::Truncated { format: "JPEG" }` si message de fin prématurée/données
+  incomplètes, sinon `CoderError::InvalidData { format: "JPEG", detail }`.
 
-**Encodage** :
-- `Compressor::new()`, `set_quality(quality.unwrap_or(92) as i32)` (défaut IM
-  92), `set_subsamp(...)` (défaut : même sous-échantillonnage que la référence,
-  à confirmer par l'enregistrement Tâche 16 ; paramètre centralisé dans
-  `jpeg.rs`), `set_progressive(false)` par défaut, `set_optimize(false)`.
-- Entrée RGB/Gray 8 bits : les images Q16/U16 sont quantifiées en U8 via
-  `sample::quantize` ; RGBA : alpha ignoré (couleur droite, alpha désassocié
-  avant) ; CMYK : `UnsupportedColorspace` dans la tranche (modèle prêt).
-- Sortie encodée en mémoire (`compress_to_vec`) puis écrite une seule fois par
-  la CLI ; `quality` stocké dans `ImageHeader::quality`.
+**Encodage** — reproduire exactement `coders/jpeg.c` d'IM 7.1.2-38 :
+- `optimize_coding = TRUE` (`optimize = 1`) ;
+- sampling : `4:4:4` (`TJSAMP_444` / `Subsamp::None`) si `quality >= 90`,
+  sinon `4:2:0` (`TJSAMP_420` / `Sub2x2`) ;
+- DCT : `FASTDCT = 1` (`JDCT_IFAST`) si `quality <= 90`, sinon `0` (`JDCT_ISLOW`) ;
+- progressif : `progressive = true` seulement si `-interlace JPEG` (hors scope
+  CLI Phase 2 ; paramètre `progressive: false` par défaut) ;
+- qualité par défaut IM : **92**. `quality` est dans `1..=100`.
+- **API** : la façade sûre `Compressor` n'expose pas `FASTDCT` (elle va jusqu'à
+  `quality = 95`, défaut 95, `optimize = false`, `subsamp = None` mais pas le
+  DCT). Pour être byte-identical à IM, **tout l'encodage passe par
+  `turbojpeg::raw`** (`tj3Init(TJINIT_COMPRESS)`, `tj3Set` des params
+  `QUALITY`, `SUBSAMP`, `OPTIMIZE`, `FASTDCT`, `PROGRESSIVE`,
+  `tj3Compress8(..., TJPF_RGB, ...)`, copie du buffer, `tj3Free`,
+  `tj3Destroy`). Pièges de types : `TJPARAM_*` en `i32` pour `tj3Set`,
+  longueur `u64` pour `tj3Compress8`, `tj3Free(*mut c_void)`.
+  Vérifié byte-identical : q92/q95/q91/q96/q98, q90/q50/q60/q75/q85/q89,
+  q92 + `-sampling-factor 4:2:2/4:2:0`, q92 progressif (tailles et octets
+  identiques ; sans `optimize=true` ou sans `fastDCT=1` à q≤90, divergence).
+- Entrée RGB/Gray 8 bits : Q16/U16 quantifié en U8 via `sample::quantize`
+  (`ScaleQuantumToChar` pour U16 ; `normalized_to_u8` pour F32) ; RGBA : alpha
+  ignoré (désassocier si `Premultiplied`) ; CMYK : `UnsupportedColorspace`
+  dans la tranche (modèle prêt ; encodage YCCK non testé octet-pour-octet).
+- Sortie encodée en mémoire puis écrite une seule fois ; `quality` dans
+  `ImageHeader::quality`.
+- Feature Cargo : `turbojpeg = { version = "=1.6.0", default-features = false,
+  features = ["cmake", "require-simd"] }` ; `turbojpeg-sys = "=1.2.0"` (pin
+  direct ; `turbojpeg::raw` est réexporté par `turbojpeg`). `require-simd`
+  impose `nasm` au build (échec franc si absent, pas de build SIMD silencieux) ;
+  CI installe `cmake`, `nasm`, `gcc`, `make` (`pkg-config` inutile).
 
 ### 6.4 PPM/PGM interne
 
@@ -767,20 +933,29 @@ Parseur séquentiel ordonné (manuel, pas clap pour les erreurs) :
    après les options = sortie. `magick missing.png out.png` → entrée
    `missing.png`, sortie `out.png`. Une seule entrée/sortie supportée dans la
    tranche (erreur explicite sinon).
-3. `identify` : `-format <fmt>` et positionnels d'entrée ; sortie par image
+3. `identify` : `-format <fmt>` est **requis** en Phase 2 (absence →
+   erreur `MissingOptionValue("-format")`, exit 1, stdout vide ; pas de format
+   par défaut implicite) et positionnels d'entrée ; sortie par image
    **sans newline ajouté** ; stdout uniquement le format substitué ; stderr
    vide ; exit 0. Spécificateurs : `%m` (format, ex. `PNG`), `%w`, `%h`,
    `%[colorspace]` (`sRGB`, `Gray`…), `%z` (profondeur en bits) ; `%wx%h` se lit
    `%w` + `x` littéral + `%h`. `%z` reflète la profondeur du fichier décodé
-   (`Depth`) : `PNG 17x13 sRGB 8` pour l'entrée 8 bits, `PNG 17x13 sRGB 16` pour
-   l'entrée 16 bits.
-4. `-colorspace <name>` : au minimum `Gray` et `sRGB` (IM accepte la casse
-   usuelle ; nom inconnu → erreur IM) ; `-depth <n>` : 1..=16 (8/16 requis) ;
-   `-quality <n>` : 1..=100 ; `-strip` : vide profils + propriétés ; `-resize`
-   : `N%` ou `WxH` (§4.1).
+   (`Depth`) : `PNG 17x13 sRGB 8` (16 octets) pour l'entrée 8 bits,
+   `PNG 17x13 sRGB 16` (17 octets) pour l'entrée 16 bits.
+4. Valeurs d'options parsées par `magick-core` (partagées, cf. §4.3) :
+   `parse_colorspace` (casse ignorée `Gray`, `LinearGray`, `sRGB`, `RGB`,
+   `CMYK` ; nom inconnu → `Error::InvalidOptionValue`) ; `parse_depth` (1..=16) ;
+   `parse_quality` (1..=100) ; `ResizeGeometry::from_str` (`N%`, `WxH`,
+   `WxH^`, `WxH!`, `Wx`, `xH` ; §4.1). `-strip` : vide profils + propriétés.
+   `-depth` : requantise sur le réseau de `depth` bits et met à jour
+   `ImageHeader.depth` ; sur stockage F32 : clamp [0,1], NaN→0, ±Inf→0/1,
+   réseau `d/(2^d-1)` stocké en f32 (parité IM F32 non revendiquée en Phase 2,
+   aucun cas HDRI enregistré). Tout `InvalidOptionValue`/erreur de parsing →
+   message provisoire stderr, exit 1, stdout vide.
 5. Format de sortie par extension (insensible à la casse) : `.png` → PNG,
-   `.ppm`/`.pnm` → PPM P6, `.jpg`/`.jpeg` → JPEG ; extension inconnue → erreur
-   (message provisoire à figer par enregistrement Tâche 16).
+   `.ppm`/`.pnm` → PPM P6, `.jpg`/`.jpeg` → JPEG ; extension inconnue →
+   `CoderError::UnsupportedFormat { format }` → message provisoire stderr,
+   exit 1, aucun fichier (message à figer par enregistrement Tâche 16).
 6. Ordre : décoder entièrement l'entrée avant de créer la sortie ; encoder en
    mémoire puis écrire la sortie en une fois. En cas d'erreur, **aucun fichier**
    n'est créé et exit = 1.
@@ -949,8 +1124,10 @@ ces suites dans un suivi ultérieur modifiera explicitement l'assertion CI
   **vérifiée : 3.1.0** (`turbojpeg-sys 1.2.0`), identique au pin
   `docker/ref/sources.lock`.
 - `NOTICE` (Tâche 1) ajoute : `This software is based in part on the work of
-  the Independent JPEG Group.` et le copyright/notice libjpeg-turbo
-  (D. R. Commander et contributeurs ; Thomas G. Lane et al.).
+  the Independent JPEG Group.`, le texte complet Modified BSD 3-Clause
+  (D. R. Commander, Viktor Szathmáry) et la notice IJG (`README.ijg`,
+  Thomas G. Lane et al.) ; `LICENSE.md` et `README.ijg` de libjpeg-turbo 3.1.0
+  sont conservés verbatim dans `docs/licenses/libjpeg-turbo/`.
 - Aucun code/header/binaire ImageMagick dans le workspace (sauf `docker/` et
   `reference/` pour la référence de test, non liés). Les chaînes d'erreur
   `@ error/...` sont des constantes d'interface observables (ruling C), pas du
@@ -980,8 +1157,13 @@ ces suites dans un suivi ultérieur modifiera explicitement l'assertion CI
   des crates produit, pas du harnais) :
   - `magick-coders` : `decode_png`, `encode_png`, `decode_jpeg`, `encode_jpeg`
     sur 1920×1080 et 4000×4000 (images synthétiques déterministes LCG) ;
-  - `magick-ops` : `resize_lanczos_50pct` (1920×1080→960×540,
-    4000×4000→2000×2000), `colorspace_gray`.
+  - `magick-ops` : `resize_im_50pct` (1920×1080→960×540, 4000×4000→2000×2000 ;
+    nom exact reflétant le filtre IM sélectionné — Mitchell sur RGBA/alpha et
+    agrandissement, Lanczos sur RGB downscale — et non « lanczos » en dur),
+    `colorspace_gray`.
+  - Les jobs CI `fuzz-smoke`, `bench`, `bench-compile` de `fuzz-bench.yml`
+    installent `cmake`, `nasm`, `gcc`, `make` (build `turbojpeg` vendor avec
+    `require-simd`).
   - Script `bench/phase2_ref_ratio.sh` : ratio temps/RSS vs conteneur de
     référence épinglé (`/usr/bin/time -v`), résultats JSON versionnés dans
     `bench/baselines/` (tendance, pas de seuil bloquant ; toute régression
@@ -1020,11 +1202,23 @@ ces suites dans un suivi ultérieur modifiera explicitement l'assertion CI
 - Extraction brute des métadonnées PNG/JPEG (ICC/EXIF/XMP/IPTC/COM) et
   round-trip profils ; extension du harnais `ComparisonMode::Metadata` et
   comparaison différentielle métadonnées.
-- `ImageClass::Pseudo` + colormap (palette) si un cas de sortie palette l'exige.
+- `ImageClass::Pseudo` + colormap (palette) et règle de sélection de filtre
+  `PseudoClass` pour palette **sans alpha** en réduction (notre expansion
+  palette en `DirectClass` ferait choisir Lanczos au lieu de Mitchell ; aucun
+  cas du gate n'est concerné, voir §4.10).
 - Nouveaux cas enregistrés (Tâche 16) et promotions de couverture associées.
 - `fast_image_resize` éventuellement comme accélérateur **seulement** pour les
   filtres dont l'équivalence IM est prouvée par vecteurs ; sinon convolution IM
   reste la référence.
+
+### Divergences connues et documentées (hors gate)
+
+- **JPEG tronqué baseline** : IM accepte un baseline tronqué (`exit 0` +
+  warnings) alors que le produit est strict (erreur, exit 1, aucune sortie).
+  Un cas tronqué progressif (`expected_exit: 1`) reste compatible ; ne pas
+  ajouter de fixture baseline tronquée attendant `exit 0` (spike JPEG §5).
+- **`-resize` palette sans alpha en réduction** : Mitchell (IM `PseudoClass`)
+  vs Lanczos (candidat `DirectClass`), traité en P2 (§4.10).
 
 ### Différé explicitement (hors Phase 2)
 
@@ -1057,7 +1251,8 @@ ces suites dans un suivi ultérieur modifiera explicitement l'assertion CI
 6. Aucun fichier parasite ni partiel ; limites harnais respectées (30 s, 2 GiB,
    64 MiB/fichier, 256 MiB total) ; messages d'erreur et bloc d'aide exacts.
 7. Resize IM exact à 0 écart sur `png-rgba-resize50@q16` et
-   `jpeg-420-resize64@q16` (sans tolérance ni override).
+   `jpeg-420-resize64@q16` (Mitchell + alpha pondéré + règles Q16 du spike,
+   sans tolérance ni override).
 8. Couverture mise à jour selon ruling E (`-identify` `diff-validé` si 3 configs
    Pass ; `PNG*`/`JPEG*` `partial` ; le reste inchangé), test `coverage.rs`
    adapté explicitement, README + `docs/phase2-status.md` à jour, `NOTICE` et

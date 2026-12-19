@@ -19,10 +19,11 @@ T1 ─► T2 ─► T3 ─► T4
  │     │     └─► T10
  │     └─────► (T2 types)
  ├─► T5/T7 (deps png/turbojpeg; core via T3)
+ T2,T3 ──────────► T11 (shared parsers in magick-core; no T10 dependency)
  T5,T6,T7 ─► T9 ─► T12
  T10 ────────────► T12
  T11 ────────────► T12
- T11 ─► T12 ─► T13 ─► T14
+ T12 ─► T13 ─► T14
  T5..T10 ─► T15
  T12 ─► T16 (non bloquante, GHCR requis)
 ```
@@ -32,14 +33,14 @@ T1 ─► T2 ─► T3 ─► T4
 - Reference is ImageMagick **7.1.2-38**, commit `66f4398441a0cdc08324962a98b0c472f7df0cee`, configurations `q8`, `q16`, `q16-hdri`; default comparison config is `q16`. No product crate may link, load or vendor ImageMagick code, headers or binaries; the harness calls the reference only out-of-process.
 - Rust toolchain pinned to **1.100.1** (`rust-toolchain.toml`); `Cargo.lock` committed; every external dependency exact-pinned (`=x.y.z`).
 - **Ruling A:** one candidate binary, Q16 semantics; `magick-cli` builds `magick` and `magick-rs`, gate target is `target/release/magick-rs`; blocking gate is `compare --config q16 --candidate target/release/magick-rs` on `png-basic` (5/5), `jpeg-basic` (3/3), `identify` (1/1), `errors` (4/4), exit 0. Extended gate `png-basic`, `identify`, `errors` on `q8`/`q16-hdri` is verified/documented but non-blocking; `jpeg-basic` documented "q16 only".
-- **Ruling B:** JPEG decode and encode via `turbojpeg = "=1.6.0"` + `turbojpeg-sys = "=1.2.0"` (Unlicense OR MIT; embedded libjpeg-turbo **3.1.0** IJG/BSD-3-Clause/Zlib). `NOTICE`, `deny.toml`, `docs/license-policy.md` carry the exception/attribution. `zune-jpeg`, `zune-image`, `image` are forbidden in product crates; `image` remains harness-only.
+- **Ruling B:** JPEG decode and encode via `turbojpeg = { version = "=1.6.0", default-features = false, features = ["cmake", "require-simd"] }` + `turbojpeg-sys = "=1.2.0"` (Unlicense OR MIT; embedded libjpeg-turbo **3.1.0** IJG/BSD-3-Clause/Zlib). `NOTICE` (with `docs/licenses/libjpeg-turbo/LICENSE.md` + `README.ijg`), `deny.toml`, `docs/license-policy.md` carry the exception/attribution. `require-simd` makes CMake fail if `nasm` is missing — CI installs `cmake`, `nasm`, `gcc`, `make`. `zune-jpeg`, `zune-image`, `image` are forbidden in product crates; `image` remains harness-only.
 - **Ruling C:** IM error strings `@ error/<file>.c/<Func>/<line>.` are interface constants reproduced verbatim; no IM source code copied. Error strings are observed outputs only.
 - **Ruling D:** initial gate uses existing fixtures only; new cases (`-colorspace`, JPEG encode, `-depth`, `-strip`, `-quality`) are in scope but require real recording via Docker/GHCR (private package: login with `packages:read`) — separate non-blocking task, never fabricated fixtures. `validate --suites suites` stays `5 suite(s), 45 case(s)`.
 - **Ruling E:** do not modify harness coverage rules. `-identify` may become `diff-validé` only if all 3 configs Pass hash-verified; `PNG*`/`JPEG*` at best `partial`; `GIF*` stays `not_implemented`; `errors` excluded. Promotion requires real `--update-coverage`/`coverage-gen apply` runs on divergence-free reports; adapt the Phase 1 `coverage.rs` test honestly if promotion is real, never bypass.
-- **Ruling F:** IM resize exactness = 0 sample difference, no tolerance, no per-case comparison override (ruling G). Resize is vector-driven from recorded fixtures; a spike is in progress for kernel/alpha/rounding; iterate until 0 diff.
+- **Ruling F:** IM resize exactness = 0 sample difference, no tolerance, no per-case comparison override (ruling G). The resize spike is delivered (`.superpowers/sdd/2026-12-19-phase2-core/spike-resize.md`): default filter is **Mitchell** (B=C=1/3, support 2) when `PseudoClass`/alpha/upscale (`x_factor*y_factor > 1`), else **Lanczos `SincFast×SincFast`** support 3; both gate fixtures are Mitchell; passes are **vertical then horizontal** unless `x_factor > 1.15*y_factor` (horizontal first); alpha colour channels are alpha-weighted (`Σ(w·a·v)/Σ(w·a)`) with a separate plain-weighted alpha channel; intermediate u16 quantization via `ClampToQuantum`; Q16→U8 via `ScaleQuantumToChar(q)=((q+128)-((q+128)>>8))>>8 ≡ floor((q+128)/257)`. All exact constants/formulas are copied into Task 9.
 - **Ruling H:** `gif-basic` excluded; `validate` remains 45 cases.
 - **Ruling I:** operations in scope: `identify`/`-identify`, `-colorspace`, `-depth`, `-strip`, `-quality`, `-resize`. DAG: `magick-core` ← `magick-coders`, `magick-ops`; `magick-cli` → all three; `magick-abi` stub.
-- Security/fuzzing/bench transversals from the first Phase 2 commit: dimensions/allocation limits before allocation, no panic on malformed input, regression tests on error fixtures, product criterion benches (decode/encode/resize), smoke fuzz or targeted regression tests.
+- Security/fuzzing/bench transversals: dimensions/allocation limits before allocation and no panic on malformed input are enforced from Task 1 (architecture/dependency guards) and in every decoder/operation (Tasks 2–12), with targeted regression tests on malformed inputs; full product criterion benches and smoke fuzz targets are delivered in Task 15 (not deferred out of Phase 2).
 - Non-negotiable model scope: multichannel, sequences, CMYK, HDRI (F32 unclamped, NaN/Inf/−0.0 preserved), depths 1..=16, metadata, images > RAM (row/region cache interface + memory impl in Phase 2; spill/tiled P2 documented).
 - `cargo fmt --check` and `cargo clippy --workspace --all-targets -- -D warnings` must pass; no `|| true` on harness calls; harness exit codes asserted explicitly.
 - Commit `Cargo.lock` changes in the same commit as dependency changes (Task 1). Do not commit `.superpowers/` research reports.
@@ -62,8 +63,9 @@ T1 ─► T2 ─► T3 ─► T4
 **Goal:** Wire the Phase 2 dependency graph with exact pins, the libjpeg-turbo licence exception and attribution, two CLI binary targets, and an architecture guard test.
 
 **Files:**
-- Modify: `Cargo.toml`, `crates/magick-core/Cargo.toml`, `crates/magick-coders/Cargo.toml`, `crates/magick-ops/Cargo.toml`, `crates/magick-cli/Cargo.toml`, `harness/Cargo.toml`, `deny.toml`, `NOTICE`, `docs/license-policy.md` (already updated in docs commit — verify consistency), `.github/workflows/ci.yml` (install `cmake`/`nasm` for the C build)
-- Create: `crates/magick-canonical/Cargo.toml`, `crates/magick-canonical/src/lib.rs` (empty placeholder until Task 4, or created in Task 4; if placeholder, add workspace member via `crates/*`)
+- Modify: `Cargo.toml`, `crates/magick-core/Cargo.toml`, `crates/magick-coders/Cargo.toml`, `crates/magick-ops/Cargo.toml`, `crates/magick-cli/Cargo.toml`, `harness/Cargo.toml`, `deny.toml`, `NOTICE`, `docs/license-policy.md` (already updated in docs commit — verify consistency), `.github/workflows/ci.yml` (install `cmake`, `nasm`, `gcc`, `make` for the C build)
+- Create: `crates/magick-canonical/Cargo.toml`, `crates/magick-canonical/src/lib.rs` (empty placeholder until Task 4)
+- Create: `docs/licenses/libjpeg-turbo/LICENSE.md`, `docs/licenses/libjpeg-turbo/README.ijg` (copied verbatim from the embedded `turbojpeg-sys 1.2.0` source tree `libjpeg-turbo/`)
 - Create: `crates/magick-cli/src/bin/magick-rs.rs` (thin wrapper calling `magick_cli::run()`, body completed in Task 12)
 - Create: `harness/tests/phase2_bootstrap.rs`
 - Modify: `Cargo.lock` (regenerated and committed)
@@ -72,7 +74,8 @@ T1 ─► T2 ─► T3 ─► T4
 - Root `[workspace.dependencies]` additions:
   ```toml
   png = "=0.18.1"
-  turbojpeg = { version = "=1.6.0", default-features = false, features = ["cmake"] }
+  # cmake = vendored C build of libjpeg-turbo 3.1.0; require-simd = fail loudly if nasm is missing
+  turbojpeg = { version = "=1.6.0", default-features = false, features = ["cmake", "require-simd"] }
   turbojpeg-sys = "=1.2.0"
   thiserror = "=2.0.21"
   criterion = "=0.5.1"
@@ -83,24 +86,25 @@ T1 ─► T2 ─► T3 ─► T4
 - `magick-core`: `magick-canonical = { path = "../magick-canonical" }`, `thiserror.workspace = true`.
 - `magick-coders`: `magick-core = { path = "../magick-core" }`, `png.workspace = true`, `turbojpeg.workspace = true`, `turbojpeg-sys.workspace = true`, `thiserror.workspace = true`; `[dev-dependencies] criterion.workspace = true` (Task 15 adds benches).
 - `magick-ops`: `magick-core = { path = "../magick-core" }`, `thiserror.workspace = true`, dev `criterion.workspace = true`.
-- `magick-cli`: lib `magick_cli` (`src/lib.rs` placeholder `pub fn run() -> i32 { 110 }` to be replaced in Task 12), deps `magick-core`, `magick-coders`, `magick-ops`, `thiserror`; `[[bin]] name = "magick" path = "src/main.rs"` and `[[bin]] name = "magick-rs" path = "src/bin/magick-rs.rs"`.
-- `harness`: add `magick-canonical = { path = "../crates/magick-canonical" }`; bump `image` via workspace.
+- `magick-cli`: lib `magick_cli` (`src/lib.rs` placeholder `pub fn run() -> i32 { 110 }` to be replaced in Task 12), deps `magick-core`, `magick-coders`, `magick-ops`, `thiserror`; `[[bin]] name = "magick" path = "src/main.rs"` and `[[bin]] name = "magick-rs" path = "src/bin/magick-rs.rs"`; `[dev-dependencies] tempfile.workspace = true`.
+- `harness`: add **only** `magick-canonical = { path = "../crates/magick-canonical" }` (no magick-core/coders/ops/cli); bump `image` via workspace.
 - `deny.toml`: add to `[licenses].exceptions` (documented, permissive only):
   ```toml
   { name = "turbojpeg", allow = ["Unlicense"] },
   { name = "turbojpeg-sys", allow = ["Unlicense"] },
   ```
-  with a comment citing the embedded libjpeg-turbo 3.1.0 C code (IJG / BSD-3-Clause / Zlib) and `docs/license-policy.md`.
+  with a comment citing the embedded libjpeg-turbo 3.1.0 C code expected licences (IJG / Modified BSD-3-Clause / Zlib — embedded C, not audited by cargo-deny as a crate) and `docs/license-policy.md`.
 - `NOTICE`: append a `JPEG CODEC (libjpeg-turbo 3.1.0)` section containing verbatim:
   `This software is based in part on the work of the Independent JPEG Group.`
-  plus `libjpeg-turbo Copyright (C) 2009-2024 D. R. Commander and contributors; libjpeg Copyright (C) 1991-2020 Thomas G. Lane, Guido Vollbeding and contributors; IJG License and Modified BSD 3-Clause / Zlib terms (see docs/license-policy.md)`, and note it is embedded via `turbojpeg-sys 1.2.0` in `magick-coders` only.
-- CI `check` job: add `sudo apt-get update && sudo apt-get install -y cmake nasm` before cargo steps (needed by `turbojpeg-sys` cmake build; if `nasm` unavailable, `require-simd` is not enabled in our feature set, cmake still requires nasm only when not `require-simd`? — verify actual build; if cmake insists on nasm, keep installing it).
+  plus the **full Modified BSD 3-Clause licence text** (Copyright (C) 2009-2024 D. R. Commander; Copyright (C) 2015 Viktor Szathmáry) and the IJG notice reference (Copyright (C) 1991-2020 Thomas G. Lane, Guido Vollbeding and contributors), point to `docs/licenses/libjpeg-turbo/LICENSE.md` and `docs/licenses/libjpeg-turbo/README.ijg`, and note libjpeg-turbo 3.1.0 is embedded via `turbojpeg-sys 1.2.0` in `magick-coders` only. Copy `LICENSE.md` and `README.ijg` **verbatim** from the vendored crate source (`~/.cargo/registry/src/*/turbojpeg-sys-1.2.0/libjpeg-turbo/`) into `docs/licenses/libjpeg-turbo/` (no hand rewriting).
+- CI `check` job: add `sudo apt-get update && sudo apt-get install -y cmake nasm gcc make` before cargo steps. `require-simd` makes the vendored CMake build fail if `nasm` is missing (no silent non-SIMD fallback); `cmake`, `nasm`, `gcc`, `make` are all required.
 
 **Tests (`harness/tests/phase2_bootstrap.rs`):**
-- Parse root `Cargo.toml` as text: contains `png = "=0.18.1"`, `turbojpeg = { version = "=1.6.0"`, `turbojpeg-sys = "=1.2.0"`, `thiserror = "=2.0.21"`, `image = { version = "=0.25.10"`.
+- Parse root `Cargo.toml` as text: contains `png = "=0.18.1"`, `turbojpeg = { version = "=1.6.0", default-features = false, features = ["cmake", "require-simd"] }`, `turbojpeg-sys = "=1.2.0"`, `thiserror = "=2.0.21"`, `image = { version = "=0.25.10"`.
 - For each product `crates/<c>/Cargo.toml`: `license.workspace = true`; no `image`, `zune-jpeg`, `zune-image`, `zune-png`, `harness` dependency string; `magick-core` has no `png`/`turbojpeg`/`anyhow`; `magick-ops` has no `magick-coders`; `magick-coders` has no `magick-ops`.
+- **`harness/Cargo.toml` depends on `magick-canonical` only**: contains `magick-canonical` path dep and does NOT contain `magick-core`, `magick-coders`, `magick-ops` or `magick-cli`.
 - `magick-cli/Cargo.toml` contains both `name = "magick"` and `name = "magick-rs"`.
-- `deny.toml` contains `name = "turbojpeg"` and `name = "turbojpeg-sys"` in exceptions; `NOTICE` contains `This software is based in part on the work of the Independent JPEG Group.` and `3.1.0`.
+- `deny.toml` contains `name = "turbojpeg"` and `name = "turbojpeg-sys"` in exceptions with the IJG/BSD-3-Clause/Zlib comment; `NOTICE` contains `This software is based in part on the work of the Independent JPEG Group.`, `3.1.0`, and the full BSD-3 clause text; `docs/licenses/libjpeg-turbo/LICENSE.md` exists and contains `Independent JPEG Group` and `Redistributions of source code`; `docs/licenses/libjpeg-turbo/README.ijg` exists and contains `Thomas G. Lane`.
 - Existing `harness/tests/bootstrap.rs` still passes unchanged.
 
 **Verification:**
@@ -133,21 +137,27 @@ Expected: all exit 0, `BINS_OK`, `licenses ok`, `validated 5 suite(s), 45 case(s
 **Interfaces (exact signatures from spec §4.1–4.3):**
 - `Error`/`Result<T>` full enum from spec §4.8 (defined in `error.rs`; used by all modules).
 - `Geometry { width: u32, height: u32 }` with `new` (reject 0 → `InvalidDimensions`), `pixel_count() -> u64`.
-- `Region { x, y, width, height: u32 }` with `checked_against(PixelGeometry) -> Result<()>` using `u64` math. `PixelGeometry { width: u32, height: u32, channels: usize }` lives in `cache/mod.rs` or `geometry.rs` (re-exported from `cache`).
+- `PixelGeometry { width: u32, height: u32, channels: usize }` is **defined in `geometry.rs`** (crate-root re-export; `cache` imports/re-exports it), not in `cache/mod.rs`.
+- `Region { x, y, width, height: u32 }` with `checked_against(PixelGeometry) -> Result<()>` using `u64` math.
 - `PageGeometry { width: u32, height: u32, x: i32, y: i32 }`, `Point { x: f64, y: f64 }`, `Resolution { x: f64, y: f64, units: ResolutionUnits }`, `ResolutionUnits { Undefined, PixelsPerInch, PixelsPerCentimeter }`.
-- `ResizeGeometry { Percent(f64), Fit { width: Option<u32>, height: Option<u32> } }` implementing `FromStr` with `Err = Error`. Accepted forms: `"<positive number>%"`; `"<W>x<H>"`, `"<W>x"`, `"x<H>"` with positive integers. Reject 0, NaN, Infinity, empty, trailing garbage. Provide helpers:
+- `BoxMode { Fit, Fill, Force }` and
+  ```rust
+  pub enum ResizeGeometry { Percent(f64), Box { width: Option<u32>, height: Option<u32>, mode: BoxMode } }
+  ```
+  implementing `FromStr` with `Err = Error`. Accepted forms: `"<positive number>%"`; `"<W>x<H>"` (Fit), `"<W>x<H>^"` (Fill), `"<W>x<H>!"` (Force), `"<W>x"` and `"x<H>"` with positive integers. Reject 0, NaN, Infinity, empty, trailing garbage, both dimensions absent (`"x"`, `"x^"`), and unsupported flags `>`/`<`/`@` (`UnsupportedOperation`). Provide:
   ```rust
   impl ResizeGeometry {
       pub fn target_dimensions(self, width: u32, height: u32) -> Result<(u32, u32), Error>;
   }
   ```
-  Rules: Percent → `max(1, round_half_away(w * pct / 100.0))` per axis; Fit → scale `min(W/w if W, H/h if H)`, target `max(1, round_half_away(w*scale))`, `max(1, round_half_away(h*scale))`; 17×13: 50% → (9,7), `64x64` → (64,49).
+  Rules (spike §1.3, exact): Percent → `floor(pct * dim / 100.0 + 0.5)` per axis (no `max(1)` in this branch; 0 → `InvalidDimensions`). Box Force → `(W.unwrap_or(w), H.unwrap_or(h))`. Otherwise `scale`: both dims → `min(W/w, H/h)` for Fit, `max(W/w, H/h)` for Fill; W only → `W/w`; H only → `H/h`; target `max(floor(scale * w + 0.5), 1)` and same for height. **9 mandatory vector rows (17×13)**: `50%`→9×7, `33%`→6×4, `110%`→19×14, `64x64`→64×49, `20x20`→20×15, `20x20^`→26×20, `64x64!`→64×64, `10x`→10×8, `x10`→13×10.
 - `SampleFormat { U8, U16, F32 }` with `bits()`, `bytes()`, `is_hdri()`; `Depth(u8)` with consts `BITS_1..BITS_16`, `new`, `bits`, `validate_for`; `trait Sample` with `FORMAT`, `to_normalized`, `from_normalized_raw`, `from_normalized_clamped`; impls for `u8`, `u16`, `f32`.
 - `pub mod quantize` (in `sample.rs`, **only** place performing rounding/scaling):
   ```rust
   pub fn round_half_away(v: f64) -> f64;
   pub fn u8_to_u16(v: u8) -> u16;                    // u16::from(v) * 257
-  pub fn u16_to_u8(v: u16) -> u8;                    // round_half_away(v*255/65535)
+  pub fn u16_to_u8(v: u16) -> u8;                    // IM ScaleQuantumToChar: ((x)-(x>>8))>>8, x=v+128; == floor(v+128 / 257) == round_half_away(v*255/65535) (verified all q)
+  pub fn scale_quantum_to_char(q: u16) -> u8;        // same exact formula; canonical name used by resize/coders
   pub fn normalized_to_u16(x: f64) -> u16;           // NaN -> 0, clamp, round_half_away(x*65535)
   pub fn normalized_to_u8(x: f64) -> u8;             // NaN -> 0, clamp, round_half_away(x*255)
   pub fn depth_to_normalized(v: u32, depth: Depth) -> f64; // v / ((1<<d)-1)
@@ -157,10 +167,17 @@ Expected: all exit 0, `BINS_OK`, `licenses ok`, `validated 5 suite(s), 45 case(s
   Layouts: Gray/LinearGray (+alpha) → `[Red]` or `[Red, Alpha]`; SRGB/RGB (+alpha) → `[Red, Green, Blue]` (+`Alpha`); CMYK (+alpha) → `[Red, Green, Blue, Black]` (+`Alpha`) where Red/Green/Blue slots represent C/M/Y in CMYK; offsets `0..n`; traits default `COPY | UPDATE` for colour, `COPY | UPDATE | BLEND` for Alpha (document choice; ABI mapping deferred).
 - `ChannelMask(u32)` constants: `RED/GRAY=1`, `GREEN=2`, `BLUE=4`, `BLACK=8`, `ALPHA=16`, `INDEX=32`, `READ_MASK=64`, `WRITE_MASK=128`, `META=256`, `COMPOSITE_MASK=512`, `COMPOSITE=31`, `ALL=134_217_727`; `contains`, `union`, `raw`.
 - `Colorspace` (variants from spec §4.3, `#[non_exhaustive]`) with `color_channels()`, `base_colors()`, `is_supported_phase2()`; `AlphaTrait`; `PixelIntensityMethod`.
+- **Shared CLI value parsers live in `magick-core`** (crate root re-exports), used by `magick-ops` and `magick-cli` (no CLI→ops parser dependency):
+  ```rust
+  pub fn parse_colorspace(name: &str) -> Result<Colorspace, Error>; // case-insensitive: gray/grey, lineargray/linear-gray, srgb, rgb, cmyk; else InvalidOptionValue { option: "colorspace", value }
+  pub fn parse_depth(value: &str) -> Result<Depth, Error>;          // integer 1..=16; else InvalidOptionValue { option: "depth", .. }
+  pub fn parse_quality(value: &str) -> Result<u8, Error>;           // integer 1..=100; else InvalidOptionValue { option: "quality", .. }
+  ```
+  `Error::InvalidOptionValue { option: &'static str, value: String }` is added to the `Error` enum in `error.rs` (spec §4.8).
 
 **Tests (`#[cfg(test)]` in each module or `tests/types.rs`):**
-- Positive: geometry 17×13 pixel count 221; region exactly at bounds; `ResizeGeometry` parse + target dims for `50%` (17×13 → 9×7), `64x64` (17×13 → 64×49), `64x` and `x64`; channel maps for all 5 supported colorspaces with/without alpha; `ChannelMask::COMPOSITE.raw() == 31`, `ALL.raw() == 134_217_727`.
-- Negative: `Geometry::new(0, 5)` / `(5, 0)` → `InvalidDimensions`; `Region` overflow/wrap (`x=u32::MAX`) → `RegionOutOfBounds`; `Depth::new(0)`, `Depth::new(17)` → `InvalidDepth`; `Depth::BITS_16.validate_for(U8)` → `DepthExceedsFormat`; `ResizeGeometry::from_str` rejects `"0%"`, `"-5%"`, `"0x10"`, `"64x0"`, `"abc"`, `""`; `ChannelMap::validate` rejects missing alpha, duplicate channel, non-contiguous offsets, wrong base count for colorspace.
+- Positive: geometry 17×13 pixel count 221; region exactly at bounds; `ResizeGeometry::from_str` + `target_dimensions(17, 13)` for **all 9 rows** `50%`→9×7, `33%`→6×4, `110%`→19×14, `64x64`→64×49, `20x20`→20×15, `20x20^`→26×20, `64x64!`→64×64, `10x`→10×8, `x10`→13×10; channel maps for all 5 supported colorspaces with/without alpha; `ChannelMask::COMPOSITE.raw() == 31`, `ALL.raw() == 134_217_727`; `parse_colorspace` accepts case-insensitive aliases (`"Gray"`, `"grey"`, `"sRGB"`, `"RGB"`, `"CMYK"`, `"LinearGray"`), `parse_depth("8")==BITS_8`, `parse_depth("16")==BITS_16`, `parse_quality("80")==80`.
+- Negative: `Geometry::new(0, 5)` / `(5, 0)` → `InvalidDimensions`; `Region` overflow/wrap (`x=u32::MAX`) → `RegionOutOfBounds`; `Depth::new(0)`, `Depth::new(17)` → `InvalidDepth`; `Depth::BITS_16.validate_for(U8)` → `DepthExceedsFormat`; `ResizeGeometry::from_str` rejects `"0%"`, `"-5%"`, `"0x10"`, `"64x0"`, `"abc"`, `""`, `"x"`, `"64x64>"`, `"@100"`; `parse_colorspace("bogus")` → `InvalidOptionValue { option: "colorspace", .. }`; `parse_depth("0")`/`"17"`/`"x"` and `parse_quality("0")`/`"101"`/`""` → `InvalidOptionValue`; `ChannelMap::validate` rejects missing alpha, duplicate channel, non-contiguous offsets, wrong base count for colorspace.
 - Quantize table: `u8_to_u16(0)=0`, `u8_to_u16(255)=65535`, `u8_to_u16(128)=32896`; roundtrip `u16_to_u8(u8_to_u16(v)) == v` for all 256 values; midpoint checks `normalized_to_u8(0.5)=128` (`127.5 → 128`), `normalized_to_u8(f64::NAN)=0`, `normalized_to_u8(2.0)=255`, `normalized_to_u8(-1.0)=0`; `normalized_to_u16(1.0)=65535`; `f32::from_normalized_raw` preserves `-0.0` (`is_sign_negative`), `f32::NAN` (is_nan), `f32::INFINITY`, `2.5`; `f32::from_normalized_clamped(2.5)=1.0`.
 - Alpha trait/channel invariant mismatch returns correct error.
 
@@ -177,7 +194,7 @@ Expected: all unit tests pass, 0 warnings.
 
 ### Task 3: `magick-core` — Image, Metadata, Sequence, cache, limits, errors
 
-**Dependencies:** Task 2 (and Task 1 for `PixelGeometry` placement).
+**Dependencies:** Task 2 (`PixelGeometry` is defined in Task 2 `geometry.rs`).
 
 **Goal:** Deliver `Image`/`ImageHeader`/`Sequence`/`Metadata`/`Limits`/`CachePolicy`, the row/region `PixelCache` trait, `MemoryCache`, COW `Cache`/`Storage`, invariants `validate()`, and pixel/conversion helpers.
 
@@ -194,7 +211,7 @@ Expected: all unit tests pass, 0 warnings.
 - `ImageHeader`, `Image` API exactly as spec §4.6; enums `ImageClass { Direct, Pseudo }`, `Orientation` (9 variants IM 0..8), `DisposeOp`, `Compression`, `RenderingIntent`; `Clone` for `Image` forks storage COW.
 - `Sequence` (`from_frames`, `len`, `is_empty`, `frames`, `frames_mut`, `frame`, `frame_mut`, `push`, `into_frames`, `iter`, `delay_millis`, `set_delay_millis`, `set_loop`, `validate`, `FromIterator<Image>`); `delay_millis` uses `ticks_per_second.unwrap_or(100)`? — default must be explicit: return `delay * 1000 / ticks_per_second` when `ticks_per_second` is `Some(t)`, else `delay as f64 * 10.0` (GIF 100 ticks/s convention), documented.
 - `convert.rs`: `gray_to_rgb`, `rgb_to_gray(r,g,b, PixelIntensityMethod)`, `cmyk_to_rgb`, `rgb_to_cmyk`, `transform_colorspace(image: &mut Image, target: Colorspace)`, `associate_alpha`, `disassociate_alpha`. Implement explicit intensity methods; `Undefined` maps to Rec709Luma coefficients `0.212656, 0.715158, 0.072186` **flagged in doc comment as pending differential confirmation** (Task 16 case). CMYK formula per spec §4.9. Alpha: `c *= a` / `c /= a` (a==0 → 0); use `quantize` for integer targets, unclamped F32.
-- `Image::validate()` enforcing invariants I1–I13 from spec §4.7. `Image::new` fills with opaque black? — define fill = `background` default `Pixel` with alpha 1.0 for Straight/Premultiplied, 0.0 otherwise; document and test. `set_depth` validates and updates header depth (no pixel requantisation in core; Task 10 `-depth` requantises). `transform_colorspace` converts via `Pixel` normalised (P0) preserving F32 NaN/Inf. `set_alpha_trait` adds/removes channel: adding all-ones alpha; removing drops alpha channel; reject invalid transition with `AlphaNotRepresentable` where relevant.
+- `Image::validate()` enforcing invariants I1–I13 from spec §4.7. `Image::new` fills samples from the default `background` `Pixel` (black, alpha 1.0 for Straight/Premultiplied, 0.0 for None), document and test. `set_depth` validates and updates header depth (no pixel requantisation in core; Task 10 `-depth` requantises). `transform_colorspace` converts via `Pixel` normalised (P0) preserving F32 NaN/Inf. `set_alpha_trait` adds/removes channel: adding all-ones alpha; removing drops alpha channel; reject invalid transition with `AlphaNotRepresentable` where relevant.
 
 **Tests:**
 - Constructors: `Image::new` for Gray/RGB/RGBA/CMYK, U8/U16/F32; assert columns/rows/channels/format/geometry; `Image::new(0,0,...)` rejected.
@@ -316,7 +333,8 @@ Expected: all Phase 1 harness tests pass unchanged; new canonical tests pass.
 #[derive(Debug)]
 #[non_exhaustive]
 pub enum CoderError {
-    UnknownFormat { hint: Option<String> },
+    UnknownFormat { hint: Option<String> },       // input: magic unknown and hint unknown
+    UnsupportedFormat { format: String },          // encode/decode: format name not supported
     Truncated { format: &'static str },
     InvalidData { format: &'static str, detail: String },
     UnsupportedColorspace(magick_core::Colorspace),
@@ -342,7 +360,8 @@ PNG decoding implementation details:
   - 1/2/4-bit gray: sample `v` scaled to 8-bit using `quantize::depth_to_normalized` then to U16 directly (`round_half_away(x*65535)`) — equivalent to scaling to `255` then `*257` via exact normalized; depth metadata = source bit depth.
   - 8-bit samples → U16 `quantize::u8_to_u16`; 16-bit samples → U16 as-is (big-endian decode).
   - Use `Reader::next_frame(&mut buf)` (handles interlacing in `png 0.18`); buffer size `output_buffer_size()`. Read row by row from the decoded output buffer into `Image::write_row` (or build a `MemoryCache` then rows). Palette expansion must happen before writing.
-  - `Image` header: `magick = Some("PNG")`, `colorspace`: Gray/GrayAlpha → `Gray`, RGB/RGBA → `SRGB`, `metadata.depth = Depth::new(info.bit_depth as u8)`, `alpha_trait` per output channel, `format = U16`, `background` default. `metadata` may capture `info.icc_profile`/`exif_metadata`/text chunks on best-effort basis (optional, no pixel effect; if omitted document).
+  - `Image` header: `magick = Some("PNG")`, `colorspace`: Gray/GrayAlpha → `Gray`, RGB/RGBA → `SRGB`, **header depth via `Image::set_depth(Depth::new(info.bit_depth as u8)?)` (i.e. `ImageHeader.depth`, not a metadata field)**, `alpha_trait` per output channel, `format = U16`, `background` default. `metadata` may capture `info.icc_profile`/`exif_metadata`/text chunks on best-effort basis (optional, no pixel effect; if omitted document).
+  - Note: expanding palette to `Direct` loses `PseudoClass`; a palette-without-alpha downscale would select Lanczos instead of IM Mitchell. No gate fixture is affected (see spec §4.10/§11; P2 `ImageClass::Pseudo`).
 - Only first frame in Phase 2 (PNG APNG: `first_frame_only = true` default; if false and multiple frames, return first + document; single sequence frame). Return `Sequence::from_frames(vec![image])`.
 - Limit errors: map `magick_core::Error` → `CoderError::Limit` for dimensions/allocation; `png` decoding errors indicating unexpected EOF/insufficient data → `Truncated { format: "PNG" }`; other decode errors → `InvalidData { format: "PNG", .. }`.
 
@@ -373,7 +392,7 @@ Expected: all green.
 **Goal:** Encode `Image` to PNG (colour type and bit depth derived from model) and to PPM P6 8-bit (exact header), plus P5/P6 decode for internal tests/hints.
 
 **Files:**
-- Modify: `crates/magick-coders/src/{lib.rs, png.rs, ppm.rs}`
+- Modify: `crates/magick-coders/src/{lib.rs, png.rs, ppm.rs, error.rs}` (add `CoderError::UnsupportedFormat { format: String }` to `error.rs`)
 - Create: `crates/magick-coders/tests/encode.rs`
 
 **Interfaces:**
@@ -385,7 +404,7 @@ pub fn encode_png(image: &magick_core::Image, opts: &EncodeOptions) -> Result<Ve
 pub fn encode_ppm(image: &magick_core::Image, opts: &EncodeOptions) -> Result<Vec<u8>, CoderError>;
 pub fn encode_sequence(seq: &magick_core::Sequence, format: &str, opts: &EncodeOptions) -> Result<Vec<u8>, CoderError>; // Phase 2: accepts single-frame sequence, errors on multi-frame
 ```
-`format` case-insensitive: `"png"`, `"ppm"`/`"pnm"`; unknown → `CoderError::InvalidData`/`UnsupportedOperation` variant (add `UnsupportedFormat { format: String }` if cleaner; document exact variant).
+`format` case-insensitive: `"png"`, `"ppm"`/`"pnm"`; unknown → **`CoderError::UnsupportedFormat { format: format.to_string() }`** (frozen choice; no other error variant for unknown output format).
 
 PNG encoding:
 - Colour type from `image.colorspace()` + `image.alpha_trait()`:
@@ -443,27 +462,42 @@ Expected: all green.
 pub(crate) fn decode_jpeg(bytes: &[u8], opts: &DecodeOptions) -> Result<magick_core::Image, CoderError>;
 ```
 
-Implementation:
-- Create `turbojpeg::Decompressor::new()`; `set_max_memory(Some(opts.limits.max_memory_bytes as usize))`; `set_accept_warnings(true)`.
-- `let header = decompressor.read_header(bytes)` → width/height (and source subsampling/colorspace via header methods; check fields at implementation time). Errors from header parsing: truncated/EOI/insufficient data → `CoderError::Truncated { format: "JPEG" }`; other → `InvalidData { format: "JPEG", detail }`.
-- Validate dimensions vs `opts.limits.max_width/max_height` and `max_pixels` if set; compute channels from JPEG component/colorspace; compute `width*height*channels*1` (U8 decode buffer) and `*2` (U16 storage) with `checked_mul`; enforce `max_memory_bytes` before allocating → `CoderError::Limit(Error::DimensionLimitExceeded / AllocationLimitExceeded)`.
+Implementation (facts from `spike-jpeg-turbojpeg.md`, verified 0/663 on all 3 fixtures):
+- `turbojpeg::Decompressor::new()`; `decompressor.set_max_memory(Some(opts.limits.max_memory_bytes as usize))?` (returns `Result<()>`). **Do NOT call `set_accept_warnings(true)`** — strict default `accept_warnings = false`, any TurboJPEG warning becomes an error. Do **not** call `set_fast_upsample(true)` or enable FASTDCT (crate defaults match IM: `fastDCT=false` → `JDCT_ISLOW`, `fastUpsample=false` → `do_fancy_upsampling=TRUE`; FASTDCT gives 549/479/490 diffs, FASTUPSAMPLE 629 diffs max 78 on 4:2:0).
+- `let header = decompressor.read_header(bytes)` → `width`, `height`, colorspace/subsamp/progressive fields. Header parse errors: truncated/insufficient data → `CoderError::Truncated { format: "JPEG" }`; other → `InvalidData { format: "JPEG", detail }`.
+- **`read_header()` is not validation**: it succeeds on some truncated files (e.g. baseline q95 cut at 50% reads 17×13). Require `decompress()` to return `Ok` before producing any output; on error map `turbojpeg::Error::TurboJpegError(msg)` → `Truncated { format: "JPEG" }` for premature-end/insufficient-data messages, else `InvalidData { format: "JPEG", detail }`.
+- Validate dimensions vs `opts.limits.max_width/max_height` and `max_pixels` if set; compute channels from header component count/colorspace; compute `width*height*channels*1` (U8 decode buffer) and `*2` (U16 storage) with `checked_mul`; enforce `max_memory_bytes` before allocating → `CoderError::Limit(Error::DimensionLimitExceeded / AllocationLimitExceeded)`.
 - Choose output `PixelFormat`:
-  - 3 components (YCbCr/RGB) → `PixelFormat::RGB` (libjpeg-turbo's IDCT/upsample/colour conversion identical to reference);
+  - 3 components (YCbCr/RGB) → `PixelFormat::RGB`;
   - 1 component → `PixelFormat::Gray`;
-  - CMYK/YCCK → `PixelFormat::CMYK` producing core `Colorspace::CMYK` (4 channels, no alpha). If turbojpeg rejects, map to explicit `CoderError::UnsupportedColorspace(Colorspace::CMYK)`; do not silently convert to RGB.
-- Allocate output buffer `vec![0u8; width*height*channels]`; `decompressor.decompress(bytes, Image::new(&mut buf, width, height, pixel_format))` (API names per `turbojpeg 1.6.0`: `Image::new(data, width, height, pixel_format)`).
-- Build core `Image`: `Geometry`, `Colorspace` (`SRGB` for RGB, `Gray` for Gray, `CMYK` for CMYK), `AlphaTrait::None`, `Format = U16`, `Depth = Depth::BITS_8`, `Limits` budget. For each row, convert U8 → U16 with `quantize::u8_to_u16` into `RowMut::U16` and `write_row`. Header `magick = Some("JPEG")`.
+  - CMYK/YCCK → **`PixelFormat::CMYK` only** (TurboJPEG cannot convert CMYK→RGB: `Unsupported color conversion request`). Store core CMYK in IM convention: `C_im = 255 - C_tj` (and M/Y/K). Provide helper for optional sRGB conversion `cmyk_tj_to_srgb(c_tj, m_tj, y_tj, k_tj) -> [u8;3]` = `round(C_tj * K_tj / 255)` per component (R←C, G←M, B←Y; verified 0/663); do not silently convert in the decode path.
+- Build the `turbojpeg::Image` **literal** (there is no `Image::new` constructor in `turbojpeg 1.6.0`):
+  ```rust
+  let mut buf = vec![0u8; width * height * channels];
+  let out = turbojpeg::Image {
+      pixels: &mut buf[..],
+      width,
+      pitch: width * channels,
+      height,
+      format: pixel_format,
+  };
+  decompressor.decompress(bytes, out)?;
+  ```
+  Invariants enforced by the crate (panics/assertions if violated): `pitch >= width * format.size()` and `pixels.len() >= pitch * height`.
+- Build core `Image`: `Geometry`, `Colorspace` (`SRGB` for RGB, `Gray` for Gray, `CMYK` for CMYK), `AlphaTrait::None`, `Format = U16`, `Depth = Depth::BITS_8`, `Limits` budget. For each row, convert U8 → U16 (`quantize::u8_to_u16`; for CMYK core values use `255 - tj` then `u8_to_u16`), write via `RowMut::U16` + `write_row`. Header `magick = Some("JPEG")`.
 - Return `Image`. Sequence wrapper done in `decode`.
-- API note: `turbojpeg::Image::new` / `Decompressor` signatures must be checked against the crate source; unit tests must compile with the pinned version.
 
 **Tests (`tests/jpeg_decode.rs`):**
-- Synthetic roundtrip: create a small RGB image, encode via `turbojpeg::compress` (or `Compressor`) at quality 90, decode via `magick_coders::decode`; assert dims 17×13, `Colorspace::SRGB`, `AlphaTrait::None`, `format == U16`, `depth == 8`, and non-empty pixel values; verify U16 values are multiples of 257.
+- Synthetic roundtrip: encode a small RGB image via the Task 8 raw encoder (or `turbojpeg` at q90) then decode via `magick_coders::decode`; assert dims 17×13, `Colorspace::SRGB`, `AlphaTrait::None`, `format == U16`, `depth == 8`, and U16 values are multiples of 257.
 - **Fixture parity (q16, read-only repo files via `CARGO_MANIFEST_DIR`):**
-  - `corpus/synthetic/jpeg-q95@q16/image.jpg` decoded by `decode` MUST equal, sample for sample, `suites/jpeg-basic/recorded/jpeg-q95-to-ppm@q16/out.ppm` decoded by `decode` (both RGB U16) — assert exact equality of `width`, `height`, `channels`, and every row.
+  - `corpus/synthetic/jpeg-q95@q16/image.jpg` decoded by `decode` MUST equal, sample for sample, `suites/jpeg-basic/recorded/jpeg-q95-to-ppm@q16/out.ppm` decoded by `decode` (both RGB U16) — exact `width`, `height`, `channels`, every row.
   - `corpus/synthetic/jpeg-progressive@q16/image.jpg` decoded MUST equal `suites/jpeg-basic/recorded/jpeg-progressive-to-png@q16/out.png` decoded by `decode` (RGB U16), exact.
-  - If any sample differs, the task fails: do not adjust tolerance; investigate engine/options (must match libjpeg-turbo 3.1.0 default behavior; no `fast_upsample`, no scaling factor, no `set_scan_limit` reducing).
-- Negative: truncated JPEG (prefix of a valid encoded file) → `Truncated` or `InvalidData` (document which; at minimum `Err`, no panic); random bytes with JPEG magic → `Err` no panic; limit test `Limits::with_dimensions(8, 8)` on 17×13 JPEG → `CoderError::Limit(DimensionLimitExceeded)`; memory limit `Limits::with_memory(32)` → `Limit(AllocationLimitExceeded)`.
+  - `jpeg-420@q16`: decode must equal IM `ppm:-`; assert against the same fixture parity path once a recorded direct PPM exists or compare against decoded `jpeg-420-resize64` only after Task 9; at minimum assert decode of 17×13 fixture succeeds and has 4:2:0 subsamp header. (Spike verified 0/663.)
+  - Any sample difference fails the task: no tolerance; investigate options (defaults ISLOW + fancy upsampling, no fast upsample, no scaling factor).
+- **CMYK unit test:** `cmyk_tj_to_srgb(0,0,0,0)=[255,255,255]`, `(255,255,255,255)=[0,0,0]`, and a sampling case where `floor(c*k/255)` differs from rounded `(c*k+127)/255` to assert rounding; core CMYK inversion `C_im = 255 - C_tj` tested. (Encoding YCCK is out of gate scope; no fabricated fixture.)
+- Negative: **strict/truncated** — truncate a valid baseline JPEG at 50% → `Err` (no panic); truncate progressive at 50% → `Err`; `read_header` may succeed but decode must fail; random bytes with JPEG magic → `Err` no panic; `Limits::with_dimensions(8, 8)` on 17×13 JPEG → `CoderError::Limit(DimensionLimitExceeded)`; `Limits::with_memory(32)` → `Limit(AllocationLimitExceeded)`.
 - Malformed sweep: 100 deterministic arbitrary buffers prefixed with `FF D8 FF` → `Err` no panic.
+- Document in code/test comment: IM accepts truncated baseline with exit 0 + warnings while product is strict (known divergence, spec §11; never add a baseline-truncated `expected_exit: 0` fixture).
 
 **Verification:**
 ```sh
@@ -480,31 +514,68 @@ Expected: fixture parity tests pass with 0 differing samples; all negative tests
 
 **Dependencies:** Task 7 (jpeg module + turbojpeg wiring), Task 3, Task 6 (`EncodeOptions`).
 
-**Goal:** Encode RGB/Gray `Image` to JPEG through `turbojpeg::Compressor` with IM-compatible defaults (quality 92, centralized subsampling), RGBA alpha dropped, Q16→U8 conversion via `quantize`.
+**Goal:** Encode RGB/Gray `Image` to JPEG byte-identically to IM 7.1.2-38 by calling the raw TurboJPEG 3 API (`turbojpeg::raw`), reproducing `coders/jpeg.c` defaults: `optimize=1`, sampling 4:4:4 if `quality >= 90` else 4:2:0, `FASTDCT=1` if `quality <= 90` else 0, default quality 92. RGBA alpha dropped, Q16→U8 via `quantize`.
 
 **Files:**
-- Modify: `crates/magick-coders/src/jpeg.rs`, `crates/magick-coders/src/lib.rs` (`encode` dispatch `"jpeg"`/`"jpg"`)
+- Modify: `crates/magick-coders/src/jpeg.rs`, `crates/magick-coders/src/lib.rs` (`encode` dispatch `"jpeg"`/`"jpg"`), `crates/magick-coders/src/error.rs` if mapping needs a dedicated variant
 - Create: `crates/magick-coders/tests/jpeg_encode.rs`
 
-**Interfaces:**
+**Interfaces / exact encoding config (verified byte-identical by spike):**
 ```rust
 pub fn encode_jpeg(image: &magick_core::Image, opts: &EncodeOptions) -> Result<Vec<u8>, CoderError>;
+pub(crate) fn jpeg_params(quality: u8) -> (i32 /*subsamp*/, i32 /*fastdct*/, i32 /*optimize*/) {
+    // IM coders/jpeg.c 7.1.2-38: quality default 92;
+    // subsamp = 4:4:4 (TJSAMP_444) if quality >= 90 else 4:2:0 (TJSAMP_420);
+    // fastdct = 1 if quality <= 90 else 0; optimize = 1 always.
+}
 ```
-- `Compressor::new()`, `set_quality(opts.quality.unwrap_or(92) as i32)`, `set_subsamp(JPEG_DEFAULT_SUBSAMP)` where `const JPEG_DEFAULT_SUBSAMP: turbojpeg::Subsamp = turbojpeg::Subsamp::Sub2x2;` is the single centralized constant (documented as "to be confirmed by recorded JPEG encode case in Task 16; IM default is 4:2:0 2×2,1×1,1×1"). `set_progressive(false)`, `set_optimize(false)`.
-- Inputs: `SRGB`/`RGB` (with or without alpha; alpha dropped after disassociating if `Premultiplied`), `Gray`/`LinearGray` (`PixelFormat::Gray`), `CMYK` → `UnsupportedColorspace` in Phase 2. F32/U16 conversion: normalized → U8 via `quantize::normalized_to_u8` / `u16_to_u8`; `Image` rows read via `read_row`/`for_each_row`.
-- Call `compressor.compress_to_vec(turbojpeg::Image::new(&buf, w, h, fmt))`; map errors to `CoderError::InvalidData { format: "JPEG", .. }`/`Core`.
-- `EncodeOptions::quality` defaults: CLI passes `Some(header.quality)` only if `-quality` was set, else `None` (92).
+- **Do not use the safe `Compressor` façade for the IM path**: it does not expose `FASTDCT` (and defaults differ: quality 95, optimize false, subsamp None). Use `turbojpeg::raw` (`turbojpeg` re-exports it; `turbojpeg-sys = "=1.2.0"` pins the version):
+  ```rust
+  use turbojpeg::raw;
+  let quality = opts.quality.unwrap_or(92);
+  assert!((1..=100).contains(&quality));
+  let (subsamp, fastdct) = if quality >= 90 {
+      (raw::TJSAMP_TJSAMP_444 as i32, 0)
+  } else {
+      (raw::TJSAMP_TJSAMP_420 as i32, 1)
+  };
+  let handle = unsafe { raw::tj3Init(raw::TJINIT_TJINIT_COMPRESS as i32) };
+  assert!(!handle.is_null());
+  unsafe {
+      assert_eq!(raw::tj3Set(handle, raw::TJPARAM_TJPARAM_QUALITY as i32, quality as i32), 0);
+      assert_eq!(raw::tj3Set(handle, raw::TJPARAM_TJPARAM_SUBSAMP as i32, subsamp), 0);
+      assert_eq!(raw::tj3Set(handle, raw::TJPARAM_TJPARAM_OPTIMIZE as i32, 1), 0);
+      assert_eq!(raw::tj3Set(handle, raw::TJPARAM_TJPARAM_FASTDCT as i32, fastdct), 0);
+      // progressive = 0 unless opts.progressive (CLI Phase 2 never sets it);
+      // if progressive: tj3Set(TJPARAM_PROGRESSIVE, 1)
+      let mut buf: *mut u8 = std::ptr::null_mut();
+      let mut len: u64 = 0;
+      let rc = raw::tj3Compress8(
+          handle, rgb.as_ptr(), w as i32, (w * channels) as i32, h as i32,
+          raw::TJPF_TJPF_RGB as i32, &mut buf, &mut len,
+      );
+      // check rc == 0; copy slice::from_raw_parts(buf, len as usize).to_vec();
+      // raw::tj3Free(buf as *mut std::ffi::c_void); raw::tj3Destroy(handle) on ALL paths (RAII guard)
+  }
+  ```
+  Type pitfalls: `TJPARAM_*` are `u32` in bindings but `tj3Set` takes `i32`; `tj3Compress8` length is `u64` (not `usize`); `tj3Free` takes `*mut c_void`; always destroy the handle (RAII guard to avoid leaks on error). For Gray input use `TJPF_GRAY` and pitch `w`; for RGB/RGBA input produce interleaved RGB8 buffer (alpha dropped; if `Premultiplied`, disassociate first).
+- Inputs: `SRGB`/`RGB` (with or without alpha), `Gray`/`LinearGray` (`TJPF_GRAY`), `CMYK` → `UnsupportedColorspace` in Phase 2 (YCCK byte-parity untested). F32/U16 → U8 via `quantize::normalized_to_u8` / `quantize::u16_to_u8`. **Exact Q16→U8 = IM `ScaleQuantumToChar(q)=((q+128)-((q+128)>>8))>>8`**; verified exhaustively equal to `floor((q+128)/257)` **and** to `round_half_away(q*255/65535)` for all 65536 values — implement `quantize::scale_quantum_to_char(q: u16) -> u8` with the IM formula and make `u16_to_u8` delegate to it (so PNG/JPEG/ops share one rule).
+- Read rows via `read_row`/`for_each_row`; encode into memory; map `turbojpeg`/raw errors to `CoderError::InvalidData { format: "JPEG", detail }` / `Core`.
+- `EncodeOptions::quality`: CLI passes `Some(header.quality)` only if `-quality` was set, else `None` → 92. `EncodeOptions` gains `pub progressive: bool` default `false` (Phase 2 CLI doesn't expose `-interlace JPEG`).
 
-**Tests:**
-- Roundtrip: encode synthetic RGB 17×13 quality 92, decode via `turbojpeg`/own decoder; dims match, colorspace RGB; JPEG magic bytes `FF D8 FF` and EOI `FF D9`.
+**Tests (`tests/jpeg_encode.rs`):**
+- Roundtrip: encode synthetic RGB 17×13 quality 92, decode via own decoder; dims match, colorspace RGB; JPEG magic `FF D8 FF` and EOI `FF D9`.
 - Default quality: `encode_jpeg(img, &EncodeOptions::default())` bytes equal `encode_jpeg(img, &EncodeOptions { quality: Some(92), .. })`.
-- Quality effect: `quality: Some(50)` and `Some(95)` produce different byte lengths/outputs; both decodable.
-- RGBA input: encodes successfully, decoded output is RGB (no alpha) and opaque.
-- Gray input: encodes grayscale JPEG (decodes as Gray via our decoder) — assert colorspace Gray.
-- Determinism: two encodes of same image/quality produce identical bytes.
+- **IM byte-parity sizes** using `corpus/synthetic/pnm-rgb-u8/image.ppm` (17×13 RGB8, decoded by own PPM decoder) — spike-measured against `magick in.ppm -strip -quality Q out.jpg` and **byte-identical**:
+  - q92 default → **847 bytes**; q95 → **919**; q91 → **831**; q90 → **815**; q50 → **450**; q75 → **506**; q85 → **554**; q89 → **570**; q86/… only listed ones required: assert at least q92=847, q95=919, q90=815, q75=506, q50=450 exact lengths **and** exact bytes compare against optional committed hashes? Lengths + decoded pixel equality are the deterministic assertions; if a reference-encoded file is not committed, assert exact lengths above and that output decodes via own decoder to expected IM pixels (spike verified). (Do not fabricate reference bytes.)
+  - q92 with `-sampling-factor 4:2:0` equivalent (subsamp override not exposed in Phase 2 API; may be tested via a unit-only params helper) → 599; 4:2:2 → 691; progressive q92 → 1114 (optional if helper exposes overrides).
+- Quality effect: q50 vs q95 differ; both decode.
+- RGBA input: encodes, decoded output RGB (no alpha) opaque.
+- Gray input: encodes grayscale JPEG (decodes Gray).
+- Determinism: two encodes identical bytes.
 - CMYK image → `UnsupportedColorspace`.
-- U16 storage input vs equivalent U8 content: Q16 values `v*257` → 8-bit output values match `v` (no drift); F32 0.5 → 128.
-- Negative: zero-size image cannot exist (core invariant), but invalid format string in `encode(..., "jpegx", ..)` → error.
+- U16 Q16 input `v*257` → encoded/decoded 8-bit values match `v` (no `round(q*255/65535)` drift: verify `scale_quantum_to_char` threshold q=128→0, q=129→1, q=32896 (128*257) → 128, q=65535→255); F32 0.5 → 128.
+- Invalid format string `encode(..., "jpegx", ..)` → `UnsupportedFormat`.
 
 **Verification:**
 ```sh
@@ -517,52 +588,143 @@ Expected: all green.
 
 ---
 
-### Task 9: `magick-ops` — IM-exact `resize` (0-diff, alpha, rounding)
+### Task 9: `magick-ops` — IM-exact `resize` (Mitchell/Lanczos, alpha, rounding; 0-diff)
 
-**Dependencies:** Task 2 (`ResizeGeometry`), Task 3 (model), Tasks 5/6/7 (decode PNG/JPEG + decode recorded outputs for vectors).
+**Dependencies:** Task 2 (`ResizeGeometry`, `BoxMode`, `quantize`), Task 3 (model), Tasks 5/6/7 (decode PNG/JPEG + decode recorded outputs for vectors).
 
-**Goal:** Implement `-resize` matching ImageMagick Q16 pixel-for-pixel on the recorded fixtures (`png-rgba-resize50@q16` → 9×7 RGBA; `jpeg-420-resize64@q16` → 64×49 RGB), including alpha handling and edge/rounding rules. **0 differing samples required; no tolerance/override.**
+**Goal:** Implement `-resize` matching ImageMagick 7.1.2-38 Q16 pixel-for-pixel on the recorded fixtures (`png-rgba-resize50@q16` → 9×7 RGBA, **Mitchell + alpha blend**; `jpeg-420-resize64@q16` → 64×49 RGB, **Mitchell**), per `spike-resize.md` (prototype verified 0/252 and 0/9408, control Lanczos 0/189). **0 differing samples required; no tolerance/override.**
 
 **Files:**
 - Create: `crates/magick-ops/src/{lib.rs, resize.rs}`
 - Create: `crates/magick-ops/tests/resize_geometry.rs`, `crates/magick-ops/tests/resize_vectors.rs`
-- (optional spike artifact) `docs/superpowers/notes/2026-12-19-resize-spike.md` summarizing the spike's kernel/alpha/rounding findings (inputs to this task; if not present, the implementer derives them from the vectors below).
+- Spike reference (read-only, not modified): `.superpowers/sdd/2026-12-19-phase2-core/spike-resize.md`; prototype reference `/root/.hermes/cache/scratch/resize-spike/prototype/resize_proto.rs`. Everything needed is copied below.
 
 **Interfaces:**
 ```rust
 pub fn resize(image: &magick_core::Image, geometry: ResizeGeometry) -> Result<magick_core::Image, magick_core::Error>;
 ```
 Behavior:
-- Compute target `(w', h')` with `ResizeGeometry::target_dimensions` (tests: 17×13 50% → 9×7; 17×13 Fit 64×64 → 64×49).
-- If target equals source, return a faithful clone (same format/depth/colorspace/alpha/metadata).
-- Output image: same `Colorspace`, `AlphaTrait`, `SampleFormat`, `Depth` as input (Q16 path: U16 storage), metadata copied. Format: U16 fixture path; generic implementation must work for all `Storage` variants (at least U8/U16; F32 documented/implemented generically or return `UnsupportedOperation` if not yet — but model supports; prefer generic scalar f64 kernels over row views with raw preservation for F32 not clamped).
-- Algorithm (vector-driven, following the spike; starting point):
-  - Separable convolution: horizontal pass then vertical pass (or vertical then horizontal if spike proves IM order matters — convolution is linear but edge/rounding intermediate quantization may differ; **match the recording**). Default IM filter Lanczos (windowed sinc, support 3, lobes 3) with IM's weight normalization and edge sampling rule (IM typically clamps/extends edge pixels; verify against vectors).
-  - Intermediate precision: f64 weights and accumulation in f64; determine whether IM quantizes between passes (Q16: round/clamp to U16 between passes or only at end) from vectors.
-  - Alpha: IM does **not** treat alpha as a naive independent channel for colour (spike in progress). Implement switchable strategies in a private `AlphaHandling` enum (`Independent`, `PremultipliedResize`, `WeightedColorByAlpha`...) and select the one matching the vectors; document the chosen rule. No heuristic that only matches these two fixtures: include synthetic unit tests for alpha shapes (opaque edge, transparent region, fully transparent) to document chosen semantics.
-  - Final quantification to source storage: U16 clamp/round via `quantize` (half-up or per IM); F32 no clamp; U8 via `quantize`.
-- Keep geometry parsing in `magick-core` (Task 2); ops only executes.
+- Target `(cols, rows) = geometry.target_dimensions(w, h)?` (spec §4.1, 9 vectors). If `cols == w && rows == h`, return faithful clone.
+- Output image: same `Colorspace`, `AlphaTrait`, `SampleFormat`, `Depth`, metadata as input. Q16 path works on `u16` interleaved rows (U16 storage). If storage is U8, U16 or F32: implement Q16 (`U16`) exact path required by fixtures; U8 can be widened (`v as u16 * 257`) → resize → narrow with `scale_quantum_to_char`; F32 HDRI uses IM formulas not covered by the Q16 spike → return `Error::UnsupportedOperation("resize F32 HDRI")` for F32 in Phase 2 (documented; Q16 candidate). Do not silently apply Q16 clamp to F32.
+- **Default filter selection** (replicate IM `ResizeImage`, `resize.c:4034-4044`; no explicit `-filter` in Phase 2):
+  ```text
+  if (x_factor == 1.0 && y_factor == 1.0) -> Point (handled by identity clone)
+  else if PseudoClass || alpha_trait != None || (x_factor * y_factor > 1.0) -> MITCHELL
+  else -> LANCZOS
+  ```
+  Our model has no `PseudoClass` in Phase 2 (`ImageClass::Direct`; palette expanded at decode). Both gate fixtures select Mitchell via alpha (`png-rgba`) and upscale (`jpeg-420`, `64/17`). **Known gap**: IM selects Mitchell for palette-without-alpha downscale because of `PseudoClass`; our Direct expansion would pick Lanczos — no gate fixture affected; handle in P2 sub-lot (`ImageClass::Pseudo`), document in code/spec §11.
+- **Constants / kernels (exact)**:
+  ```text
+  EPS = 1.0e-12 ; QUANTUM_RANGE = 65535.0 ; QSCALE = 1.0 / 65535.0
+
+  safe_reciprocal(x): sign = if x < 0 { -1.0 } else { 1.0 };
+      if sign * x < EPS { sign / EPS } else { 1.0 / x }
+
+  ClampToQuantum(q): if q.is_nan() || q <= 0.0 { 0 }
+      else if q >= 65535.0 { 65535 } else { (q + 0.5) as u16 }
+
+  ScaleQuantumToChar(q): x = q as u32 + 128; ((x - (x >> 8)) >> 8) as u8
+      // == floor((q+128)/257); use quantize::scale_quantum_to_char
+
+  MITCHELL (B = C = 1/3, support = 2.0, blur = 1.0):
+      two_b = 2.0*B
+      c = [1.0 - B/3.0,  -3.0 + two_b + C,  2.0 - 1.5*B - C,
+           (4.0/3.0)*B + 4.0*C,  -8.0*C - two_b,  B + 5.0*C,  (-1.0/6.0)*B - C]
+        // = [8/9, -2, 7/6, 16/9, -10/3, 2, -7/18] up to f64 repr
+      cubic_bc(x): if x < 1.0 { c0 + x*(x*(c1 + x*c2)) }
+                   else if x < 2.0 { c3 + x*(c4 + x*(c5 + x*c6)) }
+                   else { 0.0 }
+
+  LANCZOS (SincFast x SincFast, support = 3.0):
+      weight(x) = sinc_fast(|x| / 3.0) * sinc_fast(|x|)
+      sinc_fast(x):
+        if x > 4.0 { let a = PI * x; return a.sin() / a; }
+        xx = x * x;
+        const C: [f64; 10] = [
+          0.173611107357320220183368594093166520811e-2,
+         -0.384240921114946632192116762889211361285e-3,
+          0.394201182359318128221229891724947048771e-4,
+         -0.250963301609117217660068889165550534856e-5,
+          0.111902032818095784414237782071368805120e-6,
+         -0.372895101408779549368465614321137048875e-8,
+          0.957694196677572570319816780188718518330e-10,
+         -0.187208577776590710853865174371617338991e-11,
+          0.253524321426864752676094495396308636823e-13,
+         -0.177084805010701112639035485248501049364e-15,
+        ];
+        p = C[9]; for k in (0..9).rev() { p = C[k] + xx * p; }
+        (xx - 1.0)*(xx - 4.0)*(xx - 9.0)*(xx - 16.0)*p
+  ```
+- **Separable pass** `filter_pass(src, out_len, factor, is_horizontal, kernel)`:
+  ```text
+  in_len = if horizontal { src.width } else { src.height }
+  scale_raw = max(1.0 / factor + EPS, 1.0)
+  support   = scale_raw * kernel.support()          // 2.0 Mitchell, 3.0 Lanczos
+  scale     = safe_reciprocal(scale_raw)
+  for o in 0..out_len:
+      bisect = (o as f64 + 0.5) / factor + EPS
+      start  = ((bisect - support + 0.5).max(0.0)) as usize      // truncation/floor
+      stop   = ((bisect + support + 0.5).min(in_len as f64)) as usize
+      n = stop.saturating_sub(start); if n == 0 { continue }
+      weights[k] = kernel.weight(scale * (p as f64 - bisect + 0.5)) for p in start..stop
+      density = sum(weights)
+      if density != 0.0 && density != 1.0 { d = safe_reciprocal(density); weights[k] *= d }
+      for other in 0..other_len:
+          if has_alpha (RGBA; GrayAlpha handled analogously):
+              gamma = 0.0; num = [0.0; 3]
+              for k, w in weights:
+                  s = src[start+k, other]
+                  a = w * QSCALE * (s.alpha as f64)
+                  for c in 0..3 { num[c] += a * s[c] as f64 }
+                  gamma += a
+              gamma = safe_reciprocal(gamma)
+              for c in 0..3 { dst[c] = ClampToQuantum(gamma * num[c]) }
+              acc = sum(w * s.alpha as f64)
+              dst[alpha] = ClampToQuantum(acc)
+          else:
+              for c in 0..channels:
+                  acc = 0.0; for k, w in weights { acc += w * src[start+k, other][c] as f64 }
+                  dst[c] = ClampToQuantum(acc)
+  ```
+  No clamp/edge extension: window is intersected with `[0, in_len)` and renormalized (`start`/`stop` are truncations, not `round()`). Accumulate in `f64`, `k` increasing; **no FMA (`mul_add`), no reassociation/SIMD reduction over taps** (parallelize only over independent output rows/columns). Intermediate pass stored in `u16` via `ClampToQuantum` (one quantization per pass); `tmp` is u16 Q16.
+- **Pass order** in `resize`:
+  ```text
+  x_factor = cols as f64 * safe_reciprocal(w_in as f64)
+  y_factor = rows as f64 * safe_reciprocal(h_in as f64)
+  if x_factor > 1.15 * y_factor {          // CachePenaltyFactor
+      tmp = filter_pass(src, cols, x_factor, horizontal=true)
+      out = filter_pass(tmp, rows, y_factor, horizontal=false)
+  } else {
+      tmp = filter_pass(src, rows, y_factor, horizontal=false)
+      out = filter_pass(tmp, cols, x_factor, horizontal=true)
+  }
+  ```
+  Both gate fixtures take the `else` branch (vertical then horizontal).
+- 8-bit input → Q16: `v as u16 * 257` (our decoded PNG/JPEG U16 storage already satisfies this). Output 8-bit conversion via `scale_quantum_to_char`.
+- Do not implement `-filter` explicitly (deferred); only the two default kernels above.
 
 **Tests:**
-- Geometry: table from Task 2 (17×13 50%→9×7, 64×64→64×49, 1×1 50%→1×1 floor 1, upscaling and rounding halves; invalid geometry errors).
-- Identity: resize to same dimensions returns equal pixels (all channels).
+- Geometry: all **9 rows** from Task 2 (`50%`→9×7, `33%`→6×4, `110%`→19×14, `64x64`→64×49, `20x20`→20×15, `20x20^`→26×20, `64x64!`→64×64, `10x`→10×8, `x10`→13×10); invalid geometry errors.
+- Filter-selection unit tests: Direct RGB 17×13 downscale 50% → Lanczos; RGBA → Mitchell; upscale (64x64 on 17×13 RGB) → Mitchell; identity → clone.
+- `scale_quantum_to_char` exhaustive over 0..=65535 equals `floor((q+128)/257)`.
+- Identity: resize to same dimensions returns equal pixels (all channels/depth/metadata).
 - **Vector parity tests (q16 fixtures, read-only):**
-  1. `png-rgba-resize50@q16`: input `corpus/synthetic/png-rgba@q16/image.png` → `decode()` → `resize(50%)` → assert exactly equals `decode("suites/png-basic/recorded/png-rgba-resize50@q16/out.png")`: dims 9×7, RGBA, every U16 sample equal (no tolerance).
-  2. `jpeg-420-resize64@q16`: input `corpus/synthetic/jpeg-420@q16/image.jpg` → `decode()` → `resize(64x64)` → assert exactly equals `decode("suites/jpeg-basic/recorded/jpeg-420-resize64@q16/out.png")`: dims 64×49, RGB, every sample equal.
-  3. Run these tests on both output encodings implicitly (decode compares decoded pixels; the CLI later writes PNG 8-bit and the gate re-checks via harness).
-- Synthetic tests: 2×2 → 1×1 averaging; alpha corner cases (all opaque, all transparent, half transparent) asserting documented alpha strategy; constant-colour image stays constant at edges (no ringing drift beyond expected rounding); single-row/column images; 1×1 source; F32 preserves NaN through resize? (if F32 path implemented, NaN propagation documented/tested; if returning Unsupported for F32, test the error — but spec says model anticipates HDRI; implement generic path if feasible).
-- No panic on extreme geometry (e.g. `Fit { width: Some(u32::MAX), ..}` rejected by allocation limits in `Image::new` → error).
+  1. `png-rgba-resize50@q16`: input `corpus/synthetic/png-rgba@q16/image.png` → `decode()` (RGBA U16) → `resize(50%)` → assert exactly equals `decode("suites/png-basic/recorded/png-rgba-resize50@q16/out.png")`: dims 9×7, RGBA, every U16 sample equal (0/252 diffs; no tolerance).
+  2. `jpeg-420-resize64@q16`: input `corpus/synthetic/jpeg-420@q16/image.jpg` → `decode()` (RGB U16, libjpeg-turbo) → `resize(64x64)` → assert exactly equals `decode("suites/jpeg-basic/recorded/jpeg-420-resize64@q16/out.png")`: dims 64×49, RGB, every sample equal (0/9408).
+  3. Optional control vector: `jpeg-420` downscale `50%` vs a Lanczos reference is not committed; rely on unit filter-selection tests and the spike's 0/189 control (do not fabricate fixture bytes).
+- Synthetic tests: 2×2 → 1×1; alpha corner cases (all opaque, all transparent, half transparent, alpha=0 colour division by gamma uses `safe_reciprocal` → must not NaN/panic); constant-colour image stays constant; single-row/column; 1×1 source; F32 returns explicit `UnsupportedOperation` (test the error).
+- Out-of-range geometry (`Box { width: Some(u32::MAX), .. }`) → error from target dims/allocation limits, no panic.
 
-**Loop procedure (ruling F):** Start from the spike's candidate kernel/alpha/rounding. Run vector tests; if any sample differs, inspect first differing coordinate/channel and adjust one variable at a time (kernel support/window, edge extension, pass order, intermediate quantization, alpha strategy, final rounding). Do not add tolerances. If the spike hasn't converged, timebox a dedicated spike iteration and record findings in `docs/superpowers/notes/2026-12-19-resize-spike.md`. Acceptance requires 0-diff on both vectors.
+**Vector loop (ruling F):** Run vector tests; if a sample differs, inspect first differing coordinate/channel and verify one variable at a time (filter selection, kernel constants, vertical/horizontal order, `start`/`stop` truncation, `bisect` EPS, `scale_raw` EPS, `safe_reciprocal` for density/gamma, intermediate `ClampToQuantum` u16, accumulation order/no FMA, alpha QSCALE before accumulation). Do not add tolerances. Acceptance requires 0-diff on both vectors.
 
 **Verification:**
 ```sh
 cargo test -p magick-ops
 cargo fmt --check && cargo clippy --workspace --all-targets -- -D warnings
 ```
-Expected: `resize_vectors` passes with 0 differing samples; geometry/synthetic tests green.
+Expected: `resize_vectors` passes with 0 differing samples; geometry/filter/quantize/synthetic tests green.
 
-**Acceptance criteria:** both q16 resize fixtures exact (0-diff); alpha/rounding rule documented; no comparison override or tolerance introduced; deterministic; tests do not depend on harness.
+**Acceptance criteria:** both q16 resize fixtures exact (0-diff) with Mitchell + alpha-weighting + Q16 rules above; filter selection and pass order implemented as specified; no comparison override or tolerance; deterministic; tests do not depend on harness; PseudoClass palette gap documented as known limitation (out of gate).
 
 ---
 
@@ -580,24 +742,23 @@ Expected: `resize_vectors` passes with 0 differing samples; geometry/synthetic t
 **Interfaces:**
 ```rust
 pub fn colorspace(image: &magick_core::Image, target: magick_core::Colorspace) -> Result<magick_core::Image, magick_core::Error>;
-pub fn parse_colorspace(name: &str) -> Result<magick_core::Colorspace, magick_core::Error>;
-// accepted (case-insensitive): "gray"/"grey" -> Gray, "srgb" -> SRGB, "rgb" -> RGB, "cmyk" -> CMYK, "lineargray" -> LinearGray; others -> UnsupportedColorspace? return Error::UnsupportedColorspace or Validation; document.
 pub fn depth(image: &magick_core::Image, depth: magick_core::Depth) -> Result<magick_core::Image, magick_core::Error>;
 pub fn strip(image: &magick_core::Image) -> magick_core::Image; // metadata.strip()
 pub fn set_quality(image: &magick_core::Image, quality: u8) -> Result<magick_core::Image, magick_core::Error>; // 1..=100, sets header.quality
 ```
+- **No `parse_colorspace` in `magick-ops`**: parsing lives in `magick-core` (Task 2: `magick_core::{parse_colorspace, parse_depth, parse_quality}`), shared by `magick-ops` and `magick-cli`. `magick-ops` receives typed `Colorspace`/`Depth`/`u8`.
 - `colorspace`: uses `Image::transform_colorspace` (clone then transform, or mutate clone); Gray→RGB replicates gray; RGB→Gray uses `PixelIntensityMethod::Undefined` centralized rule (documented pending Task 16 parity); CMYK conversions per spec §4.9 without ICC. Preserve alpha trait where valid (Gray+alpha ↔ RGBA etc. via `Pixel`); metadata retained (`magick` changes only at encode time).
-- `depth`: clone image; validate `Depth`; requantise samples to target depth in current storage format **and** set header depth (so `-depth 8` on U16 values yields exact 8-bit lattice `v16 = round(v8*257)` or exact IM behavior? Define: quantise normalized value to target depth levels then store at full format scale: for U16 storage, `q = normalized_to_depth(norm, depth)`, then `q` mapped to U16 via `q * 65535 / ((1<<d)-1)` rounded; this makes `-depth 8` output values exact 8-bit multiples of 257). Document formula; test. `-depth` does not change `SampleFormat` in Q16 candidate (storage stays U16; output encoder chooses bit depth from `header.depth`).
+- `depth` (**frozen behavior**): clone image; requantise samples to target depth in current storage format **and** set header depth via `Image::set_depth`. Formula for U16 storage: `norm = f64::from(q)/65535`; `d = normalized_to_depth(norm, depth)`; `q' = round_half_away(d * 65535 / ((1<<depth.bits())-1))`; this makes `-depth 8` values exact 8-bit multiples of 257 and `-depth 16` identity on those values. **F32 storage:** clamp finite values to `[0,1]`, `NaN → 0.0`, `+Inf → 1.0`, `-Inf → 0.0`, quantize to depth lattice `d / ((1<<bits)-1)` and store as `f32` (documented: F32 `-depth` IM parity unverified — no HDRI recording in Phase 2). U8 storage: quantize to target depth levels within 0..255 (if depth > 8 in U8 storage, values remain 8-bit lattice; `Depth` metadata still set; prefer storing via U16 path only in Q16 candidate). `-depth` never changes `SampleFormat` (storage stays U16 in Q16 candidate; output encoder chooses bit depth from `header.depth`).
 - `strip`: clone + `metadata.strip()` (profiles + properties cleared, artifacts retained); pixels unchanged.
-- `quality`: validate 1..=100 else `Error::Validation { field: "quality", .. }`; set header.quality.
+- `quality`: validate 1..=100 else `Error::InvalidOptionValue { option: "quality", value: quality.to_string() }`; set header.quality (CLI parses via `magick_core::parse_quality`).
 
 **Tests:**
-- `parse_colorspace` accepts listed names/case; rejects `"bogus"`/empty.
 - `colorspace` Gray→RGB: gray value 0.5 (U16 32768?) replicate exactly to R=G=B; RGB→Gray yields expected luma for a known red/green/blue triple using documented coefficients; alpha preserved (GrayAlpha → RGBA with same alpha); CMYK→RGB values `(0,0,0,0)→white`, `(0,0,0,1)→black`.
-- `depth`: U16 image with values 0, 128*257+?; `depth(8)` yields each sample multiple of 257 and nearest 8-bit level; then `depth(16)` leaves exact 8-bit-lattice values unchanged; header.depth updated (`image.depth() == 8`); invalid `Depth` impossible by type; `depth(Distance...)` on F32 preserves outside [0,1]? define clamp or preserve; test documented behavior.
+- `depth` U16: image with values 0, 128*257, 65535; `depth(8)` yields each sample multiple of 257 and nearest 8-bit level; `depth(16)` leaves exact 8-bit-lattice values unchanged; header.depth updated (`image.depth() == 8`); `depth(BITS_1)` and `depth(BITS_16)` endpoints. `depth` F32: `[0.25, 0.5, 1.5, NaN, +Inf, -Inf]` with `BITS_8` → `[64/255, 128/255, 1.0, 0.0, 1.0, 0.0]` (clamp finite to [0,1], NaN→0, +Inf→1, -Inf→0, rounded to 8-bit lattice stored as f32) asserted explicitly; document F32 IM parity unverified.
 - `strip`: image with profile `icc` + property `comment` + artifact `png:compression-level` → after strip profiles/properties empty, artifact retained, pixels/header unchanged.
-- `set_quality`: 0 and 101 rejected; 80 sets header.quality; encode JPEG later uses it.
+- `set_quality`: 0 and 101 rejected (`InvalidOptionValue { option: "quality", .. }`); 80 sets header.quality; encode JPEG later uses it.
 - Roundtrip canonical: `colorspace(Gray→RGB)` then `to_canonical` gives RGB with replicated values.
+- Parser tests live in Task 2 (`magick-core`), not here.
 
 **Verification:**
 ```sh
@@ -612,7 +773,7 @@ Expected: all green; note parity of `-colorspace`/`-depth`/`-strip`/`-quality` w
 
 ### Task 11: `magick-cli` — ordered IM parser, compatibility messages, help block
 
-**Dependencies:** Task 1 (bins/lib skeleton), Task 2 (`ResizeGeometry`), Task 3 (errors/colorspace/depth types).
+**Dependencies:** Task 1 (bins/lib skeleton), Task 2 (`ResizeGeometry`, `parse_colorspace`, `parse_depth`, `parse_quality`), Task 3 (errors/colorspace/depth types). Does **not** depend on Task 10 (`magick-ops`): all value parsers live in `magick-core`.
 
 **Goal:** Implement argument parsing (conversion + `identify`), operation enum, verbatim IM error strings and the exact help block for unknown options; unit/integration tests on argv → parsed command/errors without requiring the full pipeline.
 
@@ -664,9 +825,9 @@ pub fn parse_args(args: &[std::ffi::OsString]) -> Result<Command, CliError>;
 
 **Parser rules (exact):**
 - `args` excludes argv[0].
-- If first arg is `identify` → identify parser: accepts `-format <value>` anywhere; other `-x` → `InvalidOption`; remaining positionals are inputs (at least one else error); no `-format` → default IM format? Phase 2: require `-format` or use `"%m %wx%h %[colorspace] %z"` default? Define default `"%m %w %h %[colorspace] %z"` is not fixture; better require or default to `"%m %wx%h %[colorspace] %z"`; document default but tests use explicit `-format`.
+- If first arg is `identify` → identify parser: accepts `-format <value>` anywhere; other `-x` → `InvalidOption`; remaining positionals are inputs (at least one else error); **`-format` is required in Phase 2 (frozen): absence → `CliError::MissingOptionValue("-format")`, exit 1, stdout empty — no implicit default format**; tests use explicit `-format`.
 - Conversion parser sequential:
-  - Iterate tokens. Token starts with `-`: must match known options; consume following value for `-resize`, `-colorspace`, `-depth`, `-quality` (if missing → `MissingOptionValue`); `-strip` no value. Unknown option → `InvalidOption(token)` immediately (even if other args exist; `-bogus` alone → invalid).
+  - Iterate tokens. Token starts with `-`: must match known options; consume following value for `-resize`, `-colorspace`, `-depth`, `-quality` (if missing → `MissingOptionValue`); `-strip` no value. Value parsing delegates to **`magick_core::parse_colorspace` / `parse_depth` / `parse_quality` / `ResizeGeometry::from_str`** (mapping their error to the matching `CliError::InvalidColorspace`/`InvalidDepth`/`InvalidQuality`/`InvalidResize` carrying the message; see Task 2). Unknown option → `InvalidOption(token)` immediately (even if other args exist; `-bogus` alone → invalid).
   - Non-option token: before any option → candidate input (first one); after at least one option → candidate output (last one). For `magick missing.png out.png`: first non-option input=`missing.png`, second non-option output=`out.png` (no options: rule = first positional input, last positional output, extra positional → error). For `identify` args are handled separately.
   - After loop: require exactly one input and one output; missing output/input → error. Multiple inputs before first option → error (Phase 2 single-input).
   - `--help`/`-help` → `Command::Help` (prints help block, exit 0); `--version`/`-version` → `Command::Version` (prints `Version: ImageMagick 7.1.2-38 Q16 x86_64 (magick-rs)` and exits 0; not compared by harness).
@@ -678,8 +839,8 @@ pub fn parse_args(args: &[std::ffi::OsString]) -> Result<Command, CliError>;
 
 **Tests (`tests/args.rs`):**
 - Parse `["img.png", "-resize", "50%", "out.png"]` → Convert with input `img.png`, ops `[Resize(Percent(50.0))]`, output `out.png`; parse `"-resize", "64x64"` order preserved; `-colorspace Gray`, `-depth 8`, `-quality 80`, `-strip`; multiple ops order preserved.
-- Parse `["missing.png", "out.png"]` → input/output; `["-bogus"]` → `InvalidOption("-bogus")`; `["-resize"]` → missing value; `["img.png"]` → missing output; `["-bogus", "img.png", "out.png"]` → invalid option.
-- Identify: `["identify", "-format", "%m %wx%h %[colorspace] %z", "/tmp/in/image.png"]` → IdentifyInvocation format/inputs; unknown option → invalid.
+- Parse `["missing.png", "out.png"]` → input/output; `["-bogus"]` → `InvalidOption("-bogus")`; `["-resize"]` → missing value; `["img.png"]` → missing output; `["-bogus", "img.png", "out.png"]` → invalid option; invalid values `-colorspace bogus`, `-depth 17`, `-quality 101`, `-resize 0%` → corresponding `Invalid*` errors sourced from core parsers.
+- Identify: `["identify", "-format", "%m %wx%h %[colorspace] %z", "/tmp/in/image.png"]` → IdentifyInvocation format/inputs; unknown option → invalid; `["identify", "/tmp/in/image.png"]` → `MissingOptionValue("-format")`; empty input list → error.
 - Help: `help_text()` masked with the same 6-prefix rule equals `help_masked.txt` **exactly** (byte-for-byte), length 18 180, and sha256 hex starts with `ea85486d6d31`. Also assert the raw text contains the 6 required prefix starts at the first 6 lines.
 - Exact message bytes: each compat function returns the literal string from spec §7.3 including punctuation and final period (no trailing newline inside function; newline added by emitter). Assert via `assert_eq!`.
 - Provisional errors: each returns a `CliError` variant and no panic.
@@ -713,12 +874,12 @@ Expected: help masked equality and message byte assertions pass.
   2. Read input file bytes with `std::fs::read(&input)`. On error: if `NotFound` → `unable_open_image(&input_string)`; other IO → `unable_open_image`-like or `Io` provisional message; stderr + 1; **no output file**.
   3. Detect format with `magick_coders::decode(bytes, extension_hint, &DecodeOptions::default())`. `UnknownFormat` → `no_decode_delegate(&input_string)`; `Truncated { format: "PNG" }` (and JPEG if desired) → `insufficient_image_data(&input_string)` for PNG; other decode errors → provisional stderr + 1; no output file. Input path string = exact argument.
   4. Apply operations in order to `Sequence` frames (Phase 2 single frame; operate via `magick-ops`): `Resize` → `resize`, `Colorspace` → `colorspace`, `Depth` → `depth`, `Quality` → `set_quality`, `Strip` → `strip`. Propagate op errors to provisional stderr + exit 1.
-  5. Determine output format from output extension (lowercase): `.png` → "png"; `.ppm`/`.pnm` → "ppm"; `.jpg`/`.jpeg` → "jpeg"; else provisional error + exit 1.
-  6. Encode to `Vec<u8>` via `magick_coders::encode` with `EncodeOptions { quality: quality_set.then_some(header.quality), strip: false }`; on error stderr + 1.
+  5. Determine output format from output extension (lowercase): `.png` → "png"; `.ppm`/`.pnm` → "ppm"; `.jpg`/`.jpeg` → "jpeg"; else `CoderError::UnsupportedFormat` → provisional message + exit 1, no file.
+  6. Encode to `Vec<u8>` via `magick_coders::encode` with `EncodeOptions { quality: quality_set.then_some(header.quality), strip: false, progressive: false }`; on error stderr + 1. JPEG decode is strict: a truncated baseline/progressive JPEG is an error (exit 1, no output).
   7. Write output with `std::fs::write(&output, &bytes)` **only after** successful encode; on write error stderr + 1 (and remove partial if any? write is single call).
   8. Success: exit 0, stdout empty, stderr empty.
 - `identify` flow:
-  1. parse; read each input (same missing/unknown/truncated error mapping; exact path); decode header/image via `decode` with default options (17×13 tiny; acceptable; alternatively a future header-only path). Determine `%m` = `image.header().magick` ("PNG"/"JPEG"/"PPM"), `%w`/`%h` = columns/rows, `%[colorspace]` = display name (`SRGB` → `sRGB`, `Gray` → `Gray`, `RGB` → `RGB`, `CMYK` → `CMYK`), `%z` = `image.depth().bits()` (8 for 8-bit PNG, 16 for 16-bit PNG).
+  1. parse (Task 11 requires `-format`; absence is `MissingOptionValue("-format")` → exit 1, stdout empty); read each input (same missing/unknown/truncated error mapping; exact path); decode header/image via `decode` with default options (17×13 tiny; acceptable; alternatively a future header-only path). Determine `%m` = `image.header().magick` ("PNG"/"JPEG"/"PPM"), `%w`/`%h` = columns/rows, `%[colorspace]` = display name (`SRGB` → `sRGB`, `Gray` → `Gray`, `RGB` → `RGB`, `CMYK` → `CMYK`), `%z` = `image.depth().bits()` (8 for 8-bit PNG, 16 for 16-bit PNG).
   2. Substitute format: scan chars; `%m`, `%w`, `%h`, `%z` simple tokens; `%[colorspace]` exact; `%w` followed by literal `x` is fine (`%wx%h` → `<w>x<h>`); unknown `%...` left literal or error? Define: `%[unknown]` → error provisional; tests only use known. Print for each input with `print!` **no trailing newline**; exit 0, stderr empty. No files created.
 - `--help` → print `help_text()`, exit 0; `--version` → print version line, exit 0.
 - Never read stdin; never create temp files in cwd; do not canonicalise paths.
@@ -728,7 +889,7 @@ Expected: help masked equality and message byte assertions pass.
   - `png-rgba@q16/image.png out.ppm` → exit 0, stdout/stderr empty, `out.ppm` exists, no other files; bytes start `P6\n17 13\n255\n`.
   - `png-rgba@q16/image.png -resize 50% out.png` → 0, `out.png` exists; not required pixel-exact here (Task 13 gate asserts), but assert file exists and no extra files.
   - `png-gray@q16/image.png out.png`, `png-palette@q16/image.png out.png`, `jpeg-q95@q16/image.jpg out.ppm`, `jpeg-progressive@q16/image.jpg out.png`, `jpeg-420@q16/image.jpg -resize 64x64 out.png` → exit 0, only expected output.
-  - `identify -format "%m %wx%h %[colorspace] %z" <png-rgb@q8>` → stdout exactly `PNG 17x13 sRGB 8` (17 bytes, no newline), exit 0; `<png-rgb@q16>` → `PNG 17x13 sRGB 16` (18 bytes); `<png-rgb@q16-hdri>` → `PNG 17x13 sRGB 16`.
+  - `identify -format "%m %wx%h %[colorspace] %z" <png-rgb@q8>` → stdout exactly `PNG 17x13 sRGB 8` (**16 bytes**, no newline), exit 0; `<png-rgb@q16>` → `PNG 17x13 sRGB 16` (**17 bytes**); `<png-rgb@q16-hdri>` → `PNG 17x13 sRGB 16` (17 bytes).
 - Errors (cwd temp empty):
   - `missing.png out.png` → exit 1, stdout empty, stderr exactly `magick: unable to open image 'missing.png': No such file or directory @ error/blob.c/OpenBlob/3759.\n`, no files.
   - `-bogus` → exit 1, stderr exactly `magick: invalid argument for option -bogus @ error/magick-cli.c/MagickImageCommand/1420.\n`, stdout masked equals `help_masked.txt` (reuse helper/masking in test; verify 18 180 bytes after masking), no files.
@@ -808,9 +969,9 @@ set -euo pipefail
 - Keep the script offline (no Docker/network), store fake scripts under `$TMP/bin`, clean up.
 
 **`.github/workflows/ci.yml` changes:**
-- In `check` job: install `cmake` and `nasm` (apt) before build/tests so the turbojpeg C build works; keep existing tests/fmt/clippy/deny/replay/validate steps unchanged.
-- New job `phase2` (blocking): `runs-on: ubuntu-latest`; checkout; install pinned Rust 1.100.1 with rustfmt/clippy; apt install `cmake nasm`; run `bash harness/scripts/phase2_gate.sh`; run `bash harness/scripts/phase2_gate_selftest.sh`; upload reports artifact optional.
-- New job `phase2-extended` (`continue-on-error: true`, non-blocking initially): checkout; toolchain; apt `cmake nasm`; run `bash harness/scripts/phase2_gate.sh --extended` (only q8/q16-hdri for `png-basic`, `identify`, `errors`; no `jpeg-basic`).
+- In `check` job: install `cmake nasm gcc make` (apt, `sudo apt-get update && sudo apt-get install -y cmake nasm gcc make`) before build/tests so the turbojpeg C build works; keep existing tests/fmt/clippy/deny/replay/validate steps unchanged.
+- New job `phase2` (blocking): `runs-on: ubuntu-latest`; checkout; install pinned Rust 1.100.1 with rustfmt/clippy; `sudo apt-get update && sudo apt-get install -y cmake nasm gcc make`; run `bash harness/scripts/phase2_gate.sh`; run `bash harness/scripts/phase2_gate_selftest.sh`; upload reports artifact optional.
+- New job `phase2-extended` (`continue-on-error: true`, non-blocking initially): checkout; toolchain; `sudo apt-get update && sudo apt-get install -y cmake nasm gcc make`; run `bash harness/scripts/phase2_gate.sh --extended` (only q8/q16-hdri for `png-basic`, `identify`, `errors`; no `jpeg-basic`).
 - Do not weaken existing jobs; keep explicit exit-code assertions.
 
 **Verification:**
@@ -852,7 +1013,7 @@ Expected: exit 0 for all three; any changed committed `fixtures.json` fails the 
    - `jpeg-basic --config q16`
    - `identify --config q8`, `--config q16`, `--config q16-hdri`
    Each must exit 0 and contain only Pass verdicts for the selected config; abort otherwise.
-3. Build `/tmp/phase2-results.json` (`Vec<VerifiedResult>` JSON, field names per `harness/src/coverage.rs` serde definitions: check exact fields — `feature`, `kind`, `variant`, `config`, `fixture_id`, `verdict: "pass"`, `sha256_checked: true` or whatever `VerifiedResult` serialises; inspect `coverage.rs` struct before writing the script) from the reports:
+3. Build `/tmp/phase2-results.json` (`Vec<VerifiedResult>` JSON; **exact fields per `harness/src/coverage.rs` `VerifiedResult`: `feature`, `fixture_id`, `config`, `variant`, `verdict: {"type":"pass"}`, `sha256_checked: true` — there is NO `kind` field, and `Verdict::Pass` serialises as `{"type":"pass"}`**; `config` uses `"q8"`/`"q16"`/`"q16-hdri"`) from the reports:
    - `png-basic` cases → `feature: "PNG*"`, `variant: "decode"`, `config: "q16"`, each passing `case.id`;
    - `jpeg-basic` cases → `feature: "JPEG*"`, `variant: "decode"`, `config: "q16"`;
    - `identify` cases → `feature: "-identify"`, `variant: "invoke"`, `config` per report (`q8`/`q16`/`q16-hdri`), `case.id`.
@@ -915,7 +1076,7 @@ Expected: script prints `529 entries, 2 partial, 1 diff_validated`; coverage tes
 
 **Benchmarks (criterion 0.5.1, deterministic LCG synthetic images in memory):**
 - `decode_encode.rs`: bench functions `decode_png`, `encode_png`, `decode_jpeg`, `encode_jpeg`; sizes `1920x1080` and `4000x4000` RGB (U16 / 8-bit as appropriate; PNG decode from encoded PNG bytes generated once before timing; JPEG decode from `turbojpeg`-encoded bytes at quality 90; encode RGB image). Use `criterion_group!`/`criterion_main!`; `black_box` outputs to prevent optimization elision.
-- `resize.rs`: `resize_lanczos_50pct` on 1920×1080→960×540 and 4000×4000→2000×2000 RGBA U16 (pre-filled deterministic pattern); `colorspace_gray` on 1920×1080 RGB U16.
+- `resize.rs`: **`resize_im_50pct`** (name reflects IM filter selection — Mitchell on RGBA/alpha/upscale, Lanczos on RGB downscale — not hardcoded "lanczos") on 1920×1080→960×540 and 4000×4000→2000×2000 RGBA U16 (pre-filled deterministic pattern; Mitchell selected), plus optionally `resize_im_50pct_rgb` on RGB U16 (Lanczos); `colorspace_gray` on 1920×1080 RGB U16.
 - Bench IDs match spec §10; keep memory reasonable (4000×4000 RGBA U16 = 128 MB, one at a time; drop between benches).
 
 **Regression tests:**
@@ -931,7 +1092,7 @@ Expected: script prints `529 entries, 2 partial, 1 diff_validated`; coverage tes
 
 **`bench/phase2_ref_ratio.sh`:** usage `bench/phase2_ref_ratio.sh <candidate-binary> <input-image> <operations...>`; reads q16 reference digest from `docker/pin/digests.txt`; verifies candidate exists; runs candidate with `/usr/bin/time -v` (captures `Elapsed (wall clock) time` and `Maximum resident set size`); runs `docker run --rm -v "$PWD:/work" -w /work <ref-digest> ...` with `/usr/bin/time -v`; prints ratio JSON (time ratio, RSS ratio) and appends/writes to `bench/baselines/phase2-<basename>.json` only when `--write-baseline` passed; exits 2 with clear message if Docker/digest unavailable (documented non-blocking, `workflow_dispatch` only).
 
-**Workflow `fuzz-bench.yml`:** add `crates/**` to `push`/`pull_request` path filters; add smoke-fuzz steps for `decode_png`, `decode_jpeg`, `cli_parse` (60 s, timeout 5) after existing targets; add product bench step (fast `--warm-up-time 1 --measurement-time 2`) for `-p magick-coders -p magick-ops` or extend `bench-compile` to `cargo bench --no-run`; keep existing jobs.
+**Workflow `fuzz-bench.yml`:** add `crates/**` to `push`/`pull_request` path filters; **install the native build tools in ALL jobs that compile product crates — `fuzz-smoke`, `bench`, `bench-compile` — before any cargo build**: `sudo apt-get update && sudo apt-get install -y cmake nasm gcc make` (same for the new smoke-fuzz steps; `require-simd` fails without `nasm`, and `fuzz/` now depends on product crates that build `turbojpeg-sys`)**; add smoke-fuzz steps for `decode_png`, `decode_jpeg`, `cli_parse` (60 s, timeout 5) after existing targets; add product bench step (fast `--warm-up-time 1 --measurement-time 2`) for `-p magick-coders -p magick-ops` or extend `bench-compile` to `cargo bench --no-run`; keep existing jobs.
 
 **`bench/README.md`:** new "Phase 2 product benchmarks" table (bench ids, inputs), "Phase 2 fuzz targets" table, malformed regression tests, `phase2_ref_ratio.sh` usage (Docker optional, non-blocking, baseline policy >10 % signal), CI coverage.
 
@@ -980,7 +1141,7 @@ Expected: tests pass; benches compile and smoke-run; fuzz targets build (if nigh
   done
   cargo run --locked -p magick-harness -- validate --suites suites
   ```
-  Note: `record` requires suite directory with `suite.json` in place; do this in the follow-up branch/commit, then commit `suites/phase2-extra/recorded/**`; do not hand-edit recordings. The existing `record-suites.yml` workflow must be extended (workflow_dispatch) to loop over `phase2-extra`; requires GHCR login (already present in the workflow) and repository secret/token context.
+  Note: `record` requires suite directory with `suite.json` in place; do this in the follow-up branch/commit, then commit `suites/phase2-extra/recorded/**`; do not hand-edit recordings. The existing `record-suites.yml` workflow must be extended (workflow_dispatch) to loop over `phase2-extra`; requires GHCR login (already present in the workflow) and repository secret/token context. For error-case additions, only a truncated **progressive** JPEG (`expected_exit: 1`) is compatible with IM; never add a baseline-truncated JPEG expecting IM's `exit 0` (product is strict, spec §11).
 - Follow-up obligations when recording lands: update CI `validate` assertion from `5 suite(s), 45 case(s)` to the new count explicitly; update `docs/phase2-status.md` and coverage promotions using real reports per ruling E; map JPEG encode variant properly (`variant: "encode"` case override) so `JPEG*` can eventually reach `diff-validé`; re-run resize vectors if new resize cases are added (ruling F 0-diff).
 
 **`harness/scripts/phase2_record_extra.sh`:** `set -euo pipefail`, checks `docker` and GHCR login (e.g. `docker pull "$(awk ... docker/pin/digests.txt)"` or clear error if unauthenticated), refuses to run if `suites/phase2-extra/suite.json` does not exist (created in follow-up), records q8/q16/q16-hdri with `--engine ref`, validates; must not fabricate or alter recordings.
@@ -1002,12 +1163,13 @@ Expected: `validated 5 suite(s), 45 case(s)`, `DOC_OK`, `suites/` untouched.
 
 | Decision | Status / source |
 |---|---|
-| Exact resize kernel/alpha/rounding strategy (Lanczos weights, edge extension, pass order/intermediate quantization, alpha premultiplication vs independent/weighted) | **Spike in progress** (ruling F; research-vertical-slice §0/§2.3, research-core-model D6/§9.6). Task 9 is vector-driven and requires 0-diff; implementer must select from vectors, not intuition. |
+| Exact resize kernel/alpha/rounding strategy | **Resolved by spike** `.superpowers/sdd/2026-12-19-phase2-core/spike-resize.md` (Mitchell default on PseudoClass/alpha/upscale, Lanczos SincFast×SincFast otherwise; vertical-then-horizontal except x_factor > 1.15·y_factor; truncated-window density normalization; alpha-weighted colour `Σ(w·a·v)/Σ(w·a)` + separate alpha; intermediate u16 ClampToQuantum; prototypes 0/252 and 0/9408). Remaining open: palette-without-alpha downscale `PseudoClass` vs Direct (P2 sub-lot, out of gate); q8/q16-hdri formulas out of Phase 2 Q16 semantics. |
+| JPEG encode defaults/subsampling/FASTDCT | **Resolved by spike** `.superpowers/sdd/2026-12-19-phase2-core/spike-jpeg-turbojpeg.md` (optimize=1, 4:4:4 if q>=90 else 4:2:0, FASTDCT=1 if q<=90 else 0; byte-identical IM; raw API; CMYK TJ inverted and `round(C*K/255)`). Remaining: actual new recorded JPEG-encode fixtures (Task 16, non-blocking). |
 | Default `PixelIntensityMethod::Undefined` coefficients for `-colorspace Gray` | Open — must be confirmed by a recorded case (Task 16), not guessed; centralized in `magick-core::convert` (research-core-model §9). |
 | IM `alpha_trait` ↔ `PixelTrait` mapping | Deferred to Phase 3 ABI (`magick-abi`); explicit `AlphaTrait` in core avoids propagating ambiguity (research-core-model §9.4). |
 | Sequence semantics: `iterations = 0` (infinite vs once), `start_loop`, `delay` ticks | Deferred with GIF (ruling H); model stores per-frame fields; to validate on `gif-3frame` when GIF lands (research-core-model §9.11). |
 | Metadata differential comparison (`ComparisonMode::Metadata`) and structured EXIF | Deferred to P2 sub-lot after the gate; `-strip` observability under current comparators is limited (spec §8.4, §11; research-core-model D8). |
-| JPEG encode exactness vs IM (default subsampling 4:2:0, progressive, quant tables, quality default 92) | Implemented with centralized defaults but **not diff-validated** until new recorded cases (Task 16); ruling B mandates same libjpeg-turbo 3.1.0 engine. |
+| JPEG encode parity vs IM | Defaults resolved by spike (optimize=1, 4:4:4 if q>=90 else 4:2:0, FASTDCT=1 if q<=90 else 0; raw API; byte-identical IM on q50..q98 and sampling variants). **Not diff-validated** in the harness until new recorded cases (Task 16); ruling B mandates same libjpeg-turbo 3.1.0 engine. Known strict divergence: truncated baseline JPEG (product errors, IM exit 0 + warnings). |
 | `-colorspace`, `-depth`, `-strip`, `-quality` parity with IM | In scope, implemented, but coverage remains `not_implemented` until recorded cases (ruling D; research-vertical-slice §4.3). |
 | `png` crate version | Resolved in this spec: `png = "=0.18.1"` with harness `image` bump to `=0.25.10` (recommendation research-ecosystem §4.7/§5.1; vertical-slice mentioned `0.17.16` but the ecosystem report's dedup/limits rationale prevails). If the image bump breaks a Phase 1 harness test functionally, keep `0.25.6` and accept a `multiple-versions` warning rather than modify harness semantics. |
 | `fast_image_resize` as accelerator | Not used in the initial 16 tasks; re-evaluate only if its kernels are proven IM-equivalent by vectors (research-ecosystem §3.4/§6.5). |
