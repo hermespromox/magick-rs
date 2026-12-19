@@ -1029,9 +1029,13 @@ done
 - Vérifier après exécution que `suites/*/fixtures.json` n'a pas été modifié
   (toute divergence écrit une fixture `open`).
 - Gate étendu (non bloquant initial) : mêmes commandes avec `--config q8` et
-  `--config q16-hdri` sur `png-basic` (5/5), `identify` (1/1), `errors` (4/4).
-  **Ne pas lancer `jpeg-basic` hors q16 en CI** (échec attendu sur
-  `jpeg-420-resize64`).
+  `--config q16-hdri` sur `png-basic`, `identify` (1/1), `errors` (4/4).
+  Exception vérifiée : en `q8`, `png-rgba-resize50@q8` diverge de ≤1 canal
+  (41 canaux à ±1) car IM Q8 arrondit les intermédiaires de resize sur la
+  grille u8 alors que le candidat unique Q16 les arrondit en u16 (ruling A) ;
+  le gate étendu q8 exécute donc les 4 autres cas PNG (filtres par `case_id`,
+  1/1 chacun) et `q16-hdri` exécute les 5/5. **Ne pas lancer `jpeg-basic` hors
+  q16 en CI** (échec attendu sur `jpeg-420-resize64`).
 - `mrs-harness validate --suites suites` doit toujours afficher
   `validated 5 suite(s), 45 case(s)`.
 - Tests négatifs (sur **copies temporaires** de suites, jamais sur les suites

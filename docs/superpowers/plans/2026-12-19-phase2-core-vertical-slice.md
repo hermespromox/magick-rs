@@ -953,7 +953,7 @@ set -euo pipefail
   - Exit non-zero on any assertion; never `|| true`.
 - Assert `git status --porcelain -- 'suites/*/fixtures.json'` is empty or snapshot unchanged (fail if any suite `fixtures.json` changed).
 - Validate: run `cargo run --locked -p magick-harness -- validate --suites suites`; assert output contains exactly `validated 5 suite(s), 45 case(s)`.
-- If `--extended`: for `s:expected` `png-basic:5 identify:1 errors:4`, for configs `q8 q16-hdri`: same compare + JSON assertions (`passed == expected`, zeros). **Never run `jpeg-basic` on q8/q16-hdri** (documented q16-only; jpeg-420-resize64 diverges ≤1). Extended checks exit nonzero on failure; the CI job sets `continue-on-error: true` (non-blocking initially).
+- If `--extended`: `png-basic` on `q16-hdri` (5/5) plus the four non-resize PNG cases on `q8` (filtered: `png-rgba-to-ppm`, `png-gray-to-png`, `png-rgba-to-png`, `png-palette-to-png`, 1/1 each — a Q16 candidate cannot byte-match IM Q8 resize intermediates, ≤1 difference, see spec §8.2/ruling A); `identify:1` and `errors:4` on `q8` and `q16-hdri`. Same compare + JSON assertions (`passed == expected`, zeros). **Never run `jpeg-basic` on q8/q16-hdri** (documented q16-only; jpeg-420-resize64 diverges ≤1). Extended checks exit nonzero on failure; the CI job sets `continue-on-error: true` (non-blocking initially).
 - Reports written to `mktemp -d` (outside repo, e.g. `${TMPDIR:-/tmp}`), cleaned via trap. No files in `suites/` or repo.
 
 **`harness/scripts/phase2_gate_selftest.sh` specification (negative tests, temp suites only):**
