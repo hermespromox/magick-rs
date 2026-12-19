@@ -21,10 +21,11 @@ T1 ─► T2 ─► T3 ─► T4
  ├─► T5/T7 (deps png/turbojpeg; core via T3)
  T2,T3 ──────────► T11 (shared parsers in magick-core; no T10 dependency)
  T5,T6,T7 ─► T9 ─► T12
+ T6 ─► T8 ─► T12
  T10 ────────────► T12
  T11 ────────────► T12
  T12 ─► T13 ─► T14
- T5..T10 ─► T15
+ T5..T10 ─► T15 ; T11 ─► T15 (cli_parse)
  T12 ─► T16 (non bloquante, GHCR requis)
 ```
 
@@ -392,13 +393,13 @@ Expected: all green.
 **Goal:** Encode `Image` to PNG (colour type and bit depth derived from model) and to PPM P6 8-bit (exact header), plus P5/P6 decode for internal tests/hints.
 
 **Files:**
-- Modify: `crates/magick-coders/src/{lib.rs, png.rs, ppm.rs, error.rs}` (add `CoderError::UnsupportedFormat { format: String }` to `error.rs`)
+- Modify: `crates/magick-coders/src/{lib.rs, png.rs, ppm.rs, error.rs}` (use the `CoderError::UnsupportedFormat { format: String }` variant already declared in Task 5 — do not add a duplicate)
 - Create: `crates/magick-coders/tests/encode.rs`
 
 **Interfaces:**
 ```rust
-pub struct EncodeOptions { pub quality: Option<u8>, pub strip: bool }
-impl Default for EncodeOptions; // strip: false, quality: None
+pub struct EncodeOptions { pub quality: Option<u8>, pub strip: bool, pub progressive: bool }
+impl Default for EncodeOptions; // strip: false, quality: None, progressive: false
 pub fn encode(image: &magick_core::Image, format: &str, opts: &EncodeOptions) -> Result<Vec<u8>, CoderError>;
 pub fn encode_png(image: &magick_core::Image, opts: &EncodeOptions) -> Result<Vec<u8>, CoderError>;
 pub fn encode_ppm(image: &magick_core::Image, opts: &EncodeOptions) -> Result<Vec<u8>, CoderError>;
@@ -494,7 +495,7 @@ Implementation (facts from `spike-jpeg-turbojpeg.md`, verified 0/663 on all 3 fi
   - `corpus/synthetic/jpeg-progressive@q16/image.jpg` decoded MUST equal `suites/jpeg-basic/recorded/jpeg-progressive-to-png@q16/out.png` decoded by `decode` (RGB U16), exact.
   - `jpeg-420@q16`: decode must equal IM `ppm:-`; assert against the same fixture parity path once a recorded direct PPM exists or compare against decoded `jpeg-420-resize64` only after Task 9; at minimum assert decode of 17×13 fixture succeeds and has 4:2:0 subsamp header. (Spike verified 0/663.)
   - Any sample difference fails the task: no tolerance; investigate options (defaults ISLOW + fancy upsampling, no fast upsample, no scaling factor).
-- **CMYK unit test:** `cmyk_tj_to_srgb(0,0,0,0)=[255,255,255]`, `(255,255,255,255)=[0,0,0]`, and a sampling case where `floor(c*k/255)` differs from rounded `(c*k+127)/255` to assert rounding; core CMYK inversion `C_im = 255 - C_tj` tested. (Encoding YCCK is out of gate scope; no fabricated fixture.)
+- **CMYK unit test:** helper takes **TurboJPEG-convention** CMYK (inverted vs IM: TJ 255 = no ink ⇒ white). Vectors: `cmyk_tj_to_srgb(255,255,255,255)=[255,255,255]`, `(0,0,0,0)=[0,0,0]` (matches `round(C_tj * K_tj / 255)`), plus a sampling case where `floor(c*k/255)` differs from rounded `(c*k+127)/255` to assert rounding; core CMYK inversion `C_im = 255 - C_tj` tested. (Encoding YCCK is out of gate scope; no fabricated fixture.)
 - Negative: **strict/truncated** — truncate a valid baseline JPEG at 50% → `Err` (no panic); truncate progressive at 50% → `Err`; `read_header` may succeed but decode must fail; random bytes with JPEG magic → `Err` no panic; `Limits::with_dimensions(8, 8)` on 17×13 JPEG → `CoderError::Limit(DimensionLimitExceeded)`; `Limits::with_memory(32)` → `Limit(AllocationLimitExceeded)`.
 - Malformed sweep: 100 deterministic arbitrary buffers prefixed with `FF D8 FF` → `Err` no panic.
 - Document in code/test comment: IM accepts truncated baseline with exit 0 + warnings while product is strict (known divergence, spec §11; never add a baseline-truncated `expected_exit: 0` fixture).
@@ -533,7 +534,9 @@ pub(crate) fn jpeg_params(quality: u8) -> (i32 /*subsamp*/, i32 /*fastdct*/, i32
   ```rust
   use turbojpeg::raw;
   let quality = opts.quality.unwrap_or(92);
-  assert!((1..=100).contains(&quality));
+  if !(1..=100).contains(&quality) {
+      return Err(CoderError::InvalidQuality { quality }); // library API returns Err, never panics
+  }
   let (subsamp, fastdct) = if quality >= 90 {
       (raw::TJSAMP_TJSAMP_444 as i32, 0)
   } else {
@@ -561,7 +564,7 @@ pub(crate) fn jpeg_params(quality: u8) -> (i32 /*subsamp*/, i32 /*fastdct*/, i32
   Type pitfalls: `TJPARAM_*` are `u32` in bindings but `tj3Set` takes `i32`; `tj3Compress8` length is `u64` (not `usize`); `tj3Free` takes `*mut c_void`; always destroy the handle (RAII guard to avoid leaks on error). For Gray input use `TJPF_GRAY` and pitch `w`; for RGB/RGBA input produce interleaved RGB8 buffer (alpha dropped; if `Premultiplied`, disassociate first).
 - Inputs: `SRGB`/`RGB` (with or without alpha), `Gray`/`LinearGray` (`TJPF_GRAY`), `CMYK` → `UnsupportedColorspace` in Phase 2 (YCCK byte-parity untested). F32/U16 → U8 via `quantize::normalized_to_u8` / `quantize::u16_to_u8`. **Exact Q16→U8 = IM `ScaleQuantumToChar(q)=((q+128)-((q+128)>>8))>>8`**; verified exhaustively equal to `floor((q+128)/257)` **and** to `round_half_away(q*255/65535)` for all 65536 values — implement `quantize::scale_quantum_to_char(q: u16) -> u8` with the IM formula and make `u16_to_u8` delegate to it (so PNG/JPEG/ops share one rule).
 - Read rows via `read_row`/`for_each_row`; encode into memory; map `turbojpeg`/raw errors to `CoderError::InvalidData { format: "JPEG", detail }` / `Core`.
-- `EncodeOptions::quality`: CLI passes `Some(header.quality)` only if `-quality` was set, else `None` → 92. `EncodeOptions` gains `pub progressive: bool` default `false` (Phase 2 CLI doesn't expose `-interlace JPEG`).
+- `EncodeOptions::quality`: CLI passes `Some(header.quality)` only if `-quality` was set, else `None` → 92. `progressive` (already a field in Task 6) defaults to `false` (Phase 2 CLI doesn't expose `-interlace JPEG`).
 
 **Tests (`tests/jpeg_encode.rs`):**
 - Roundtrip: encode synthetic RGB 17×13 quality 92, decode via own decoder; dims match, colorspace RGB; JPEG magic `FF D8 FF` and EOI `FF D9`.
@@ -746,7 +749,7 @@ pub fn depth(image: &magick_core::Image, depth: magick_core::Depth) -> Result<ma
 pub fn strip(image: &magick_core::Image) -> magick_core::Image; // metadata.strip()
 pub fn set_quality(image: &magick_core::Image, quality: u8) -> Result<magick_core::Image, magick_core::Error>; // 1..=100, sets header.quality
 ```
-- **No `parse_colorspace` in `magick-ops`**: parsing lives in `magick-core` (Task 2: `magick_core::{parse_colorspace, parse_depth, parse_quality}`), shared by `magick-ops` and `magick-cli`. `magick-ops` receives typed `Colorspace`/`Depth`/`u8`.
+- **No `parse_colorspace` in `magick-ops`**: parsing lives in `magick-core` (Task 2: `magick_core::{parse_colorspace, parse_depth, parse_quality}`), defined in `magick-core` and consumed by `magick-cli`. `magick-ops` receives typed `Colorspace`/`Depth`/`u8`.
 - `colorspace`: uses `Image::transform_colorspace` (clone then transform, or mutate clone); Gray→RGB replicates gray; RGB→Gray uses `PixelIntensityMethod::Undefined` centralized rule (documented pending Task 16 parity); CMYK conversions per spec §4.9 without ICC. Preserve alpha trait where valid (Gray+alpha ↔ RGBA etc. via `Pixel`); metadata retained (`magick` changes only at encode time).
 - `depth` (**frozen behavior**): clone image; requantise samples to target depth in current storage format **and** set header depth via `Image::set_depth`. Formula for U16 storage: `norm = f64::from(q)/65535`; `d = normalized_to_depth(norm, depth)`; `q' = round_half_away(d * 65535 / ((1<<depth.bits())-1))`; this makes `-depth 8` values exact 8-bit multiples of 257 and `-depth 16` identity on those values. **F32 storage:** clamp finite values to `[0,1]`, `NaN → 0.0`, `+Inf → 1.0`, `-Inf → 0.0`, quantize to depth lattice `d / ((1<<bits)-1)` and store as `f32` (documented: F32 `-depth` IM parity unverified — no HDRI recording in Phase 2). U8 storage: quantize to target depth levels within 0..255 (if depth > 8 in U8 storage, values remain 8-bit lattice; `Depth` metadata still set; prefer storing via U16 path only in Q16 candidate). `-depth` never changes `SampleFormat` (storage stays U16 in Q16 candidate; output encoder chooses bit depth from `header.depth`).
 - `strip`: clone + `metadata.strip()` (profiles + properties cleared, artifacts retained); pixels unchanged.
