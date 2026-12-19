@@ -307,6 +307,14 @@ impl ImageHeader {
     }
 }
 
+#[cfg(test)]
+impl ImageHeader {
+    /// Test-only hook to install a custom channel map (non-layout channels).
+    pub(crate) fn set_channel_map_for_test(&mut self, channel_map: ChannelMap) {
+        self.channel_map = channel_map;
+    }
+}
+
 /// Validates I1, I2, I3, I4–I7, I8 and I12 using only the header and limits.
 fn validate_header_layout(header: &ImageHeader, limits: &Limits) -> Result<(), Error> {
     // I1: positive dimensions.
