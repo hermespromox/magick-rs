@@ -52,6 +52,7 @@ pub struct CoverageEntry {
 /// Result evidence supplied by a differential comparison run.
 #[derive(Serialize, Deserialize, PartialEq, Eq, Clone, Debug)]
 pub struct VerifiedResult {
+    pub feature: String,
     pub fixture_id: String,
     pub config: Config,
     pub variant: String,
@@ -129,7 +130,8 @@ fn has_passing_result(
         return false;
     };
     results.iter().any(|result| {
-        result.config == config
+        result.feature == entry.feature
+            && result.config == config
             && result.variant == variant
             && result.verdict == Verdict::Pass
             && result.sha256_checked
@@ -168,10 +170,15 @@ pub fn record_fixture_ids(entries: &mut [CoverageEntry], results: &[VerifiedResu
             if result.verdict != Verdict::Pass || !result.sha256_checked {
                 continue;
             }
-            if !ALL_CONFIGS.contains(&result.config) || !entry.variants.contains(&result.variant) {
+            if result.feature != entry.feature
+                || !ALL_CONFIGS.contains(&result.config)
+                || !entry.variants.contains(&result.variant)
+            {
                 continue;
             }
-            let config_coverage = entry.configs.entry(result.config).or_default();
+            let Some(config_coverage) = entry.configs.get_mut(&result.config) else {
+                continue;
+            };
             config_coverage.fixture_ids.push(result.fixture_id.clone());
         }
         for config_coverage in entry.configs.values_mut() {

@@ -36,7 +36,12 @@ fn entry() -> CoverageEntry {
     }
 }
 fn pass(c: Config, v: &str) -> VerifiedResult {
+    pass_for("PNG", c, v)
+}
+
+fn pass_for(feature: &str, c: Config, v: &str) -> VerifiedResult {
     VerifiedResult {
+        feature: feature.to_string(),
         fixture_id: format!("{v}@{}", c.as_str()),
         config: c,
         variant: v.to_string(),
@@ -131,6 +136,7 @@ fn record_fixture_ids_only_valid_pass_sorted_and_deduplicated() {
             ..pass(Config::Q16, "encode")
         },
         VerifiedResult {
+            feature: "PNG".into(),
             fixture_id: "foreign@q16".into(),
             config: Config::Q16,
             variant: "unrelated".into(),
@@ -146,6 +152,59 @@ fn record_fixture_ids_only_valid_pass_sorted_and_deduplicated() {
     assert!(e[0].configs[&Config::Q16].fixture_ids.is_empty());
     assert!(e[0].configs[&Config::Q16Hdri].fixture_ids.is_empty());
     assert_eq!(e[0].status, Status::NotImplemented);
+}
+
+#[test]
+fn features_with_same_variants_are_isolated() {
+    let mut e = build_coverage(&[format("PNG", "rw-"), format("JPEG", "rw-")], &[]);
+    let r = all_passes(); // all carry feature = "PNG"
+
+    record_fixture_ids(&mut e, &r);
+    update_from_results(&mut e, &r);
+
+    assert_eq!(e[0].feature, "PNG");
+    assert_eq!(e[0].status, Status::DiffValidated);
+    for config in [Config::Q8, Config::Q16, Config::Q16Hdri] {
+        assert_eq!(
+            e[0].configs[&config].fixture_ids,
+            vec![
+                format!("decode@{}", config.as_str()),
+                format!("encode@{}", config.as_str())
+            ]
+        );
+    }
+
+    assert_eq!(e[1].feature, "JPEG");
+    assert_eq!(e[1].status, Status::NotImplemented);
+    assert!(e[1]
+        .configs
+        .values()
+        .all(|config| config.fixture_ids.is_empty()));
+    assert!(validate_coverage(&e, &r).is_ok());
+
+    // A JPEG-feature result only affects JPEG.
+    let jpeg_results = all_passes()
+        .into_iter()
+        .map(|mut result| {
+            result.feature = "JPEG".into();
+            result
+        })
+        .collect::<Vec<_>>();
+    record_fixture_ids(&mut e, &jpeg_results);
+    update_from_results(&mut e, &jpeg_results);
+    assert_eq!(e[1].status, Status::DiffValidated);
+}
+
+#[test]
+fn record_fixture_ids_skips_missing_config_instead_of_creating_it() {
+    let mut e = build_coverage(&[format("PNG", "rw-")], &[]);
+    e[0].configs.remove(&Config::Q16);
+    let r = all_passes();
+    record_fixture_ids(&mut e, &r);
+    assert!(!e[0].configs.contains_key(&Config::Q16));
+    assert!(e[0].configs[&Config::Q8]
+        .fixture_ids
+        .contains(&"decode@q8".to_string()));
 }
 
 #[test]
@@ -416,7 +475,7 @@ fn coverage_gen_cli_init_and_apply() {
         &formats_path,
         &magick_harness::inventory::FormatsFile {
             provenance: provenance.clone(),
-            formats: vec![format("PNG", "rw-")],
+            formats: vec![format("PNG", "rw-"), format("JPEG", "rw-")],
         },
     );
     write_json(
@@ -444,7 +503,7 @@ fn coverage_gen_cli_init_and_apply() {
 
     let file: CoverageFile =
         serde_json::from_str(&fs::read_to_string(&coverage_path).unwrap()).unwrap();
-    assert_eq!(file.entries.len(), 2);
+    assert_eq!(file.entries.len(), 3);
     assert!(file
         .entries
         .iter()
@@ -454,8 +513,8 @@ fn coverage_gen_cli_init_and_apply() {
         .values()
         .all(|c| c.fixture_ids.is_empty()));
 
-    // Applying an incomplete report records the valid fixture id, yields
-    // Partial and succeeds.
+    // Applying an incomplete report records the valid fixture id for PNG only,
+    // yields Partial and leaves JPEG and the command untouched.
     let partial_report = dir.path().join("partial.json");
     write_json(&partial_report, &vec![pass(Config::Q16, "decode")]);
     let status = Command::new(bin)
@@ -485,9 +544,14 @@ fn coverage_gen_cli_init_and_apply() {
         .configs
         .values()
         .all(|c| c.fixture_ids.is_empty()));
+    assert_eq!(file.entries[2].status, Status::NotImplemented);
+    assert!(file.entries[2]
+        .configs
+        .values()
+        .all(|c| c.fixture_ids.is_empty()));
 
-    // A complete all-configs/all-variants report records every fixture id and
-    // promotes to DiffValidated.
+    // A complete all-configs/all-variants report for PNG records every PNG
+    // fixture id and promotes PNG only; JPEG stays NotImplemented.
     let full_report = dir.path().join("full.json");
     write_json(&full_report, &all_passes());
     let status = Command::new(bin)
@@ -515,6 +579,11 @@ fn coverage_gen_cli_init_and_apply() {
     }
     assert_eq!(file.entries[1].status, Status::NotImplemented);
     assert!(file.entries[1]
+        .configs
+        .values()
+        .all(|c| c.fixture_ids.is_empty()));
+    assert_eq!(file.entries[2].status, Status::NotImplemented);
+    assert!(file.entries[2]
         .configs
         .values()
         .all(|c| c.fixture_ids.is_empty()));
