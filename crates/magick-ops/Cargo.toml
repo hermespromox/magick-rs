@@ -16,3 +16,7 @@ thiserror.workspace = true
 [dev-dependencies]
 criterion.workspace = true
 magick-coders = { path = "../magick-coders" }
+
+[[bench]]
+name = "resize"
+harness = false

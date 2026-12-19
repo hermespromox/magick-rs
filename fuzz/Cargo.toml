@@ -10,6 +10,9 @@ cargo-fuzz = true
 [dependencies]
 libfuzzer-sys = "=0.4.9"
 magick-harness = { path = "../harness" }
+magick-core = { path = "../crates/magick-core" }
+magick-coders = { path = "../crates/magick-coders" }
+magick-cli = { path = "../crates/magick-cli" }
 
 [[bin]]
 name = "inventory_ast"
@@ -35,6 +38,27 @@ bench = false
 [[bin]]
 name = "compare_rasters"
 path = "fuzz_targets/compare_rasters.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decode_png"
+path = "fuzz_targets/decode_png.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decode_jpeg"
+path = "fuzz_targets/decode_jpeg.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cli_parse"
+path = "fuzz_targets/cli_parse.rs"
 test = false
 doc = false
 bench = false
