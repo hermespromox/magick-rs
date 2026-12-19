@@ -3,6 +3,7 @@ name: Fuzz and Bench
 on:
   push:
     paths:
+      - "crates/**"
       - "harness/src/**"
       - "harness/benches/**"
       - "harness/tests/bench_smoke.rs"
@@ -14,6 +15,7 @@ on:
       - ".github/workflows/fuzz-bench.yml"
   pull_request:
     paths:
+      - "crates/**"
       - "harness/src/**"
       - "harness/benches/**"
       - "harness/tests/bench_smoke.rs"
@@ -30,6 +32,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
+      - name: Install native build tools for libjpeg-turbo (turbojpeg-sys CMake build)
+        run: sudo apt-get update && sudo apt-get install -y cmake nasm gcc make
 
       - name: Install pinned nightly toolchain
         # Pinned nightly date used to build and run the fuzz targets.
@@ -67,11 +72,26 @@ jobs:
         working-directory: fuzz
         run: cargo +nightly-2026-12-18 fuzz run compare_rasters -- -max_total_time=60 -timeout=5
 
+      - name: Smoke-fuzz decode_png (60s, 5s input timeout)
+        working-directory: fuzz
+        run: cargo +nightly-2026-12-18 fuzz run decode_png -- -max_total_time=60 -timeout=5
+
+      - name: Smoke-fuzz decode_jpeg (60s, 5s input timeout)
+        working-directory: fuzz
+        run: cargo +nightly-2026-12-18 fuzz run decode_jpeg -- -max_total_time=60 -timeout=5
+
+      - name: Smoke-fuzz cli_parse (60s, 5s input timeout)
+        working-directory: fuzz
+        run: cargo +nightly-2026-12-18 fuzz run cli_parse -- -max_total_time=60 -timeout=5
+
   bench:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
+      - name: Install native build tools for libjpeg-turbo (turbojpeg-sys CMake build)
+        run: sudo apt-get update && sudo apt-get install -y cmake nasm gcc make
 
       - name: Install pinned toolchain (rust-toolchain.toml)
         run: |
@@ -85,6 +105,11 @@ jobs:
       - name: Run hash benchmark (warm-up 1s, measurement 2s)
         run: cargo bench --bench hash_bench -- --warm-up-time 1 --measurement-time 2
 
+      - name: Run Phase 2 product benchmarks smoke (warm-up 1s, measurement 2s, 10 samples)
+        run: |
+          cargo bench -p magick-coders --bench decode_encode -- --warm-up-time 1 --measurement-time 2 --sample-size 10
+          cargo bench -p magick-ops --bench resize -- --warm-up-time 1 --measurement-time 2 --sample-size 10
+
       - name: Upload criterion report
         uses: actions/upload-artifact@v4
         with:
@@ -97,6 +122,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
+      - name: Install native build tools for libjpeg-turbo (turbojpeg-sys CMake build)
+        run: sudo apt-get update && sudo apt-get install -y cmake nasm gcc make
 
       - name: Install pinned toolchain (rust-toolchain.toml)
         run: |

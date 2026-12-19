@@ -1,3 +1,5 @@
-//! Stub; Phase 2 implements the `magick` CLI.
+//! `magick` binary; parser/messages live in the library, pipeline in Task 12.
 
-fn main() {}
+fn main() {
+    std::process::exit(magick_cli::run());
+}

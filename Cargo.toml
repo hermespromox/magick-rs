@@ -16,4 +16,10 @@ sha2 = "=0.10.8"
 clap = { version = "=4.5.37", features = ["derive"] }
 anyhow = "=1.0.97"
 tempfile = "=3.19.1"
-image = { version = "=0.25.6", default-features = false, features = ["png", "jpeg", "gif", "tiff", "webp", "bmp", "pnm"] }
+image = { version = "=0.25.10", default-features = false, features = ["png", "jpeg", "gif", "tiff", "webp", "bmp", "pnm"] }
+png = "=0.18.1"
+# cmake = vendored C build of libjpeg-turbo 3.1.0; require-simd = fail loudly if nasm is missing
+turbojpeg = { version = "=1.6.0", default-features = false, features = ["cmake", "require-simd"] }
+turbojpeg-sys = "=1.2.0"
+thiserror = "=2.0.21"
+criterion = "=0.5.1"

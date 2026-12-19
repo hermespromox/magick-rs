@@ -20,6 +20,19 @@ jobs:
           rustup show
           cargo --version
 
+      - name: Install native build tools for libjpeg-turbo (turbojpeg-sys CMake build)
+        # turbojpeg uses default-features = false, features = ["cmake", "require-simd"];
+        # the vendored libjpeg-turbo build fails loudly without cmake/nasm/gcc/make.
+        run: sudo apt-get update && sudo apt-get install -y cmake nasm gcc make
+
+      - name: Build release CLI binaries
+        # Verify both release binaries build and are executable before the
+        # test/fmt/clippy/deny/replay/validate steps run unchanged.
+        run: |
+          cargo build --release --locked -p magick-cli --bin magick --bin magick-rs
+          test -x target/release/magick
+          test -x target/release/magick-rs
+
       - name: Test
         run: cargo test --workspace
 
@@ -62,6 +75,46 @@ jobs:
             echo "validate did not report 5 suite(s), 45 case(s)"
             exit 1
           }
+
+  phase2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned toolchain (rust-toolchain.toml)
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+          rustup show
+          cargo --version
+
+      - name: Install native build tools for libjpeg-turbo (turbojpeg-sys CMake build)
+        run: sudo apt-get update && sudo apt-get install -y cmake nasm gcc make
+
+      - name: Blocking q16 gate (explicit exit-code and JSON assertions)
+        run: bash harness/scripts/phase2_gate.sh
+
+      - name: Negative gate self-tests (temporary suites only)
+        run: bash harness/scripts/phase2_gate_selftest.sh
+
+  phase2-extended:
+    runs-on: ubuntu-latest
+    # Non-blocking initially: q8/q16-hdri checks on png-basic, identify and
+    # errors only; jpeg-basic is documented q16-only.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned toolchain (rust-toolchain.toml)
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+          rustup show
+          cargo --version
+
+      - name: Install native build tools for libjpeg-turbo (turbojpeg-sys CMake build)
+        run: sudo apt-get update && sudo apt-get install -y cmake nasm gcc make
+
+      - name: Extended q8/q16-hdri gate (non-blocking)
+        run: bash harness/scripts/phase2_gate.sh --extended
 
   docker:
     if: github.event_name == 'workflow_dispatch'

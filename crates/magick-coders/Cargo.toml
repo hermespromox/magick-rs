@@ -8,3 +8,17 @@ repository.workspace = true
 [lib]
 name = "magick_coders"
 path = "src/lib.rs"
+
+[dependencies]
+magick-core = { path = "../magick-core" }
+png.workspace = true
+turbojpeg.workspace = true
+turbojpeg-sys.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "decode_encode"
+harness = false

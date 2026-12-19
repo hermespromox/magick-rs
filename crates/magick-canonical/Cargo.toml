@@ -1,0 +1,13 @@
+[package]
+name = "magick-canonical"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "magick_canonical"
+path = "src/lib.rs"
+
+[dependencies]
+serde.workspace = true

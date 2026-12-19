@@ -38,6 +38,7 @@ name = "hash_bench"
 harness = false
 
 [dependencies]
+magick-canonical = { path = "../crates/magick-canonical" }
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
