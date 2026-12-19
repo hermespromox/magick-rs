@@ -99,8 +99,10 @@ L'inventaire est **généré**, jamais tapé à la main, et versionné en JSON :
 - `inventory/formats.json` — coders, formats, lectures/écritures, extensions ;
 - `inventory/symbols.json` — symboles exportés des bibliothèques
   (`nm -D` sur les `.so` Q8/Q16/Q16-HDRI) ;
-- `inventory/structs.json` — structures et enums publics extraits des headers
-  (`magick/*.h`), tailles et offsets par architecture ;
+- `inventory/structs.json` et `inventory/enums.json` — structures, unions,
+  enums publics extraits **via l'AST Clang** (`clang -Xclang -ast-dump=json`)
+  et les layouts (`clang -Xclang -fdump-record-layouts`), tailles, alignements
+  et offsets par architecture — aucun parsing textuel de headers ;
 - `inventory/coverage.json` — matrice fonctionnalité × statut
   (`non_implémenté` / `partiel` / `diff-validé`) ; seule une entrée
   `diff-validé` porte une référence de fixture(s) de test.
@@ -160,7 +162,21 @@ Un **comparateur** décide de l'équivalence selon une politique par type :
   comparé avec clés exclues documentées.
 
 Le résultat d'un cas est `pass`, `divergence`, `unsupported` ou `error-harness`.
-**Seul `pass` autorise l'état `diff-validé`** dans la matrice de couverture.
+
+Comparaison pixels : toute sortie raster est décodée vers une représentation
+canonique indépendante du format (largeur, hauteur, espace, type d'échantillon
+U8/U16/F32) avant comparaison. Sémantique flottante (Q16-HDRI) : NaN égal à NaN
+à la même position, Inf égal au même signe, valeurs hors [0,1] comparées sans
+clampage lorsque la politique de la suite l'autorise.
+
+Garde-fous obligatoires : hash sha256 de chaque fixture vérifié avant toute
+comparaison ; l'ensemble des fichiers produits doit être exactement celui
+enregistré (fichier manquant ou supplémentaire = divergence) ; timeout, limite
+mémoire et plafonds de taille des sorties appliqués aux deux moteurs ; répertoire
+temporaire unique par exécution.
+
+**Seul `pass`** (avec hash vérifié et fixtures couvrant Q8, Q16 et Q16-HDRI pour
+chaque variante) **autorise l'état `diff-validé`** dans la matrice de couverture.
 
 ### 5.2 Modes d'exécution
 
@@ -235,7 +251,9 @@ magick-rs/
 ## 7. Produits livrables de la Phase 1
 
 1. `reference/pin.toml` + `NOTICE` + mentions de licences ;
-2. `docker/` : Dockerfile(s) multi-config Q8/Q16/Q16-HDRI épinglés par digest,
+2. `docker/` : Dockerfile(s) multi-config Q8/Q16/Q16-HDRI (image de base et
+   dépendances épinglées par digest/version), publiés sur GHCR et référencés
+   uniquement par digest OCI immuable,
    script d'extraction de version/flags/delegates ;
 3. générateur d'inventaire + `inventory/*.json` initiaux (CLI, formats,
    symboles, structures, coverage) ;
@@ -245,7 +263,10 @@ magick-rs/
 6. suite de fixtures de régression (vides au démarrage, format figé) ;
 7. README (indépendance du projet, licence, état, matrices de compatibilité),
    docs de contribution et politique de licence des dépendances ;
-8. CI : lint + tests harness, job optionnel de comparaison conteneur.
+8. CI : lint + tests harness (codes de retour attendus vérifiés explicitement),
+   job optionnel de comparaison conteneur ;
+9. infrastructure de fuzzing (cibles sur les parseurs/décodage du harnais) et de
+   benchmarking (criterion) opérationnelle dès la Phase 1.
 
 ## 8. Hors périmètre de la Phase 1
 
