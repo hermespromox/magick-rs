@@ -1,0 +1,29 @@
+[package]
+name = "magick-harness"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "magick_harness"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mrs-harness"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+tempfile.workspace = true
+image.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
