@@ -695,6 +695,19 @@ fn ops_crate_has_no_codec_or_harness_dependency() {
         "turbojpeg",
         "anyhow",
     ] {
+        if forbidden == "harness" {
+            // `[[bench]] harness = false` is a cargo bench target setting,
+            // not a dependency on the `magick-harness` crate.
+            let references_harness = manifest.lines().any(|line| {
+                let trimmed = line.trim();
+                !trimmed.starts_with("harness") && trimmed.contains("harness")
+            });
+            assert!(
+                !references_harness,
+                "magick-ops Cargo.toml must not reference `harness`"
+            );
+            continue;
+        }
         assert!(
             !manifest.contains(forbidden),
             "magick-ops Cargo.toml must not reference `{forbidden}`"
