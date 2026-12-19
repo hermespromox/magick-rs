@@ -60,7 +60,14 @@ fn product_crates_licence_and_forbidden_dependencies() {
     assert!(core.contains("thiserror.workspace = true"));
 
     let ops = read("crates/magick-ops/Cargo.toml");
-    assert!(!ops.contains("magick-coders"));
+    // Task 9 parity vectors decode recorded PNG/JPEG through
+    // `magick_coders::decode`; `magick-coders` is allowed as a
+    // dev-dependency only, never as a product dependency.
+    let (ops_deps, ops_dev_deps) = ops
+        .split_once("[dev-dependencies]")
+        .expect("magick-ops must declare [dev-dependencies]");
+    assert!(!ops_deps.contains("magick-coders"));
+    assert!(ops_dev_deps.contains("magick-coders"));
     assert!(ops.contains("magick-core"));
 
     let coders = read("crates/magick-coders/Cargo.toml");

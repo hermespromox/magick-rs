@@ -619,6 +619,7 @@ name = "magick-ops"
 version = "0.1.0"
 dependencies = [
  "criterion",
+ "magick-coders",
  "magick-core",
  "thiserror 2.0.21",
 ]
