@@ -18,6 +18,39 @@ The following permissive licences are allowed by `deny.toml` and `cargo deny`:
 - `MPL-2.0` (file-level copyleft; allowed as a dependency, changes to any
   modified MPL-covered files must remain under MPL-2.0)
 
+### Phase 2 exception — `turbojpeg` / `turbojpeg-sys` (JPEG codec, ruling B)
+
+ImageMagick's pinned reference is built against **libjpeg-turbo 3.1.0**
+(`docker/ref/sources.lock`). The measured output of `image` / `zune-jpeg`
+differs from that reference on JPEG fixtures, so Phase 2 decodes **and** encodes
+JPEG through the `turbojpeg` binding (`turbojpeg = "=1.6.0"`,
+`turbojpeg-sys = "=1.2.0"`), which statically embeds the libjpeg-turbo 3.1.0 C
+sources.
+
+- Rust binding crates: `turbojpeg` and `turbojpeg-sys` declare
+  `Unlicense OR MIT`; the MIT branch is covered by the allow-list above. The
+  crates are recorded as a documented exception in `deny.toml` (allowing
+  `Unlicense` for these two crates only, for audit transparency).
+- Embedded C code: libjpeg-turbo 3.1.0 is distributed under the **IJG
+  (Independent JPEG Group) License** (libjpeg API and inherited code) and the
+  **Modified BSD 3-Clause License** (TurboJPEG API and build system); its SIMD
+  source files bear the **Zlib License**, subsumed by the IJG terms in the
+  context of the libjpeg API library. All three are permissive licences; no
+  copyleft obligation is attached to the combined work.
+- **Verified embedded version:** `turbojpeg-sys 1.2.0` bundles libjpeg-turbo
+  **3.1.0** (`libjpeg-turbo/CMakeLists.txt` → `set(VERSION 3.1.0)`), identical
+  to the reference container pin in `docker/ref/sources.lock` (sha256
+  `9564c72b…`). Re-verify this version whenever `turbojpeg-sys` is bumped.
+- **Required attribution (NOTICE, added in Phase 2 Task 1):**
+  `This software is based in part on the work of the Independent JPEG Group.`
+  plus the libjpeg-turbo copyright and licence notice (`LICENSE.md`/`README.ijg`
+  of the embedded 3.1.0 source tree: Copyright (C) 2009-2024 D. R. Commander
+  and contributors, IJG copyright (C) 1991-2020 Thomas G. Lane et al.).
+- Scope: JPEG codec in `magick-coders` only. No other crate may depend on
+  `turbojpeg`/`turbojpeg-sys`. `zune-jpeg`, `zune-image` and `image` are
+  forbidden in product crates (`crates/*`); `image` remains a harness / corpus
+  tool only.
+
 ## Forbidden licences
 
 The following are forbidden in product crates (`crates/*`) and are rejected by
@@ -40,6 +73,11 @@ Current exceptions in `deny.toml`:
   `clap_derive`/`serde_derive`, and by criterion's dependency graph), not a
   product runtime dependency. Unicode-3.0 is an OSI-approved permissive
   licence. The exception is scoped to this crate only.
+- `turbojpeg` / `turbojpeg-sys` — `Unlicense OR MIT` (the MIT branch is already
+  allowed; `Unlicense` is recorded as a documented exception for these two
+  crates only). Their embedded libjpeg-turbo 3.1.0 C sources are permissive
+  (IJG / Modified BSD-3-Clause / Zlib) and are covered by the attribution in
+  `NOTICE`; see "Phase 2 exception" above.
 
 ## Audit
 
