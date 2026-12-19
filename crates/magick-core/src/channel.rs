@@ -264,6 +264,8 @@ impl ChannelMap {
 pub struct ChannelMask(u32);
 
 impl ChannelMask {
+    /// Empty mask (`0`).
+    pub const NONE: Self = Self(0);
     /// Red channel (also grey).
     pub const RED: Self = Self(1);
     /// Alias of [`ChannelMask::RED`] for grey colorspaces.
