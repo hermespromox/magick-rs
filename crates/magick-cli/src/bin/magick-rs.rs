@@ -1,4 +1,4 @@
-//! Stub `magick-rs` binary; Phase 2 Task 12 completes the CLI.
+//! `magick-rs` binary; identical behavior and `magick: ` prefix as `magick`.
 
 fn main() {
     std::process::exit(magick_cli::run());
