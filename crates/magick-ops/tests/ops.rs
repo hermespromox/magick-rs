@@ -611,9 +611,10 @@ fn ops_public_signatures_receive_typed_values() {
     let _: fn(&Image, u8) -> Result<Image, Error> = magick_ops::set_quality;
 }
 
-/// Collects every TOML section name under which `needle` is declared as a
-/// dependency key (or as a `[*.needle]` sub-table), tracking `[header]`
-/// sections line by line so only exactly `dev-dependencies` is tolerated.
+/// Collects every TOML dependency table under which `needle` is declared,
+/// parsed with `tomllib`: `dependencies`, `dev-dependencies`,
+/// `build-dependencies` and `target.<t>.{...}`. Only exactly
+/// `dev-dependencies` is tolerated by callers.
 fn dependency_sections(manifest: &str, needle: &str) -> Vec<String> {
     // Parse the manifest with Python's `tomllib` instead of scanning text:
     // quoted keys, inline comments on headers, dotted keys and inline tables

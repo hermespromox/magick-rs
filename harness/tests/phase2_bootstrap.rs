@@ -10,14 +10,12 @@ fn read(rel: &str) -> String {
     std::fs::read_to_string(root().join(rel)).unwrap_or_else(|e| panic!("read {rel}: {e}"))
 }
 
-/// Collects every TOML section name under which `needle` is declared as a
-/// dependency key (or as a `[*.needle]` sub-table), scanning the manifest
-/// line by line with an explicit `[header]` state machine.
+/// Collects every TOML dependency table under which `needle` is declared,
+/// parsed with `tomllib` (`dependencies`, `dev-dependencies`,
+/// `build-dependencies`, `target.<t>.{...}`).
 ///
-/// Sections are tracked verbatim (`dependencies`, `dev-dependencies`,
-/// `build-dependencies`, `target.'cfg(unix)'.dependencies`, ...), so callers
-/// can require that `needle` only ever appears under exactly
-/// `dev-dependencies`.
+/// Callers can therefore require that `needle` only ever appears under
+/// exactly `dev-dependencies`.
 fn dependency_sections(manifest: &str, needle: &str) -> Vec<String> {
     // Parse the manifest with Python's `tomllib` (the same parser family the
     // gate scripts rely on) instead of scanning text: quoted keys, inline
