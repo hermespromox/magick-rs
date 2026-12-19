@@ -8,6 +8,7 @@
 //! `validate()` and minimal colour/alpha conversions.
 
 pub mod cache;
+pub mod canonical;
 pub mod channel;
 pub mod colorspace;
 pub mod convert;
@@ -23,6 +24,7 @@ pub mod sequence;
 pub use cache::{
     Cache, FileBackend, MemoryCache, PixelCache, PixelGeometry, RowMut, RowRef, Storage, TiledCache,
 };
+pub use canonical::{check_canonical_size, CanonicalOptions};
 pub use channel::{ChannelEntry, ChannelMap, ChannelMask, PixelChannel, PixelTrait};
 pub use colorspace::{parse_colorspace, AlphaTrait, Colorspace, PixelIntensityMethod};
 pub use convert::{

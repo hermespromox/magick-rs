@@ -3,128 +3,12 @@
 //! Every raster output is decoded to a format-independent width/height,
 //! colorspace and sample storage (`U8`, `U16` or `F32`) before comparison.
 
-use serde::{Deserialize, Serialize};
-
-/// Sample storage of a canonical raster. Floating samples are kept without
-/// clamping so HDRI values outside `[0, 1]` remain comparable.
-#[derive(Serialize, Deserialize, PartialEq, Clone, Debug)]
-#[serde(tag = "type", content = "samples", rename_all = "snake_case")]
-pub enum SampleStorage {
-    U8(Vec<u8>),
-    U16(Vec<u16>),
-    F32(Vec<f32>),
-}
-
-/// Channel layout of a canonical raster.
-#[derive(Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord, Hash, Clone, Copy, Debug)]
-#[serde(rename_all = "snake_case")]
-pub enum Colorspace {
-    Gray,
-    GrayAlpha,
-    RGB,
-    RGBA,
-    CMYK,
-    CMYKA,
-    Unknown,
-}
-
-impl Colorspace {
-    /// Number of interleaved channels per pixel.
-    pub fn channels(self) -> u32 {
-        match self {
-            Colorspace::Gray => 1,
-            Colorspace::GrayAlpha => 2,
-            Colorspace::RGB => 3,
-            Colorspace::RGBA => 4,
-            Colorspace::CMYK => 4,
-            Colorspace::CMYKA => 5,
-            Colorspace::Unknown => 0,
-        }
-    }
-}
-
-/// Canonical decoded image.
-#[derive(Serialize, Deserialize, PartialEq, Clone, Debug)]
-pub struct Raster {
-    pub width: u32,
-    pub height: u32,
-    pub colorspace: Colorspace,
-    pub storage: SampleStorage,
-}
-
-/// Shape-only view used to report divergences.
-#[derive(Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord, Hash, Clone, Copy, Debug)]
-pub struct RasterShape {
-    pub width: u32,
-    pub height: u32,
-    pub colorspace: Colorspace,
-}
-
-impl Raster {
-    /// Number of interleaved channels for this raster's colorspace.
-    pub fn channels(&self) -> u32 {
-        self.colorspace.channels()
-    }
-
-    /// Width, height and colorspace of this raster.
-    pub fn shape(&self) -> RasterShape {
-        RasterShape {
-            width: self.width,
-            height: self.height,
-            colorspace: self.colorspace,
-        }
-    }
-
-    /// Build a raster from arbitrary bytes for fuzzing and smoke tests.
-    ///
-    /// Layout: byte 0 selects the storage (`0` → U8, `1` → U16 little-endian,
-    /// `2` → F32 little-endian), byte 1 selects the colorspace, and the rest is
-    /// interpreted as interleaved samples. Trailing bytes that do not form a
-    /// whole sample or pixel are ignored, so the function never panics.
-    pub fn from_fuzz_bytes(bytes: &[u8]) -> Raster {
-        let selector = bytes.first().copied().unwrap_or(0);
-        let colorspace = match bytes.get(1).copied().unwrap_or(0) % 7 {
-            0 => Colorspace::Gray,
-            1 => Colorspace::GrayAlpha,
-            2 => Colorspace::RGB,
-            3 => Colorspace::RGBA,
-            4 => Colorspace::CMYK,
-            5 => Colorspace::CMYKA,
-            _ => Colorspace::Unknown,
-        };
-        let data = bytes.get(2..).unwrap_or(&[]);
-        let storage = match selector % 3 {
-            0 => SampleStorage::U8(data.to_vec()),
-            1 => SampleStorage::U16(
-                data.as_chunks::<2>()
-                    .0
-                    .iter()
-                    .map(|c| u16::from_le_bytes(*c))
-                    .collect(),
-            ),
-            _ => SampleStorage::F32(
-                data.as_chunks::<4>()
-                    .0
-                    .iter()
-                    .map(|c| f32::from_le_bytes(*c))
-                    .collect(),
-            ),
-        };
-        let samples = match &storage {
-            SampleStorage::U8(v) => v.len(),
-            SampleStorage::U16(v) => v.len(),
-            SampleStorage::F32(v) => v.len(),
-        };
-        let channels = colorspace.channels().max(1) as usize;
-        let width = (samples / channels) as u32;
-        Raster {
-            width,
-            height: 1,
-            colorspace,
-            storage,
-        }
-    }
-}
+// The frozen DTO lives in `magick-canonical`; re-exported here so the Phase 1
+// public API (`magick_harness::raster::*`) is unchanged.
+pub use magick_canonical::{
+    CanonicalColorspace as Colorspace, Raster, RasterShape, SampleStorage, MAX_DECODE_ALLOC_BYTES,
+    MAX_DECODE_DIMENSION,
+};
 
 fn supported_format(hint: &str) -> bool {
     matches!(
@@ -329,15 +213,6 @@ fn parse_pam(bytes: &[u8]) -> Result<Raster, String> {
         storage,
     })
 }
-
-/// Maximum width/height accepted when decoding untrusted image bytes.
-///
-/// The corpus and suites are far below this bound; it exists so a tiny
-/// malformed header cannot make the decoder allocate tens of millions of
-/// pixels (see the fuzz regression test in `tests/raster.rs`).
-pub const MAX_DECODE_DIMENSION: u32 = 16_384;
-/// Maximum decoder allocation in bytes for a single decode.
-pub const MAX_DECODE_ALLOC_BYTES: u64 = 256 * 1024 * 1024;
 
 /// Pre-flight validation of PNM (P1–P6) headers against the decode limits.
 ///

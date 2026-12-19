@@ -108,6 +108,15 @@ pub struct ChannelMap {
     entries: Vec<ChannelEntry>,
 }
 
+#[cfg(test)]
+impl ChannelMap {
+    /// Test-only constructor allowing arbitrary entries (e.g. non-layout
+    /// mask/meta channels, which Phase 2 has no public constructor for).
+    pub(crate) fn with_entries_for_test(entries: Vec<ChannelEntry>) -> Self {
+        Self { entries }
+    }
+}
+
 impl ChannelMap {
     /// Builds the canonical layout for a colorspace and alpha trait.
     ///
