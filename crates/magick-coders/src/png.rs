@@ -452,6 +452,142 @@ fn collect_metadata(info: &png::Info<'static>) -> Metadata {
     metadata
 }
 
+struct PngPlan {
+    color: ColorType,
+    channels: usize,
+    sixteen_bit: bool,
+}
+
+fn encode_plan(image: &Image) -> Result<PngPlan, CoderError> {
+    let colorspace = image.colorspace();
+    let alpha = image.alpha_trait();
+    let (color, channels) = match colorspace {
+        Colorspace::Gray | Colorspace::LinearGray => match alpha {
+            AlphaTrait::None => (ColorType::Grayscale, 1),
+            _ => (ColorType::GrayscaleAlpha, 2),
+        },
+        Colorspace::SRGB | Colorspace::RGB => match alpha {
+            AlphaTrait::None => (ColorType::Rgb, 3),
+            _ => (ColorType::Rgba, 4),
+        },
+        other => return Err(CoderError::UnsupportedColorspace(other)),
+    };
+    Ok(PngPlan {
+        color,
+        channels,
+        sixteen_bit: image.depth().bits() > 8,
+    })
+}
+
+fn encode_error(error: png::EncodingError) -> CoderError {
+    invalid(error.to_string())
+}
+
+fn append_row(
+    row: RowRef<'_>,
+    plan: &PngPlan,
+    width: usize,
+    out: &mut Vec<u8>,
+) -> Result<(), CoderError> {
+    let expected = width * plan.channels;
+    if row.len() != expected {
+        return Err(invalid(format!(
+            "row length {} does not match {width}x{}",
+            row.len(),
+            plan.channels
+        )));
+    }
+    match row {
+        RowRef::U8(samples) => {
+            if plan.sixteen_bit {
+                for &sample in samples {
+                    out.extend_from_slice(&quantize::u8_to_u16(sample).to_be_bytes());
+                }
+            } else {
+                out.extend_from_slice(samples);
+            }
+        }
+        RowRef::U16(samples) => {
+            if plan.sixteen_bit {
+                for &sample in samples {
+                    out.extend_from_slice(&sample.to_be_bytes());
+                }
+            } else {
+                for &sample in samples {
+                    out.push(quantize::u16_to_u8(sample));
+                }
+            }
+        }
+        RowRef::F32(samples) => {
+            if plan.sixteen_bit {
+                for &sample in samples {
+                    let value = quantize::normalized_to_u16(f64::from(sample));
+                    out.extend_from_slice(&value.to_be_bytes());
+                }
+            } else {
+                for &sample in samples {
+                    out.push(quantize::normalized_to_u8(f64::from(sample)));
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Encodes `image` as PNG.
+///
+/// The color type is derived from the model's colorspace and alpha trait
+/// (`Gray`/`LinearGray` → Grayscale/GrayscaleAlpha, `SRGB`/`RGB` →
+/// RGB/RGBA); `CMYK` and other spaces are rejected with
+/// `CoderError::UnsupportedColorspace`. The bit depth is 8 when
+/// `image.depth() <= 8`, otherwise 16. `EncodeOptions` (`quality`, `strip`,
+/// `progressive`) have no effect on PNG in Phase 2: no metadata chunks are
+/// emitted and the output is deterministic.
+pub(crate) fn encode_png(
+    image: &Image,
+    _opts: &crate::EncodeOptions,
+) -> Result<Vec<u8>, CoderError> {
+    let plan = encode_plan(image)?;
+    let width = image.width();
+    let height = image.height();
+    let mut data = Vec::with_capacity(
+        width as usize * height as usize * plan.channels * if plan.sixteen_bit { 2 } else { 1 },
+    );
+    let mut row_error: Option<CoderError> = None;
+    let walk = image.pixels().for_each_row(&mut |_y, row| {
+        if row_error.is_some() {
+            return Ok(());
+        }
+        match append_row(row, &plan, width as usize, &mut data) {
+            Ok(()) => Ok(()),
+            Err(error) => {
+                row_error = Some(error);
+                Err(Error::UnsupportedOperation("PNG encode row"))
+            }
+        }
+    });
+    if let Some(error) = row_error {
+        return Err(error);
+    }
+    walk.map_err(CoderError::Core)?;
+
+    let mut out = Vec::new();
+    {
+        let mut encoder = png::Encoder::new(&mut out, width, height);
+        encoder.set_color(plan.color);
+        encoder.set_depth(if plan.sixteen_bit {
+            png::BitDepth::Sixteen
+        } else {
+            png::BitDepth::Eight
+        });
+        encoder.set_compression(png::Compression::Balanced);
+        let mut writer = encoder.write_header().map_err(encode_error)?;
+        writer.write_image_data(&data).map_err(encode_error)?;
+        writer.finish().map_err(encode_error)?;
+    }
+    Ok(out)
+}
+
 pub(crate) fn decode_png(bytes: &[u8], opts: &DecodeOptions) -> Result<Sequence, CoderError> {
     if opts.cache != CachePolicy::Memory {
         return Err(CoderError::Core(Error::UnsupportedOperation(

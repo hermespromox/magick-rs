@@ -1,9 +1,10 @@
 //! Codec boundary for magick-rs (spec §6).
 //!
-//! Task 5 implements the PNG decoder (`png =0.18.1`) and the shared
-//! `CoderError`/`DecodeOptions`/format-detection surface. JPEG and PPM
-//! coders are wired in later tasks (7 and 6 respectively) and currently
-//! report `CoderError::UnsupportedFormat` when dispatched.
+//! PNG decode/encode (`png =0.18.1`) and PPM/PGM (`P5`/`P6`) decode plus
+//! binary PPM (`P6`, maxval 255) encode are implemented, along with the
+//! shared `CoderError`/`DecodeOptions`/`EncodeOptions`/format-detection
+//! surface. JPEG is wired in Task 7 and currently reports
+//! `CoderError::UnsupportedFormat` when dispatched.
 
 mod error;
 mod png;
@@ -11,7 +12,7 @@ mod ppm;
 
 pub use error::CoderError;
 
-use magick_core::{CachePolicy, Limits, Sequence};
+use magick_core::{CachePolicy, Error, Image, Limits, Sequence};
 
 /// Options controlling decode.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -66,11 +67,27 @@ pub fn detect_format(bytes: &[u8], hint: Option<&str>) -> Option<&'static str> {
     }
 }
 
+/// Options controlling encode.
+///
+/// `Default` gives `quality: None`, `strip: false`, `progressive: false`.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct EncodeOptions {
+    /// JPEG quality (`1..=100`, `None` = ImageMagick default 92); no effect
+    /// on PNG/PPM in Phase 2.
+    pub quality: Option<u8>,
+    /// Metadata stripping was already applied upstream by `magick-ops`; the
+    /// encoders in Phase 2 never emit metadata chunks.
+    pub strip: bool,
+    /// Progressive JPEG output (Phase 2 CLI never sets it); no effect on
+    /// PNG/PPM.
+    pub progressive: bool,
+}
+
 /// Decodes `bytes` into a single-frame [`Sequence`].
 ///
 /// Format is detected from magic bytes, falling back to `hint` (extension or
-/// format name). PNG is implemented in Phase 2 Task 5; JPEG/PPM dispatch
-/// returns `CoderError::UnsupportedFormat` until Tasks 7/6.
+/// format name). PNG and PPM/PGM (P5/P6) are implemented; JPEG dispatch
+/// returns `CoderError::UnsupportedFormat` until Task 7.
 pub fn decode(
     bytes: &[u8],
     hint: Option<&str>,
@@ -81,11 +98,63 @@ pub fn decode(
         Some("JPEG") => Err(CoderError::UnsupportedFormat {
             format: "JPEG".to_string(),
         }),
-        Some("PPM") => Err(CoderError::UnsupportedFormat {
-            format: "PPM".to_string(),
-        }),
+        Some("PPM") => ppm::decode_ppm(bytes, opts),
         _ => Err(CoderError::UnknownFormat {
             hint: hint.map(str::to_string),
         }),
     }
+}
+
+/// Encodes `image` to `format` (case-insensitive: `"png"`, `"ppm"`/`"pnm"`).
+///
+/// Any other format name returns
+/// `CoderError::UnsupportedFormat { format }` carrying the caller's string.
+pub fn encode(image: &Image, format: &str, opts: &EncodeOptions) -> Result<Vec<u8>, CoderError> {
+    match format.to_ascii_lowercase().as_str() {
+        "png" => png::encode_png(image, opts),
+        "ppm" | "pnm" => ppm::encode_ppm(image, opts),
+        _ => Err(CoderError::UnsupportedFormat {
+            format: format.to_string(),
+        }),
+    }
+}
+
+/// Encodes `image` as PNG (see [`encode`] and spec §6.2).
+pub fn encode_png(image: &Image, opts: &EncodeOptions) -> Result<Vec<u8>, CoderError> {
+    png::encode_png(image, opts)
+}
+
+/// Encodes `image` as binary PPM (`P6`, maxval 255).
+pub fn encode_ppm(image: &Image, opts: &EncodeOptions) -> Result<Vec<u8>, CoderError> {
+    ppm::encode_ppm(image, opts)
+}
+
+/// Encodes a single-frame sequence to `format`.
+///
+/// Phase 2 accepts exactly one frame; an empty sequence reports
+/// `CoderError::Core(Error::SequenceEmpty)` and a multi-frame sequence
+/// `CoderError::Core(Error::UnsupportedOperation(..))`. Unknown formats
+/// return `CoderError::UnsupportedFormat` before frame validation.
+pub fn encode_sequence(
+    seq: &Sequence,
+    format: &str,
+    opts: &EncodeOptions,
+) -> Result<Vec<u8>, CoderError> {
+    match format.to_ascii_lowercase().as_str() {
+        "png" | "ppm" | "pnm" => {}
+        _ => {
+            return Err(CoderError::UnsupportedFormat {
+                format: format.to_string(),
+            })
+        }
+    }
+    if seq.is_empty() {
+        return Err(CoderError::Core(Error::SequenceEmpty));
+    }
+    if seq.len() > 1 {
+        return Err(CoderError::Core(Error::UnsupportedOperation(
+            "multi-frame sequence encode",
+        )));
+    }
+    encode(&seq.frames()[0], format, opts)
 }
