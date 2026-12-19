@@ -2,5 +2,6 @@
 
 pub mod case;
 pub mod compare;
+pub mod corpus;
 pub mod coverage;
 pub mod inventory;
